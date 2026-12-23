@@ -3,7 +3,8 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 
-SIZES = {"19m-turn1": 1, "19m-turn3": 3}
+PLUS = {"19m-plus1": 1, "19m-plus3": 3}
+SIZES = {"19m-turn1": 1, "19m-turn3": 3, **PLUS}
 
 
 class Turn(nn.Module):
@@ -87,10 +88,24 @@ def change_groups(state, net):
     return dict(state=state["state"],param_groups=out)
 
 
+def delay(plan, role):
+    """Count optimizer updates, never rollout rounds. Do not restart on resume."""
+    if plan == "joint":
+        return 0
+    if plan == "staged":
+        return {"turn": 0, "top": 100, "lower": 500}[role]
+    raise ValueError("Invalid expansion plan")
+
+
 def multiplier(group, step):
     elapsed = step - group["turn_start"]
     if elapsed<0:
         raise ValueError("invalid optimizer counter")
+    if "expand_plan" in group:
+        role = group["turn_role"]
+        if elapsed < delay(group["expand_plan"], role):
+            return 0.0
+        return {"lower": 0.25, "top": 1.0, "turn": 3.0 if elapsed < 500 else 1.5}[role]
     if group["turn_role"]=="turn":
         return 5.0 if elapsed<500 else 3.0
     if group["turn_role"]=="lower":

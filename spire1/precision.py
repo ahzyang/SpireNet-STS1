@@ -94,7 +94,7 @@ def _cast_residual(block, inputs):
 
 
 def enable_bf16_residual(net):
-    if net.size not in ("4m-ref", "19m-ref", "4m-rank", "19m-turn1", "19m-turn3"):
+    if net.size not in ("4m-ref", "19m-ref", "4m-rank", "19m-turn1", "19m-turn3", "19m-plus1", "19m-plus3"):
         raise ValueError("Residual precision requires a reference transformer")
     for block in net.blocks:
         for name in ("ln1", "ln2"):

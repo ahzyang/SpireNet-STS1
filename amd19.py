@@ -18,19 +18,24 @@ from spire1.amd_windows import ADL, ram
 TRIALS = ("fine_buckets", "amd_attention", "amd_fusion", "teacher_cache", "bf16_cache")
 
 
-def read_state(source, name):
+def read_state(source, name, *, expanded=False):
     import torch
 
     from spire1.course import Course
 
     torch.set_num_threads(2)
-    ck = base.inspect(source, source == base.ASSETS[0])
+    ck = base.inspect(source, source == base.ASSETS[0], expanded=expanded)
     if source != base.ASSETS[0] and (
         ck["args"]["run"] != name or not ck["args"]["s49_solo"]
     ):
         raise ValueError("Run mismatch")
     if Course(ck["course"]).weights() != {10: 1.0}:
         raise ValueError("Expected A10 only")
+    if expanded:
+        from spire1.expansion_state import validate
+        validate(ck)
+        return (ck["step"], ck["optimizer"]["param_groups"][0]["ema_steps"],
+                ck["args"].get("bf16_bootstrap", False), ck["args"]["size"])
     (group,) = ck["optimizer"]["param_groups"]
     n = group["ema_steps"]
     states = ck["optimizer"]["state"]
@@ -117,6 +122,8 @@ def updates_until(start_step, target_steps):
 
 def amd_recipe(a, resume):
     args = base.recipe(a.run, resume, a.micro, a.updates)
+    if getattr(a, "expanded", False):
+        args[args.index("--size") + 1] = a.expanded_size
     args[args.index("--publish-after") + 1] = str(a.publish_after)
     if getattr(a, "kick_pi", None) is not None:
         args[args.index("--kick-pi") + 1] = str(a.kick_pi)
@@ -159,6 +166,16 @@ def status(run):
                         "sps",
                         "gpu_peak_mib",
                         "mix",
+                        "expand_plan",
+                        "turn_depth",
+                        "turn_grad",
+                        "expand_grad_combat",
+                        "expand_grad_target",
+                        "expand_grad_build",
+                        "expand_grad_route",
+                        "lower_lr",
+                        "top_lr",
+                        "turn_lr",
                     )
                 },
                 "checkpoint": str(latest) if latest.exists() else None,
@@ -217,7 +234,12 @@ def train(a, run, curve_hook=None):
             "Missing latest.pt in existing run. Review the run before retrying."
         )
     source = latest if latest.exists() else base.ASSETS[0]
-    start_step, pre, old_precision = read_state(source, run.name)
+    if a.expanded:
+        if not latest.is_file():
+            raise SystemExit("Missing expanded latest.pt. Use expand19.py prepare first.")
+        start_step, pre, old_precision, a.expanded_size = read_state(latest, run.name, expanded=True)
+    else:
+        start_step, pre, old_precision = read_state(source, run.name)
     if a.target_steps is not None:
         a.updates = updates_until(start_step, a.target_steps)
         print("Target samples", a.target_steps, "remaining updates", a.updates, flush=True)
@@ -261,7 +283,12 @@ def train(a, run, curve_hook=None):
             sys.argv = old_args
     elapsed = time.monotonic() - start
     row = tail(run / "train.jsonl")
-    step, post, precision = read_state(latest, run.name)
+    if a.expanded:
+        step, post, precision, size = read_state(latest, run.name, expanded=True)
+        if size != a.expanded_size:
+            raise RuntimeError("Architecture changed during training")
+    else:
+        step, post, precision = read_state(latest, run.name)
     if not (
         step > start_step
         and post > pre
@@ -328,6 +355,7 @@ def main(*, curve_hook=None):
         "--timeout", type=int, help="Hard cutoff (seconds) for smoke tests"
     )
     cmd.add_argument("--resume-paused", action="store_true")
+    cmd.add_argument("--expanded", action="store_true", help="Only resume a verified A10 Plus checkpoint")
     cmd.add_argument("--publish-after", type=int, choices=(0, 1, 2), default=2,
                      help="Optimizer steps before publishing the next frozen policy")
     for k in TRIALS:
@@ -370,12 +398,17 @@ def main(*, curve_hook=None):
         PYTHONUTF8="1",
         TORCH_BLAS_PREFER_HIPBLASLT="1",
     )
+    if a.expanded and not (run / "latest.pt").is_file():
+        p.error("Prepare a new Plus run with expand19.py before training")
     run.mkdir(parents=True, exist_ok=True)
     with (
         base.locked(run.parent / "amd19-gpu0.lock"),
         base.locked(run / "training.lock"),
     ):
-        base.assets()
+        if a.expanded:
+            base.assets(teacher_only=True)
+        else:
+            base.assets()
         train(a, run, curve_hook=curve_hook)
 
 

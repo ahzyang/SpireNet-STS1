@@ -439,7 +439,11 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
     from . import turn
     if args.a20_mix and (not fast_kick or args.focus10 or not args.resume):
         raise ValueError("A20 comparison requires a forked buffered S49 checkpoint")
-    if args.size in turn.SIZES and not args.a20_mix:
+    if args.size in turn.PLUS:
+        if not (amd_solo and solo_kick and fast_kick and args.resume and args.wide_learner
+                and args.focus10 and not args.a20_mix and not args.text and args.phase == 1):
+            raise ValueError("Plus requires a migrated A10 single-device AMD full checkpoint")
+    elif args.size in turn.SIZES and not args.a20_mix:
         raise ValueError("turn models require a high-course fork for training")
     if args.kl_feedback and not (fast_kick and args.lag_stats and args.acting_weights == "online"):
         raise ValueError("KL feedback requires the online S49 pair with lag metrics")
@@ -668,6 +672,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
         net.load_state_dict(ck["model"])
         ema.load_state_dict(ck["ema"])
         opt.load_state_dict(ck["optimizer"])
+        if args.size in turn.PLUS and "expand_plan" not in opt.param_groups[0]:
+            raise ValueError("Missing expansion schedule")
         start = ck["step"]
         total = ck["samples"]
         count = ck["episodes"]
@@ -904,6 +910,10 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
                     turn_g = torch.stack([p.grad.float().square().sum() for p in net.turn.parameters()]).sum().sqrt()
                     metrics.update(turn_grad=float(turn_g),turn_lr=opt.param_groups[-1]["lr"],
                                    lower_lr=opt.param_groups[0]["lr"],turn_depth=net.turn.depth)
+                    if args.size in turn.PLUS:
+                        from .expand import gradient_metrics
+                        metrics.update(gradient_metrics(net.turn), top_lr=opt.param_groups[1]["lr"],
+                                       expand_plan=opt.param_groups[0]["expand_plan"])
             if args.a20_mix:
                 metrics["asc_rows"]={str(a):int((data["obs"][:,5]==a).sum()) for a in (10,15,20)}
                 if sum(metrics["asc_rows"].values())!=len(data["obs"]):

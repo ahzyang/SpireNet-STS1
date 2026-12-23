@@ -153,9 +153,13 @@ class Spire1(nn.Module):
         # Avoid an optimistic critic prior for untrained low-floor policies.
         with torch.no_grad():
             self.value_head[-1].bias.copy_(-4 * self.centers.abs())
-        self.turn = turn.Turn(d,turn.SIZES[size]) if size in turn.SIZES else None
+        if size in turn.PLUS:
+            from .expand import ExpandedTurn
+            self.turn = ExpandedTurn(d, turn.PLUS[size])
+        else:
+            self.turn = turn.Turn(d,turn.SIZES[size]) if size in turn.SIZES else None
 
-    def encode(self, o, entity_limit=None, token_budget=None):
+    def encode(self, o, entity_limit=None, token_budget=None, *, slots=False):
         B = o.shape[0]
         g = o[:, :32]
         char = o[:, 1697:]
@@ -249,6 +253,8 @@ class Spire1(nn.Module):
         # source and target references are remapped through the same stable compaction.
         where = valid.long().cumsum(1) - 1
         targets = torch.cat([hand[..., 4].bool(), self.aim[pot]], 1)
+        if slots:
+            return x, where, targets, ids, active
         return x, where, targets
 
     def forward(self, obs, legal, layout=None, *, actor_only=False, action_features=False):
@@ -256,7 +262,9 @@ class Spire1(nn.Module):
         if layout is None and not legal.any(-1).all():
             raise ValueError("empty legal mask on decision frame")
         budget = layout[2] if actor_only and layout is not None and len(layout) == 3 else None
-        x, where, targets = self.encode(obs, layout[0] if layout is not None else None, budget)
+        plus = self.size in turn.PLUS
+        encoded = self.encode(obs, layout[0] if layout is not None else None, budget, slots=plus)
+        x, where, targets = encoded[:3]
         g = x[:, 0]
         player = x[:, 1]
         a, keep = compact(legal, layout[1] if layout is not None else None)
@@ -275,9 +283,15 @@ class Spire1(nn.Module):
             return dict(scores=scores,ids=a,keep=keep,base=action)
         aux_turn = {}
         if self.turn is not None and not self.turn.bypass:
-            diff, outcomes = self.turn(scores,keep)
-            use = obs[:,7:8].bool() & (keep.sum(1,keepdim=True)>1) & keep
-            action = action + diff.masked_fill(~use,0)
+            if plus:
+                diff, outcomes = self.turn.corrections(
+                    scores, keep, source, target, has, x, encoded[3], encoded[4], obs
+                )
+                action = action + diff
+            else:
+                diff, outcomes = self.turn(scores,keep)
+                use = obs[:,7:8].bool() & (keep.sum(1,keepdim=True)>1) & keep
+                action = action + diff.masked_fill(~use,0)
             if not actor_only:
                 aux_turn = dict(turn_ids=a,turn_keep=keep,turn_outcomes=outcomes)
         if self.ranker is not None:

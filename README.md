@@ -1,3 +1,5 @@
+> **当前分支 · AMD 1B Plus**　[队友直接接手](TEAMMATE_PLUS19.md) · [四条新增路径、迁移和实机验收](PLUS19.md)。首次运行使用旧 AMD 环境和本分支的 plus19.py。以下 ABC 与 633M 入口保留给旧版。
+
 > **19M A10 · 1B 实验分支**　[下载推理权重、完整断点、诊断轨迹与评测报告](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-1b-1000038400)　·　[ABC 实验说明](scripts/abc19/README.md)
 
 > **19M 训练分支 · A10**　[从 633,487,360 步续训，含 Windows 和 Linux 命令](TRAINING19.md)　·　[下载完整断点和教师权重](https://github.com/ahzyang/SpireNet-STS1/releases/tag/s49-19m-633487360)

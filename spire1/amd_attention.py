@@ -30,7 +30,7 @@ def attention(q, k, v, mask):
 
 def enable(net):
     """Install after cloning the actor, before capturing graphs. No state keys."""
-    if net.size not in ("19m-ref", "4m-ref", "4m"):
+    if net.size not in ("19m-ref", "4m-ref", "4m", "19m-plus1", "19m-plus3"):
         raise ValueError("Expected an S49 student or teacher")
     for block in net.blocks:
         block.amd_attention = attention

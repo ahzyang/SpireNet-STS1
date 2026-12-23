@@ -17,22 +17,26 @@ BASE = "https://github.com/ahzyang/SpireNet-STS1/releases/download/" + META["tag
 ROWS = 304 * 256
 
 
-def assets(fetch=False):
+def assets(fetch=False, *, teacher_only=False):
     from scripts.fetch_file import retrieve
     for f, dest in zip(META["files"], ASSETS):
+        if teacher_only and dest != ASSETS[1]:
+            continue
         if not fetch and not dest.is_file():
             raise SystemExit("Missing " + str(dest) + ". Run python training19.py fetch")
         retrieve(BASE + f["name"], dest, f["sha256"], f["size"])
         print("SHA256 OK", dest, flush=True)
 
 
-def inspect(path, original=False):
+def inspect(path, original=False, *, expanded=False):
     import torch
     from spire1.env import ENGINE
     ck = torch.load(path, map_location="cpu", weights_only=True)
     a = ck["args"]
     group = ck["optimizer"]["param_groups"][0]
-    if not (ck["engine"] == ENGINE == META["engine"] and a["size"] == "19m-ref"
+    from spire1.turn import PLUS
+    sizes = PLUS if expanded and not original else ("19m-ref",)
+    if not (ck["engine"] == ENGINE == META["engine"] and a["size"] in sizes
             and a["s49"] and a["phase"] == 1 and a["teacher_sha256"] == META["files"][1]["sha256"]
             and ck["samples"] == ck["step"] * ROWS >= META["samples"]
             and ck["course"]["focus"] and not ck["course"].get("high")

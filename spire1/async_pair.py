@@ -72,16 +72,28 @@ def flat_step(weights, grad, average, opt, args, scores, scale):
     """Same task-specific KL brake and AdamW states, one vector norm and one EMA kernel."""
     brake = 0.004 if getattr(args, "s49", False) else 0.01
     scale = min(scale, brake / max(brake, scores[5]))
+    frozen = []
     for group in opt.param_groups:
         group["lr"] = args.lr * scale
         if "turn_role" in group:
             from .turn import multiplier
             group["lr"] *= multiplier(group,opt.param_groups[0]["ema_steps"])
+            if "expand_plan" in group and group["lr"] == 0:
+                frozen.extend((p, p.grad) for p in group["params"] if p.grad is not None)
+    if frozen:
+        # Ignore frozen layers when clipping. Preserve captured flat gradient storage.
+        torch._foreach_zero_([g for _, g in frozen])
     norm = torch.linalg.vector_norm(grad)
     if not torch.isfinite(norm):
         raise FloatingPointError("non-finite flat gradient")
     grad.mul_((1.0 / (norm + 1e-6)).clamp_max_(1.0))
-    opt.step()
+    try:
+        for p, _ in frozen:
+            p.grad = None  # skip AdamW moments and per-tensor steps, including decay
+        opt.step()
+    finally:
+        for p, view in frozen:
+            p.grad = view
     group = opt.param_groups[0]
     count = group.get("ema_steps", 0)
     average.lerp_(weights, s36.ema_rate(args.ema, count))
