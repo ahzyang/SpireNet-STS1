@@ -1,5 +1,7 @@
 # SpireNet A10 Plus · 从 10 亿步扩展
 
+> 采用分阶段解冻方案 A 时，按[队友启动说明](TEAMMATE_PLAN_A.md)运行 [plan19.py 训练与评测计划](PLAN_A.md)。下文保留底层工具说明，无需重复执行手动训练。
+
 [发给队友的操作说明](TEAMMATE_PLUS19.md) · [公开 1B 断点和诊断轨迹](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-1b-1000038400) · [原 AMD 保护措施](AMD19.md)
 
 本分支从 `experiments/amd19-abc` 的 f308a43 扩展。保持原铁甲战士 A10 三幕、S49、冻结 4M 教师、策略系数 1.5、价值系数 0.5。无需做 ABC 对照，无需从 633M 重新起步。已做 CPU 迁移、功能和更新测试。RX 9070 XT 的实际 ROCm 图捕获、显存、速度和通关率仍需在目标机器验证。

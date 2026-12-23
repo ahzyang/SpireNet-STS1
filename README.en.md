@@ -1,4 +1,4 @@
-> **AMD 1B Plus**  See [the current migration and training instructions](PLUS19.md) and [handoff](TEAMMATE_PLUS19.md). Use plus19.py for expanded runs. The 633M instructions below are for legacy models only.
+> **AMD 1B Plus**  See [Plan A](PLAN_A.md) and [teammate handoff](TEAMMATE_PLAN_A.md) for staged runs with plan19.py. It invokes plus19.py for [migration and training](PLUS19.md). The 633M instructions below are for legacy models only.
 
 > **Training branch · 19M A10**  [Resume from 633,487,360 steps](TRAINING19.md) · [Release assets](https://github.com/ahzyang/SpireNet-STS1/releases/tag/s49-19m-633487360). Use Python 3.12 and `python setup19.py` in a fresh checkout of this branch. Then run `.venv19/bin/python training19.py train --gpu 0 --updates 2` on Linux or `.\.venv19\Scripts\python.exe training19.py train --gpu 0 --updates 2` on Windows, replacing 0 with the assigned physical GPU. For continuous training omit `--updates 2` and run `training19.py watch` separately with the same interpreter. The 4M instructions below are for the original demo.
 

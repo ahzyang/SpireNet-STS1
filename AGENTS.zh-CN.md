@@ -1,4 +1,4 @@
-> **AMD 1B Plus**　[本分支迁移与续训](PLUS19.md) · [队友交接](TEAMMATE_PLUS19.md)。扩展实验使用 plus19.py，以下 633M 入口仅适用于旧版。
+> **AMD 1B Plus**　[方案 A 队友交接](TEAMMATE_PLAN_A.md) · [分阶段解冻与评测](PLAN_A.md) · [迁移细节](PLUS19.md)。请使用 plan19.py 统一调用 plus19.py，以下 633M 入口仅适用于旧版。
 
 > **19M 训练分支 · A10**　[从 633,487,360 步续训，含 Windows 和 Linux 命令](TRAINING19.md)　·　[下载完整断点和教师权重](https://github.com/ahzyang/SpireNet-STS1/releases/tag/s49-19m-633487360)
 >

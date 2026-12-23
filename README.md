@@ -1,4 +1,6 @@
-> **当前分支 · AMD 1B Plus**　[队友直接接手](TEAMMATE_PLUS19.md) · [四条新增路径、迁移和实机验收](PLUS19.md)。首次运行使用旧 AMD 环境和本分支的 plus19.py。以下 ABC 与 633M 入口保留给旧版。
+> **AMD 1B Plus · 方案 A**　[队友从这里开始](TEAMMATE_PLAN_A.md) · [训练时长、分阶段解冻与评测](PLAN_A.md) · [四条新增路径及迁移细节](PLUS19.md)
+>
+> 按交接说明创建或更新 SpireNet-Plus 工作树后，在原 AMD 项目根目录执行 `& .\.venv19\Scripts\python.exe -X utf8 -u ..\SpireNet-Plus\plan19.py run --budget 50`。从 10 亿步续训约 5,000 万步，自动评测和归档。以下 ABC 与 633M 入口保留给旧版。
 
 > **19M A10 · 1B 实验分支**　[下载推理权重、完整断点、诊断轨迹与评测报告](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-1b-1000038400)　·　[ABC 实验说明](scripts/abc19/README.md)
 
