@@ -1,4 +1,4 @@
-> **Current branch · 19M value ablation** See [handoff](TEAMMATE_VALUE19.md) and [12-hour protocol](VALUE19.md). Use value19.py from the existing AMD project as described there when authorized to train. The following entries are historical.
+> **Current branch · Three-arm 19M comparison** See [handoff](TEAMMATE_VALUE19.md) and [12-hour protocol](TRIPLE19.md). Use triple19.py from the existing AMD project as described there when authorized to train. The following entries are historical.
 
 > **19M A10 · Plus 12 小时与四模型评测**　[评审入口与数据](benchmarks/amd19-plus1/README.md) · [队友评审提示词](benchmarks/amd19-plus1/REVIEW.md) · [权重、断点和轨迹](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-plus1-1134440448)　训练已暂停。以下启动命令仅供后续明确安排训练时参考。
 

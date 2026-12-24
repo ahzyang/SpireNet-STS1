@@ -1,4 +1,6 @@
-# SpireNet 19M · 价值蒸馏与跨片段监督
+# 旧版双组复现实验 · 价值蒸馏与跨片段监督
+
+> 当前 12 小时三组实验请使用 [triple19.py 的方案](TRIPLE19.md) 和 [队友执行指令](TEAMMATE_VALUE19.md)。下文保留旧双组实验的配置与路径。
 
 [独立复核报告](benchmarks/value19/README.md) · [逐状态数值](benchmarks/value19/states.csv) · [配置入口](value19.py) · [回放脚本](critic_replay.py)
 

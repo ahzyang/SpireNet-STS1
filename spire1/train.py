@@ -6,6 +6,7 @@ import argparse
 import copy
 import itertools
 import json
+import os
 import random
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -283,6 +284,12 @@ def restore(path, device="cpu"):
     net = Spire1(ck["args"]["size"], ck["args"]["text"])
     net.load_state_dict(ck["ema"], strict=True)
     return net.to(device).eval(), ck
+
+
+def extension_elapsed(args):
+    """A voluntary stop for the optional three-arm tail only. Never clears DRAIN."""
+    return (args.run.startswith("vlab_tri_") and args.critic_audit
+            and time.time() >= float(os.environ.get("SPIRE_EXTENSION_END", "inf")))
 
 
 def main(*, gate=None, amd_solo=False, curve_hook=None):
@@ -876,7 +883,7 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             used_version = published
             before_update = opt.param_groups[0].get("ema_steps", 0)
             swap_start = time.monotonic()
-            pause_pending = amd_solo and (run / "DRAIN").exists()
+            pause_pending = amd_solo and ((run / "DRAIN").exists() or extension_elapsed(args))
             if args.pipeline and step < stop and not pause_pending:
                 if args.publish_after:
                     # Hold one immutable rollout snapshot, with a tighter policy lag.
@@ -1054,7 +1061,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
                         row["audit_pause"] = "low utilization or excessive KL stops"
                         (run/"DRAIN").touch()
             print(json.dumps(row, allow_nan=False), file=sink, flush=True)
-            stopping = pause_pending or (course is not None and (run / "DRAIN").exists())
+            stopping = pause_pending or (course is not None and (run / "DRAIN").exists()) or (
+                amd_solo and extension_elapsed(args))
             if course is not None and args.run.startswith("a20_01_"):
                 stopping = stopping or (ROOT/"longrun"/"a20_01"/"PAUSE").exists()
             if step == start + 1 or step % args.save_every == 0 or step == stop or snapshot or stopping:

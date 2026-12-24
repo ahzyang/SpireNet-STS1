@@ -1,6 +1,6 @@
 # 19M 价值学习交叉验证
 
-[实验操作与停止条件](../../VALUE19.md) · [2880 个状态](states.csv) · [分幕汇总](summary.json) · [复算脚本](../../critic_replay.py)
+[三组实验与停止条件](../../TRIPLE19.md) · [2880 个状态](states.csv) · [分幕汇总](summary.json) · [复算脚本](../../critic_replay.py)
 
 本次结论来自原版 A 的已发布对局。没有新增训练、独立通关率测试或盲测。
 

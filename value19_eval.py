@@ -40,7 +40,7 @@ def validate(rows,first,n,complete):
         raise ValueError("Incomplete or mismatched seed panel")
 
 
-def evaluate(out,panel,label,path,step,limits,digest):
+def evaluate(out,panel,label,path,step,limits,digest,*,limit=None):
     first,n=limits
     dest=out/f"{panel}-{label}-{step}.json"
     partial=dest.with_suffix(".partial")
@@ -51,7 +51,10 @@ def evaluate(out,panel,label,path,step,limits,digest):
         raise ValueError("Unexpected cached result")
     rows=state["rows"]
     validate(rows,first,n,dest.exists())
-    if dest.exists():
+    stop=n if limit is None else limit
+    if stop%128 or not 0<stop<=n:
+        raise ValueError("Bad evaluation limit")
+    if dest.exists() or (stop<n and len(rows)>=stop):
         return
     import torch
     from spire1 import evaluate as ev
@@ -76,7 +79,7 @@ def evaluate(out,panel,label,path,step,limits,digest):
                 with torch.inference_mode():
                     if label in ("off","combat","target","route","build"):
                         disable(net,label)
-                    for i in range(len(rows),n,128):
+                    for i in range(len(rows),stop,128):
                         if (out/"DRAIN").exists() or time.time()>=float(os.environ["SPIRE_LAB_DEADLINE"]):
                             return
                         seeds=list(range(first+i,first+i+128))
@@ -86,7 +89,8 @@ def evaluate(out,panel,label,path,step,limits,digest):
                         validate(rows,first,i+128,True)
                         save(partial,state)
                         print(label,panel,len(rows),n,flush=True)
-                partial.replace(dest)
+                if len(rows)==n:
+                    partial.replace(dest)
             finally:
                 done.set()
                 worker.join()
@@ -95,9 +99,14 @@ def evaluate(out,panel,label,path,step,limits,digest):
 def summarize(out,arms):
     groups={}
     results={}
+    student_steps=set()
     for file in sorted(out.glob("*-*-*.json")):
         s=json.loads(file.read_bytes())
         m=s["meta"]
+        if m["panel"]=="validation" and m["label"] in arms:
+            student_steps.add(m["step"])
+            if len(student_steps)>1:
+                raise ValueError("Cannot compare students at different budgets")
         rows=s["rows"]
         validate(rows,m["first"],m["n"],True)
         n=len(rows)
@@ -112,8 +121,15 @@ def summarize(out,arms):
         groups.setdefault(key,{})[m["label"]]=rows
     contrasts={}
     for (panel,step),g in groups.items():
-        for a,b in [(arms[1],arms[0]),(arms[1],"T"),(arms[0],"T"),("P-dev","A"),
+        exploratory=[(arms[2],arms[1])] if len(arms)==3 else []
+        for a,b in [*((k,arms[0]) for k in arms[1:]), *((k,"T") for k in arms),
+                    *exploratory,("P-dev","A"),
                     ("A","T"),*(("F",k) for k in ("off","combat","target","route","build"))]:
             if a in g and b in g:
                 contrasts[f"{panel}-{step}-{a}_minus_{b}"]=paired_diff(g[a],g[b])
+        if panel=="validation" and len(arms)==3 and all(a in g for a in arms):
+            tests=[contrasts[f"{panel}-{step}-{a}_minus_{arms[0]}"] for a in arms[1:]]
+            first,second=sorted(tests,key=lambda d:d["p_exact"])
+            first["p_holm"]=min(1.,2*first["p_exact"])
+            second["p_holm"]=max(first["p_holm"],second["p_exact"])
     return dict(scores=results,contrasts=contrasts)

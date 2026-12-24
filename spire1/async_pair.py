@@ -449,7 +449,9 @@ class AsyncPair:
                 "publish_after": self.args.publish_after,
             }
         if "_completed" in sample:
+            from .episode_aux import label_counts
             detail.update(episode_available=len(completed), episode_used=used,
+                          episode_acts=label_counts(completed[:used]),
                           episode_loss=float(torch.stack(aux_loss).mean()) if aux_loss else None)
         return dict(
             s36.summarize(metrics),

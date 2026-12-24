@@ -318,7 +318,8 @@ def train(a, run, curve_hook=None):
         and row["physical_cards"] == [0]
         and (a.kick_pi is None or row["kick_pi"] == a.kick_pi)
         and (a.kick_v is None or row["kick_v"] == a.kick_v)
-        and (a.updates is None or step - start_step == a.updates or flag.exists())
+        and (a.updates is None or step - start_step == a.updates or flag.exists()
+             or engine.extension_elapsed(a))
     ):
         raise RuntimeError("Checkpoint verification failed")
     if a.critic_audit:

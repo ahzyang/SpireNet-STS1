@@ -18,6 +18,7 @@ from plus19 import copy_new
 
 ROOT = base.ROOT
 OUT = ROOT/"results/value19"
+PREFIX = "vlab_"
 META = json.loads((ROOT/"benchmarks/amd19-plus1/weights.json").read_bytes())
 ARMS = {"ctrl": .5, "v0": 0., "delayed": .5}
 START = 1050001408
@@ -27,7 +28,7 @@ OFF = ("off","combat","target","build","route")
 
 
 def runpath(arm):
-    return ROOT/"checkpoints"/("vlab_"+arm)
+    return ROOT/"checkpoints"/(PREFIX+arm)
 
 
 def sha(path):
@@ -140,14 +141,19 @@ def files(label,mark):
     return src,info["samples"]
 
 
-def report(arms):
+def report(arms, budget=None):
     from value19_eval import summarize
     result=summarize(OUT,arms)
+    if budget is not None:
+        result["budget"]=budget
     for arm in arms:
         path=runpath(arm)/"train.jsonl"
         if path.exists():
             rows=[json.loads(l) for l in path.read_bytes().splitlines(keepends=True) if l.endswith(b"\n")]
             if rows:
+                if budget and budget.get("final") and rows[-1]["steps"]>budget["final"]:
+                    result.setdefault("latest_including_extra",{})[arm]=metrics(rows)
+                    rows=[r for r in rows if r["steps"]<=budget["final"]]
                 result[arm]=metrics(rows)
     save(OUT/"report.json",result)
     print(json.dumps(result,indent=2))
@@ -184,10 +190,18 @@ def metrics(rows):
                       predicted=total("predicted")/max(n,1),teacher_gap=total("teacher_gap")/max(n,1),
                       target_gap=total("target_gap")/max(n,1),opposed=total("opposed")/max(n,1),
                       cosine=total("dot")/size if size else None)
-    return dict(steps=rows[-1]["steps"],rows_used=usage,stop_rate=stop,acts=audit)
+    result=dict(steps=rows[-1]["steps"],rows_used=usage,stop_rate=stop,acts=audit)
+    if "episode_used" in rows[-1]:
+        result["delayed_labels"] = {
+            "available": sum(r["episode_available"] for r in rows),
+            "used": sum(r["episode_used"] for r in rows),
+            "by_act": {a: {k: sum(r["episode_acts"][str(a)][k] for r in rows if "episode_acts" in r)
+                           for k in ("used","positive","cross_fragment")} for a in (1,2,3)}
+        }
+    return result
 
 
-def worker(old,action,label,mark):
+def worker(old,action,label,mark,limit=None):
     if not (old/"amd19.py").is_file() or old==ROOT:
         raise ValueError("Specify the previous AMD worktree")
     (old/"checkpoints").mkdir(exist_ok=True)
@@ -202,7 +216,7 @@ def worker(old,action,label,mark):
         else:
             from value19_eval import evaluate
             path,step=files(label,mark)
-            evaluate(OUT,action,label,path,step,PANELS[action],sha(path))
+            evaluate(OUT,action,label,path,step,PANELS[action],sha(path),limit=limit)
 
 
 def run(old,arms,hours):
