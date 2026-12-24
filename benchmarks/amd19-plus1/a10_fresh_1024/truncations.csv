@@ -1,0 +1,11 @@
+﻿model,seed,act,floor,last_recorded_encounter,decisions,end_turn_last_1000,consecutive_end_turn_at_cap,trace
+T,80641909,3,36,Three Shapes,4096,875,7,T6.jsonl
+A,80641259,3,45,Reptomancer,4096,398,0,A1.jsonl
+A,80641298,3,42,Three Shapes,4096,595,0,A2.jsonl
+A,80641347,3,35,Three Shapes,4096,428,0,A2.jsonl
+A,80641909,3,36,Three Shapes,4096,400,0,A6.jsonl
+P,80641347,3,35,Three Shapes,4096,1000,3453,P2.jsonl
+P,80641466,3,48,Sphere And Two Shapes,4096,1000,3225,P3.jsonl
+F,80641259,3,37,Three Shapes,4096,423,0,F1.jsonl
+F,80641347,3,35,Three Shapes,4096,1000,3453,F2.jsonl
+F,80641466,3,48,Sphere And Two Shapes,4096,1000,3220,F3.jsonl

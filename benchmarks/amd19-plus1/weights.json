@@ -1,0 +1,60 @@
+{
+  "T": {
+    "file": "teacher-3800085888.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/s49-19m-633487360/teacher-3800085888.pt",
+    "role": "inference",
+    "samples": 3800085888,
+    "sha256": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e",
+    "bytes": 17095650
+  },
+  "A": {
+    "file": "policy-a-1050001408.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/policy-a-1050001408.pt",
+    "role": "inference",
+    "samples": 1050001408,
+    "sha256": "55a04b4d4d1f69e6f3cbeeac612597ef11050067c553875ee1f174cb3e9f07f2",
+    "bytes": 77818802
+  },
+  "P": {
+    "file": "policy-plus1-1130004480.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/policy-plus1-1130004480.pt",
+    "role": "inference",
+    "samples": 1130004480,
+    "sha256": "da249423bab58ff893be6b98e57d7b59b575260dbfc5a6e3c41857976b2c3348",
+    "bytes": 78786034
+  },
+  "F": {
+    "file": "policy-plus1-1134440448.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/policy-plus1-1134440448.pt",
+    "role": "inference",
+    "samples": 1134440448,
+    "sha256": "5450b2572f8609b4f886adaf61cfd3bba30fa046d140f4010827425a59fd5a98",
+    "bytes": 78785880
+  },
+  "A-resume": {
+    "file": "resume-a-1050001408.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/resume-a-1050001408.pt",
+    "role": "resume",
+    "samples": 1050001408,
+    "optimizer_step": 131696,
+    "sha256": "76d663b4a5956458c6f4c4453ce2b87df62b009480987b9942693b9ff3853fbc",
+    "bytes": 311272309
+  },
+  "F-resume": {
+    "file": "resume-plus1-1134440448.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/resume-plus1-1134440448.pt",
+    "role": "resume",
+    "samples": 1134440448,
+    "optimizer_step": 142532,
+    "sha256": "298a1f1b9087911ffa24b8432a0de82087d8d7b92500e83b13804350ca978b35",
+    "bytes": 315138677
+  },
+  "P-dev": {
+    "file": "policy-plus1-1050001408.pt",
+    "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-plus1-1134440448/policy-plus1-1050001408.pt",
+    "role": "inference-dev-only",
+    "samples": 1050001408,
+    "bytes": 78786034,
+    "sha256": "9d0073f73e23e4151a65ef6f131c63e3a290b4c0b52bdb384a3f3d7548ee96dd"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "seed": 62000124,
+  "frames": 334,
+  "device": "cuda:0",
+  "logits_identical": true,
+  "baseline_s": 3.98499999998603,
+  "first_s": 2.4679999999934807,
+  "steady_s": 1.375,
+  "speedup": 2.898181818171658,
+  "singletons": 668,
+  "replays": 631,
+  "graphs": 7
+}

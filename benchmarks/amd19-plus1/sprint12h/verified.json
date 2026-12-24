@@ -1,0 +1,216 @@
+{
+  "steps": 1134440448,
+  "added": 134402048,
+  "rounds": 1727,
+  "opt": 142532,
+  "stage_start": {
+    "turn_lr": 1,
+    "top_lr": 11,
+    "lower_lr": 51
+  },
+  "training_s": 38802.0,
+  "session_s": 43089.5,
+  "wall_s": 43203.2,
+  "net_sps": 3463.8,
+  "wall_sps": 3110.9,
+  "trained": 133996544,
+  "kl_stops": 7,
+  "retries": 0,
+  "peak_reserved": 7612.0,
+  "peak_allocated": 3411.59326171875,
+  "profile": {
+    "learn_s": 22.3443,
+    "collect_s": 17.3353,
+    "decision_s": 16.7368,
+    "wait_s": 0.0298,
+    "input_s": 0.1671,
+    "env_s": 0.2973,
+    "finish_s": 0.1103
+  },
+  "hardware": {
+    "gpu_pct": {
+      "mean": 96.29,
+      "max": 100,
+      "min": 0
+    },
+    "board_w": {
+      "mean": 282.57,
+      "max": 443,
+      "min": 11
+    },
+    "used_mib": {
+      "mean": 10465.33,
+      "max": 12516,
+      "min": 2686
+    },
+    "edge_c": {
+      "mean": 56.61,
+      "max": 61,
+      "min": 43
+    },
+    "hotspot_c": {
+      "mean": 82.0,
+      "max": 94,
+      "min": 45
+    },
+    "vram_c": {
+      "mean": 68.47,
+      "max": 74,
+      "min": 43
+    },
+    "private_mib": {
+      "mean": 4229.77,
+      "max": 4599,
+      "min": 425
+    },
+    "rss_mib": {
+      "mean": 3047.98,
+      "max": 4092,
+      "min": 483
+    },
+    "ram_free_mib": {
+      "mean": 2860.36,
+      "max": 6005,
+      "min": 866
+    },
+    "commit_free_mib": {
+      "mean": 3824.12,
+      "max": 15233,
+      "min": 313
+    }
+  },
+  "eval_wall_s": 4278.5,
+  "endpoint_eval_s": 195.625,
+  "snapshots": 13,
+  "evaluated": 14,
+  "games": 7168,
+  "rows": [
+    {
+      "mark": "1010000000",
+      "steps": 1010077696,
+      "wins": 412,
+      "cuts": 1,
+      "seconds": 293.469,
+      "sha": "d2aa6902258b9bf66221080367d8feea562b9058bbf5c89d54b73c79461101ba"
+    },
+    {
+      "mark": "1020000000",
+      "steps": 1020039168,
+      "wins": 405,
+      "cuts": 1,
+      "seconds": 299.141,
+      "sha": "df6b0966ff1ad33c36abcf2285cc82566c25fb635c4a7914d3726c3c6c6f65f1"
+    },
+    {
+      "mark": "1030000000",
+      "steps": 1030000640,
+      "wins": 409,
+      "cuts": 1,
+      "seconds": 295.453,
+      "sha": "1dca25918d65a5cd023cabb6bb0d7c788a750fe3ae142d1c39e61d085f8817ee"
+    },
+    {
+      "mark": "1040000000",
+      "steps": 1040039936,
+      "wins": 410,
+      "cuts": 1,
+      "seconds": 301.781,
+      "sha": "5396a88e2ba3e9d804914af4deb30c4d805949d1e388b1a0a242ff417db21150"
+    },
+    {
+      "mark": "1050000000",
+      "steps": 1050001408,
+      "wins": 402,
+      "cuts": 0,
+      "seconds": 234.61,
+      "sha": "9d0073f73e23e4151a65ef6f131c63e3a290b4c0b52bdb384a3f3d7548ee96dd"
+    },
+    {
+      "mark": "1060000000",
+      "steps": 1060040704,
+      "wins": 408,
+      "cuts": 1,
+      "seconds": 399.437,
+      "sha": "d70074fb03089f5d200c0fa2a36626b1198e115531dbb32ff3779a1e81e1c74f"
+    },
+    {
+      "mark": "1070000000",
+      "steps": 1070002176,
+      "wins": 415,
+      "cuts": 1,
+      "seconds": 399.188,
+      "sha": "c7f235a70d7ac3a60314963ed53b0b709f5ba912642517e387aec0b50af3dd2d"
+    },
+    {
+      "mark": "1080000000",
+      "steps": 1080041472,
+      "wins": 415,
+      "cuts": 2,
+      "seconds": 356.766,
+      "sha": "723d368d1481385afe8d52d4289b78df407b90c1e87ab9ecd92f3b9cf026e39f"
+    },
+    {
+      "mark": "1090000000",
+      "steps": 1090002944,
+      "wins": 407,
+      "cuts": 1,
+      "seconds": 242.688,
+      "sha": "cdc2f0eb694e68559652dbc9b58c70b713177b9318ca13e783a68ff189251f09"
+    },
+    {
+      "mark": "1100000000",
+      "steps": 1100042240,
+      "wins": 411,
+      "cuts": 2,
+      "seconds": 322.953,
+      "sha": "33e79c8a512a89b30f37202b11fe6a7d7922c4eb935c6b1cde6e830dba8d2f28"
+    },
+    {
+      "mark": "1110000000",
+      "steps": 1110003712,
+      "wins": 404,
+      "cuts": 3,
+      "seconds": 426.235,
+      "sha": "6e01671d088bfe73cd4c87f109875251c816a656f8a0923e4b410c1ab5d2aeb3"
+    },
+    {
+      "mark": "1120000000",
+      "steps": 1120043008,
+      "wins": 407,
+      "cuts": 2,
+      "seconds": 309.047,
+      "sha": "e3f12e6c8559a716abf75fa00678fbf79dd209358e594a66cf36099d4b199c0d"
+    },
+    {
+      "mark": "1130000000",
+      "steps": 1130004480,
+      "wins": 423,
+      "cuts": 2,
+      "seconds": 397.703,
+      "sha": "da249423bab58ff893be6b98e57d7b59b575260dbfc5a6e3c41857976b2c3348"
+    },
+    {
+      "mark": "endpoint",
+      "steps": 1134440448,
+      "wins": 412,
+      "cuts": 1,
+      "seconds": 195.625,
+      "sha": "5450b2572f8609b4f886adaf61cfd3bba30fa046d140f4010827425a59fd5a98"
+    }
+  ],
+  "clock": {
+    "start": 1798050372.1042233,
+    "deadline": 1798093572.1042233,
+    "started": "2026-12-23T13:26:12-05:00",
+    "end": "2026-12-24T01:26:12-05:00"
+  },
+  "completed": {
+    "paused": true,
+    "steps": 1134440448,
+    "optimizer": 142532,
+    "sha256": "298a1f1b9087911ffa24b8432a0de82087d8d7b92500e83b13804350ca978b35",
+    "policy": "5450b2572f8609b4f886adaf61cfd3bba30fa046d140f4010827425a59fd5a98",
+    "time": 1798093865.8942108,
+    "deadline": 1798093572.1042233
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "source": "f7ae13f56c0824705580963e4d36999c6237fe92654dc3f5fa91c486d2378349",
+  "runs": {
+    "A": {
+      "group": "A",
+      "steps": 1050001408,
+      "optimizer": 131696,
+      "paused": true,
+      "wall_s": 14732.688,
+      "sha256": "76d663b4a5956458c6f4c4453ce2b87df62b009480987b9942693b9ff3853fbc",
+      "policy": "e5dbcc62a9a6a13a620c5d0d1d40ec234631808155de2b87443846490e82b1b6",
+      "stats": {
+        "gpu_pct": {
+          "low": 0,
+          "peak": 100,
+          "mean": 97.917
+        },
+        "board_w": {
+          "low": 35,
+          "peak": 423,
+          "mean": 290.151
+        },
+        "edge_c": {
+          "low": 45,
+          "peak": 61,
+          "mean": 58.355
+        },
+        "hotspot_c": {
+          "low": 48,
+          "peak": 89,
+          "mean": 82.61
+        },
+        "used_mib": {
+          "low": 3283,
+          "peak": 11112,
+          "mean": 9723.05
+        },
+        "private_mib": {
+          "low": 370,
+          "peak": 4508,
+          "mean": 4110.001
+        },
+        "ram_free_mib": {
+          "low": 1287,
+          "peak": 4784,
+          "mean": 3351.709
+        },
+        "commit_free_mib": {
+          "low": 1599,
+          "peak": 12378,
+          "mean": 3930.418
+        }
+      },
+      "changed_args": [
+        "confidence_mode",
+        "resume",
+        "run",
+        "updates"
+      ],
+      "optimizer_states": 189,
+      "verified_ema": true,
+      "verified_diagnostics": 3,
+      "verified_games": 2560,
+      "steps_per_s": 3391.3
+    },
+    "B": {
+      "group": "B",
+      "steps": 1050001408,
+      "optimizer": 131680,
+      "paused": true,
+      "wall_s": 14922.969,
+      "sha256": "40d50cf5273a545218456cca94c692b5f20d37ec897677899fe4e316b5103509",
+      "policy": "b41a4bf46a5c42425c2b6798950e5ec741c2b3e3795835b4e96811bdd56dd3f3",
+      "stats": {
+        "gpu_pct": {
+          "low": 0,
+          "peak": 100,
+          "mean": 97.863
+        },
+        "board_w": {
+          "low": 35,
+          "peak": 438,
+          "mean": 289.427
+        },
+        "edge_c": {
+          "low": 46,
+          "peak": 62,
+          "mean": 58.081
+        },
+        "hotspot_c": {
+          "low": 48,
+          "peak": 89,
+          "mean": 82.43
+        },
+        "used_mib": {
+          "low": 2582,
+          "peak": 11857,
+          "mean": 10256.135
+        },
+        "private_mib": {
+          "low": 370,
+          "peak": 4464,
+          "mean": 4105.977
+        },
+        "ram_free_mib": {
+          "low": 413,
+          "peak": 5341,
+          "mean": 3151.467
+        },
+        "commit_free_mib": {
+          "low": 340,
+          "peak": 15459,
+          "mean": 3458.795
+        }
+      },
+      "changed_args": [
+        "confidence_mode",
+        "resume",
+        "run",
+        "updates"
+      ],
+      "optimizer_states": 189,
+      "verified_ema": true,
+      "verified_diagnostics": 3,
+      "verified_games": 2560,
+      "steps_per_s": 3348.1
+    },
+    "C": {
+      "group": "C",
+      "steps": 1050001408,
+      "optimizer": 131694,
+      "paused": true,
+      "wall_s": 14919.391,
+      "sha256": "5c9e402acf3855008ab2a6c86a16be4e32218b35ab340b837d54735f6e5f36ad",
+      "policy": "801bda67594dc67a3eb37f4cff3342ac1f301b5ec0a3288a9dcb7dc3fc581ab3",
+      "stats": {
+        "gpu_pct": {
+          "low": 0,
+          "peak": 100,
+          "mean": 97.01
+        },
+        "board_w": {
+          "low": 12,
+          "peak": 416,
+          "mean": 284.855
+        },
+        "edge_c": {
+          "low": 46,
+          "peak": 61,
+          "mean": 58.018
+        },
+        "hotspot_c": {
+          "low": 48,
+          "peak": 88,
+          "mean": 82.235
+        },
+        "used_mib": {
+          "low": 3282,
+          "peak": 10760,
+          "mean": 9830.207
+        },
+        "private_mib": {
+          "low": 370,
+          "peak": 4433,
+          "mean": 4118.579
+        },
+        "ram_free_mib": {
+          "low": 2421,
+          "peak": 6186,
+          "mean": 3598.58
+        },
+        "commit_free_mib": {
+          "low": 3154,
+          "peak": 15239,
+          "mean": 4619.119
+        }
+      },
+      "changed_args": [
+        "confidence_mode",
+        "kick_pi",
+        "resume",
+        "run",
+        "updates"
+      ],
+      "optimizer_states": 189,
+      "verified_ema": true,
+      "verified_diagnostics": 3,
+      "verified_games": 2560,
+      "steps_per_s": 3348.9
+    }
+  },
+  "verified_pairs": 15
+}

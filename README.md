@@ -1,3 +1,5 @@
+> **19M A10 · Plus 12 小时与四模型评测**　[评审入口与数据](benchmarks/amd19-plus1/README.md) · [队友评审提示词](benchmarks/amd19-plus1/REVIEW.md) · [权重、断点和轨迹](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-plus1-1134440448)　训练已暂停。以下启动命令仅供后续明确安排训练时参考。
+
 > **AMD 1B Plus · 方案 A**　[队友从这里开始](TEAMMATE_PLAN_A.md) · [训练时长、分阶段解冻与评测](PLAN_A.md) · [四条新增路径及迁移细节](PLUS19.md)
 >
 > 按交接说明创建或更新 SpireNet-Plus 工作树后，在原 AMD 项目根目录执行 `& .\.venv19\Scripts\python.exe -X utf8 -u ..\SpireNet-Plus\plan19.py run --budget 50`。从 10 亿步续训约 5,000 万步，自动评测和归档。以下 ABC 与 633M 入口保留给旧版。

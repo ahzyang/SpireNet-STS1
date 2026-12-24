@@ -1,0 +1,20 @@
+{
+  "start": 55100000,
+  "n": 128,
+  "decisions": 79637,
+  "choices": 73434,
+  "mean_gap": 0.567969527689399,
+  "kick_c": 1.341742688619664,
+  "gap_hist": [
+    12099,
+    4967,
+    2910,
+    2257,
+    51201
+  ],
+  "source": "fb8b8b7df5c994e6753934c83934c27caccc50d138958b49c62064dfb64840e8",
+  "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e",
+  "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2",
+  "protocol": "1B EMA FP32 S49 stochastic policy, multi-choice actions only",
+  "gaps_sha": "8a32f97750b235480331067b4d99dc775b159599e122a8e9418a8339c6bdbfc3"
+}

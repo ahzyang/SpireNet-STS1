@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang=zh-CN><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpireNet · Plus 12 小时训练</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#1b302e;margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:34px 4vw}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em}h2{font-size:18px}small,footer,.sub{color:#516c6a;font-size:13px}header,nav,.key{display:flex;flex-wrap:wrap;align-items:center;gap:13px}header{justify-content:space-between;margin-bottom:20px}#stage{background:#dbede4;color:#126449;border-radius:20px;padding:5px 16px;font-weight:bold}section{margin:16px 0;padding:20px;background:white;border:1px solid #dfe6e2;border-radius:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpis div{display:flex;flex-direction:column}.kpis b{font-size:clamp(19px,2.5vw,27px)}.key{font-size:13px;margin:8px 0}svg{width:100%;display:block}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e4ebe7;padding:8px 12px}td:first-child,th:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}a{color:#006c69}nav{margin-top:10px}@media(max-width:680px){main{padding:16px 12px}.kpis{grid-template-columns:1fr 1fr}section{padding:13px}}
+</style><main><header><div><small>SPIRENET　 /　A10　 /　RX 9070 XT</small><h1>19M Plus · 12 小时续训</h1></div><div id=stage></div></header>
+<div class=sub id=clock></div><section id=summary class=kpis></section>
+<section><h2>固定种子通关率</h2><div class=key id=legend></div><div id=quality></div><p class=sub>每次 512 局，铁甲战士 A10 前三幕，EMA 贪心决策。Plus 与原版共享 1B 起点，4M 教师为固定参照。横轴单位为百万环境步。</p></section>
+<section><h2>训练速度与开销</h2><div id=perf></div><p class=sub id=cost></p><p class=sub id=gpu></p></section>
+<section><h2>Plus 逐次评测</h2><p class=sub>独赢与丢局均相对 4M 教师。动作一致率和策略 KL 取 11,934 个多选局面。</p><div class=scroll><table><thead><tr><th>步数 M</th><th>通过</th><th>通关率</th><th>独赢</th><th>丢局</th><th>平均楼层</th><th>一致率</th><th>策略 KL</th><th>耗时</th></tr></thead><tbody id=rows></tbody></table></div></section>
+<footer><span id=stamp></span><nav id=files><a href="training.csv">训练明细</a><a href="status.json">运行状态</a><a href="gpu_graph_ms.json">GPU 计时</a></nav></footer>
+</main>
+<script>
+const data=/*DATA*/,d=data.status,$=k=>document.getElementById(k),mill=x=>(x/1e6).toFixed(2),pct=x=>x.toFixed(2)+'%',gib=x=>(x/1024).toFixed(2)+' GiB';
+const colors={A:'#4173b4',B:'#9b71c9',C:'#db8933',Plus:'#00765b','4M':'#485854'},names={A:'A 原版',B:'B 自适应',C:'C 固定降权',Plus:'Plus', '4M':'4M 教师'};
+$('stage').textContent=d.done?'已保存并暂停':d.paused?'收到暂停请求':d.active?d.stage+'训练中':'正在核对进度';
+$('clock').textContent='计划停止 '+d.end.replace('T',' ')+'　 ·　已完成 '+d.rounds+' 轮　 ·　累计优化器更新 '+d.opt+(d.activity?.stage==='gpu_eval'?'　 ·　正在评测 '+d.activity.completed+'/512':'');
+$('summary').innerHTML=[['总环境步',mill(d.steps)+' M'],['近期训练速度',d.speed+' 步/秒'],['GPU 利用率',d.gpu_pct+'%'],['显存峰值 · 整卡',gib(d.peak_vram)]].map(([n,v])=>'<div><small>'+n+'</small><b>'+v+'</b></div>').join('');
+$('legend').innerHTML=Object.keys(colors).map(k=>'<b style="color:'+colors[k]+'">● '+names[k]+'</b>').join('');
+function plot(id,series,quality){
+const W=Math.max(318,$(id).clientWidth),H=quality?285:183,m=quality?44:55,R=W-22;
+const v=Object.values(series).flat();if(!v.length)return;
+const x0=1000,x1=Math.max(quality?1050:1002,Math.ceil(Math.max(...v.map(p=>p[0]))));
+const vals=v.map(p=>p[1]),lo=quality?Math.min(76,Math.floor(Math.min(...vals))-1):Math.floor(Math.min(...vals)/100)*100-100,hi=quality?Math.max(88,Math.ceil(Math.max(...vals))+1):Math.ceil(Math.max(...vals)/100)*100+100;
+const X=x=>m+(x-x0)/(x1-x0)*(R-m),Y=y=>H-30-(y-lo)/(hi-lo)*(H-50);
+let s='<svg viewBox="0 0 '+W+' '+H+'" role="img">';
+for(let i=0;i<=4;i++){
+let a=lo+(hi-lo)*i/4,b=x0+(x1-x0)*i/4;
+s+='<path d="M'+m+' '+Y(a)+' H'+R+'" stroke="#e2eae5"/><g fill="#556c68" font-size="11"><text x="'+(m-6)+'" y="'+(Y(a)+4)+'" text-anchor="end">'+(+a.toFixed(1))+(quality?'%':'')+'</text><text x="'+X(b)+'" y="'+(H-6)+'" text-anchor="middle">'+(+b.toFixed(1))+'</text></g>'}
+for(const [k,arr] of Object.entries(series)){
+s+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="'+(k==='Plus'?3:1.7)+'" stroke-dasharray="'+(k==='4M'?'6 4':'none')+'" points="'+arr.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+for(const [x,y] of arr)if(k!=='4M')s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(quality?4:2)+'" fill="'+colors[k]+'"><title>'+k+' · '+x.toFixed(2)+'M · '+y.toFixed(2)+'</title></circle>'}
+$(id).innerHTML=s+'</svg>'}
+function draw(){plot('quality',data.curves,true);plot('perf',{Plus:data.speed},false)} draw();window.addEventListener('resize',draw);
+$('cost').textContent='每 10 轮平均速度（步/秒），扣除评测。近 '+d.recent+' 轮平均学习 '+d.learn+' 秒，采样 '+d.collect+' 秒，两者重叠。等待采样 '+d.wait+' 秒。KL 提前结束 '+d.kl_stops+' 轮，分配重试 '+d.retries+' 次。';
+$('gpu').textContent='最近一分钟约 '+d.watts+' W，核心 '+d.edge+'°C，热点 '+d.hot+'°C，最高热点 '+d.peak_hot+'°C。PyTorch 预留峰值 '+gib(d.alloc_peak)+'。';
+$('rows').innerHTML=data.results.slice().reverse().map(z=>'<tr>'+[mill(z.steps),z.wins+'/512',pct(z.win_pct),z.teacher_new_wins,z.teacher_lost_wins,z.avg_floor.toFixed(2),pct(z.all_agreement),z.all_kl.toFixed(5),Math.round(z.seconds)+' 秒'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="9">首次评测将在 1,010M 步进行。</td></tr>';
+$('stamp').textContent='数据更新于 '+d.updated.replace('T',' ');
+if(data.results.length)$('files').innerHTML+='<a href="scores.csv">评测指标</a><a href="episodes.csv">逐局胜负</a>';
+if(!d.done)setTimeout(()=>location.reload(),38000);
+</script></html>

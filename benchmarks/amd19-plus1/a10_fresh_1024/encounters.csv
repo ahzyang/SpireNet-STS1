@@ -1,0 +1,155 @@
+﻿id,act,room,reason,nonwins
+T,1,BOSS,The Guardian,7
+T,1,BOSS,Hexaghost,7
+T,1,BOSS,Slime Boss,5
+T,1,ELITE,Gremlin Nob,3
+T,1,ELITE,Lagavulin,2
+T,1,MONSTER,Exordium Thugs,2
+T,1,MONSTER,Lots Of Slimes,1
+T,1,ELITE,Three Sentries,1
+T,2,BOSS,Collector,21
+T,2,BOSS,Automaton,20
+T,2,BOSS,Champ,18
+T,2,ELITE,Gremlin Leader,10
+T,2,ELITE,Book Of Stabbing,5
+T,2,ELITE,Slavers,4
+T,2,MONSTER,Sentry And Sphere,2
+T,2,MONSTER,Shelled Parasite And Fungi,2
+T,2,EVENT,MASKED_BANDITS_EVENT,1
+T,2,MONSTER,Chosen And Byrds,1
+T,2,MONSTER,Centurion And Healer,1
+T,3,BOSS,Time Eater,15
+T,3,BOSS,Donu And Deca,14
+T,3,BOSS,Awakened One,11
+T,3,ELITE,Giant Head,5
+T,3,ELITE,Nemesis,5
+T,3,ELITE,Reptomancer,4
+T,3,MONSTER,Four Shapes,2
+T,3,MONSTER,Maw,2
+T,3,MONSTER,Spire Growth,2
+T,3,MONSTER,Writhing Mass,1
+T,3,MONSTER,Transient,1
+T,3,MONSTER,Sphere And Two Shapes,1
+T,3,,步数上限,1
+T,3,MONSTER,Three Shapes,1
+T,3,MONSTER,Jaw Worm Horde,1
+A,1,BOSS,Hexaghost,15
+A,1,BOSS,Slime Boss,9
+A,1,ELITE,Lagavulin,5
+A,1,BOSS,The Guardian,5
+A,1,ELITE,Gremlin Nob,2
+A,1,MONSTER,Red Slaver,1
+A,1,MONSTER,Exordium Thugs,1
+A,1,ELITE,Three Sentries,1
+A,1,EVENT,Three Sentries,1
+A,1,MONSTER,Large Slime,1
+A,1,EVENT,LAGAVULIN_EVENT,1
+A,2,BOSS,Automaton,28
+A,2,BOSS,Champ,21
+A,2,BOSS,Collector,17
+A,2,ELITE,Book Of Stabbing,6
+A,2,ELITE,Gremlin Leader,5
+A,2,ELITE,Slavers,3
+A,2,EVENT,MASKED_BANDITS_EVENT,3
+A,2,MONSTER,Snake Plant,2
+A,2,EVENT,Cursed Tome,2
+A,2,MONSTER,Sentry And Sphere,2
+A,2,MONSTER,Centurion And Healer,2
+A,2,MONSTER,Shelled Parasite And Fungi,2
+A,2,MONSTER,Three Cultist,1
+A,2,MONSTER,Snecko,1
+A,2,MONSTER,Cultist And Chosen,1
+A,3,BOSS,Donu And Deca,28
+A,3,BOSS,Time Eater,23
+A,3,BOSS,Awakened One,19
+A,3,ELITE,Nemesis,6
+A,3,MONSTER,Sphere And Two Shapes,4
+A,3,MONSTER,Four Shapes,4
+A,3,MONSTER,Writhing Mass,4
+A,3,,步数上限,4
+A,3,ELITE,Giant Head,3
+A,3,ELITE,Reptomancer,2
+A,3,MONSTER,Jaw Worm Horde,2
+A,3,MONSTER,Three Darklings,2
+A,3,MONSTER,Spire Growth,1
+A,3,MONSTER,Transient,1
+A,3,MONSTER,Maw,1
+P,1,BOSS,Hexaghost,12
+P,1,BOSS,The Guardian,6
+P,1,ELITE,Lagavulin,5
+P,1,BOSS,Slime Boss,5
+P,1,ELITE,Gremlin Nob,4
+P,1,MONSTER,Lots Of Slimes,2
+P,1,MONSTER,Large Slime,2
+P,1,MONSTER,Gremlin Gang,1
+P,1,EVENT,LAGAVULIN_EVENT,1
+P,1,ELITE,Three Sentries,1
+P,2,BOSS,Automaton,31
+P,2,BOSS,Collector,21
+P,2,BOSS,Champ,19
+P,2,ELITE,Slavers,12
+P,2,ELITE,Book Of Stabbing,8
+P,2,ELITE,Gremlin Leader,7
+P,2,EVENT,MASKED_BANDITS_EVENT,3
+P,2,MONSTER,Centurion And Healer,3
+P,2,MONSTER,Snake Plant,2
+P,2,MONSTER,Shelled Parasite And Fungi,2
+P,2,MONSTER,Three Cultist,1
+P,2,MONSTER,Sentry And Sphere,1
+P,2,MONSTER,Chosen And Byrds,1
+P,3,BOSS,Time Eater,20
+P,3,BOSS,Donu And Deca,14
+P,3,BOSS,Awakened One,12
+P,3,ELITE,Nemesis,9
+P,3,ELITE,Reptomancer,6
+P,3,MONSTER,Writhing Mass,5
+P,3,ELITE,Giant Head,4
+P,3,MONSTER,Sphere And Two Shapes,4
+P,3,MONSTER,Transient,4
+P,3,MONSTER,Three Darklings,3
+P,3,,步数上限,2
+P,3,MONSTER,Three Shapes,2
+P,3,MONSTER,Maw,2
+P,3,MONSTER,Jaw Worm Horde,1
+P,3,MONSTER,Four Shapes,1
+F,1,BOSS,Hexaghost,14
+F,1,BOSS,Slime Boss,6
+F,1,ELITE,Lagavulin,5
+F,1,BOSS,The Guardian,4
+F,1,ELITE,Gremlin Nob,3
+F,1,MONSTER,Lots Of Slimes,2
+F,1,MONSTER,Large Slime,2
+F,1,MONSTER,Exordium Thugs,1
+F,1,MONSTER,Gremlin Gang,1
+F,1,EVENT,LAGAVULIN_EVENT,1
+F,1,ELITE,Three Sentries,1
+F,2,BOSS,Automaton,27
+F,2,BOSS,Collector,22
+F,2,BOSS,Champ,20
+F,2,ELITE,Book Of Stabbing,8
+F,2,ELITE,Gremlin Leader,7
+F,2,ELITE,Slavers,6
+F,2,MONSTER,Centurion And Healer,4
+F,2,MONSTER,Shelled Parasite And Fungi,3
+F,2,EVENT,MASKED_BANDITS_EVENT,2
+F,2,MONSTER,Three Cultist,1
+F,2,EVENT,Cursed Tome,1
+F,2,MONSTER,Sentry And Sphere,1
+F,2,MONSTER,Snake Plant,1
+F,2,MONSTER,Chosen And Byrds,1
+F,3,BOSS,Time Eater,23
+F,3,BOSS,Donu And Deca,18
+F,3,BOSS,Awakened One,15
+F,3,ELITE,Nemesis,11
+F,3,ELITE,Giant Head,4
+F,3,MONSTER,Transient,4
+F,3,ELITE,Reptomancer,4
+F,3,,步数上限,3
+F,3,MONSTER,Four Shapes,3
+F,3,MONSTER,Maw,2
+F,3,MONSTER,Spire Growth,2
+F,3,MONSTER,Writhing Mass,2
+F,3,MONSTER,Sphere And Two Shapes,2
+F,3,MONSTER,Three Darklings,2
+F,3,MONSTER,Jaw Worm Horde,1
+F,3,MONSTER,Three Shapes,1

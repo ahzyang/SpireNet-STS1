@@ -1,0 +1,83 @@
+{
+  "locked": "2026-12-24T01:51:25-05:00",
+  "first": 80641024,
+  "last": 80642047,
+  "n": 1024,
+  "batch": 128,
+  "seed_sha": "83c2824d2b72123bd73fed95cf316340f9d932b4fbc5f6dabb900c60fc32dd28",
+  "checked_files": 1014,
+  "checked_bytes": 730186747,
+  "overlap": 0,
+  "excluded": [
+    [
+      62000000,
+      62000511
+    ],
+    [
+      55100000,
+      55100127
+    ],
+    [
+      78123000,
+      78125047
+    ],
+    [
+      33000000,
+      33000511
+    ]
+  ],
+  "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2",
+  "strategy": "FP32 EMA greedy, no guard, truncated = nonwin",
+  "device": "cuda:0 via ROCm",
+  "hero": "ironclad",
+  "asc": 10,
+  "final_act": false,
+  "cap": 4096,
+  "models": {
+    "T": {
+      "file": "downloads\\teacher-3800085888.pt",
+      "name": "4M teacher",
+      "samples": 3800085888,
+      "sha256": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e",
+      "dev_wins": 442
+    },
+    "A": {
+      "file": "..\\SpireNet-STS1-19M-633M\\checkpoints\\a10_1b_1050_a\\curve-1050000000.pt",
+      "name": "19M A 1.05B",
+      "samples": 1050001408,
+      "sha256": "55a04b4d4d1f69e6f3cbeeac612597ef11050067c553875ee1f174cb3e9f07f2",
+      "dev_wins": 419
+    },
+    "P": {
+      "file": "checkpoints\\a10_plus1\\curve-1130000000.pt",
+      "name": "Plus 1.13B",
+      "samples": 1130004480,
+      "sha256": "da249423bab58ff893be6b98e57d7b59b575260dbfc5a6e3c41857976b2c3348",
+      "dev_wins": 423
+    },
+    "F": {
+      "file": "checkpoints\\a10_plus1\\policy.pt",
+      "name": "Plus final",
+      "samples": 1134440448,
+      "sha256": "5450b2572f8609b4f886adaf61cfd3bba30fa046d140f4010827425a59fd5a98",
+      "dev_wins": 412
+    }
+  },
+  "primary": "P-A",
+  "others": [
+    "A-T",
+    "P-T",
+    "F-T",
+    "F-A",
+    "F-P"
+  ],
+  "comparison": "First minus second; paired 10000 bootstrap CI rng 1587; exact two-sided McNemar, unadjusted",
+  "code": {
+    "spire1/model.py": "b17da939e293ccd7b82af5b48ef332b425b376e783c983b9eba42de20e9aff07",
+    "spire1/expand.py": "0739af123d28aa308018a9062b6acf051e3df2ceb7d1ae48fba19ecbdeaac416",
+    "spire1/turn.py": "ebf7134885d3d7ac6cb5c8f724f0875cac928fefb2db55b767a65412b49b3c4b",
+    "spire1/evaluate.py": "62ee70b54c2cd59cb983daa7fecfcc874131a856d92e0d6ff4e4ec47a0a23a47",
+    "spire1/train.py": "3d402204e6a6aa26583f6deafea8ce2f545a2b8ad8a8ab234e8581a5bf9410e2",
+    "spire1/env.py": "073f18f8527d4977bae548c5c08eae2fc076b70ebe276d1060796950abf9a93e"
+  }
+}

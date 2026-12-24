@@ -1,0 +1,8 @@
+{
+  "card": "AMD Radeon RX 9070 XT",
+  "torch": "2.13.0+rocm10.1.0",
+  "hip": "7.16.26385",
+  "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2",
+  "precision": "fp32",
+  "batch": 128
+}
