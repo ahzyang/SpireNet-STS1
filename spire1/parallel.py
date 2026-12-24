@@ -53,6 +53,8 @@ class Worker:
             self.ids = torch.arange(args.micro, device=self.device)
             self.counts = torch.full((4,), float(args.batch), device=self.device)
             extra = len(s36.CONFIDENCE_FIELDS) if getattr(args, "confidence_mode", None) else 0
+            if getattr(args, "critic_audit", False):
+                extra += len(s36.CRITIC_FIELDS)
             self.stats = torch.zeros(8 + extra, device=self.device)
             # All activations die before the next backward replay. Persistent
             # gradients and scores are external to the per-worker scratch pool.

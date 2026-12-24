@@ -388,6 +388,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
     p.add_argument("--lag-stats", action="store_true")
     p.add_argument("--kl-feedback", action="store_true", help="Carry a bounded KL-based LR cap across iterations")
     p.add_argument("--confidence-mode", choices=("fixed", "adaptive"))
+    p.add_argument("--critic-audit", action="store_true")
+    p.add_argument("--episode-aux", action="store_true")
     p.add_argument("--kick-pi", type=float, default=1.0)
     p.add_argument("--kick-v", type=float, default=0.5)
     p.add_argument("--lean-snapshot", action="store_true")
@@ -411,6 +413,10 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
         )
     args = p.parse_args()
     fast_kick = args.s49_pair and args.async_pair
+    if args.episode_aux and not (args.critic_audit and args.fast_rollout and args.epochs == 1):
+        raise ValueError("Delayed outcomes require a single-pass audited AMD rollout")
+    if args.critic_audit and args.confidence_mode != "fixed":
+        raise ValueError("Critic audit requires fixed AMD guidance")
     solo_kick = args.s49_solo
     if args.confidence_mode and not (amd_solo and fast_kick and solo_kick and args.phase == 1):
         raise ValueError("Confidence weighting requires the AMD S49 A10 recipe")
@@ -856,6 +862,7 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             return pool.submit(collect, ver)
 
         future = submit(start) if args.pipeline else None
+        audit_window = deque(maxlen=50)
         for step in steps:
             started = time.monotonic()
             if future:
@@ -886,6 +893,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             swap_s = time.monotonic() - swap_start
             kick = 0.0
             if args.s49 and teacher is not None:
+                if args.critic_audit and (release is not None or (run / "KICK_RELEASE").exists()):
+                    raise RuntimeError("Teacher release would invalidate the value comparison")
                 if args.phase == 1 and release is None and (run / "KICK_RELEASE").is_file():
                     release = step - 1
                 kick = s36.kick_weight(step - 1, release, args.fade)
@@ -1036,6 +1045,14 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
                     actor.fast = getattr(old_actor, "fast", None)
                     if args.pipeline:
                         future = submit(step)
+            if args.critic_audit:
+                audit_window.append((row["trained_rows"], int(row["kl_stop"])))
+                if len(audit_window) == 50:
+                    halves = (list(audit_window)[:25], list(audit_window)[25:])
+                    if (all(sum(n for n, _ in block) < .95*25*args.envs*args.horizon for block in halves)
+                            or all(sum(k for _, k in block) > 2.5 for block in halves)):
+                        row["audit_pause"] = "low utilization or excessive KL stops"
+                        (run/"DRAIN").touch()
             print(json.dumps(row, allow_nan=False), file=sink, flush=True)
             stopping = pause_pending or (course is not None and (run / "DRAIN").exists())
             if course is not None and args.run.startswith("a20_01_"):

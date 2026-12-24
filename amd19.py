@@ -127,6 +127,12 @@ def amd_recipe(a, resume):
     args[args.index("--publish-after") + 1] = str(a.publish_after)
     if getattr(a, "kick_pi", None) is not None:
         args[args.index("--kick-pi") + 1] = str(a.kick_pi)
+    if getattr(a, "kick_v", None) is not None:
+        args[args.index("--kick-v") + 1] = str(a.kick_v)
+    if getattr(a, "critic_audit", False):
+        args.append("--critic-audit")
+    if getattr(a, "episode_aux", False):
+        args.append("--episode-aux")
     if getattr(a, "confidence_mode", None):
         args.extend(["--confidence-mode", a.confidence_mode])
     args.extend("--" + k.replace("_", "-") for k in TRIALS if getattr(a, k))
@@ -188,11 +194,19 @@ def status(run):
 
 def monitor(run, gpu, done, start, timeout, seconds=None):
     try:
+        deadline = float(os.environ.get("SPIRE_LAB_DEADLINE", "0"))
+        low_since = None
         with (run / "amd.jsonl").open("a", encoding="utf8") as f:
             while not done.is_set():
                 v = dict(**gpu.read(), **ram())
                 v.update(elapsed_s=round(time.monotonic()-start,3), cpu_s=round(time.process_time(),3))
                 print(json.dumps(v), file=f, flush=True)
+                if deadline:
+                    low_since = (low_since or time.monotonic()) if v["commit_free_mib"] < 1024 else None
+                    if (time.time() >= deadline or
+                            (low_since and time.monotonic()-low_since >= 30)):
+                        if not (run / "DRAIN").exists():
+                            request_pause(run)
                 if seconds and v["elapsed_s"] >= seconds and not (run / "DRAIN").exists():
                     request_pause(run)
                 if (
@@ -234,6 +248,10 @@ def train(a, run, curve_hook=None):
             "Missing latest.pt in existing run. Review the run before retrying."
         )
     source = latest if latest.exists() else base.ASSETS[0]
+    if a.critic_audit:
+        if not latest.is_file() or (run / "KICK_RELEASE").exists():
+            raise ValueError("Value experiment needs its own prepared, guided checkpoint")
+        validate_value_run(source, a)
     if a.expanded:
         if not latest.is_file():
             raise SystemExit("Missing expanded latest.pt. Use expand19.py prepare first.")
@@ -299,9 +317,14 @@ def train(a, run, curve_hook=None):
         and row["trained_rows"] > 0
         and row["physical_cards"] == [0]
         and (a.kick_pi is None or row["kick_pi"] == a.kick_pi)
+        and (a.kick_v is None or row["kick_v"] == a.kick_v)
         and (a.updates is None or step - start_step == a.updates or flag.exists())
     ):
         raise RuntimeError("Checkpoint verification failed")
+    if a.critic_audit:
+        validate_value_run(latest, a)
+        if row["kick_factor"] != 1.0 or not row.get("critic_audit"):
+            raise RuntimeError("Missing value audit or unexpected teacher release")
     if a.pause_at_target and step * base.ROWS >= a.target_steps:
         flag.touch()
     summary = {
@@ -332,6 +355,16 @@ def train(a, run, curve_hook=None):
     print("Saved", latest, summary)
 
 
+def validate_value_run(path, a):
+    ck = base.inspect(path)
+    cfg = ck["args"]
+    if (cfg["run"] != a.run or cfg["size"] != "19m-ref" or ck["kick_release"] is not None
+            or cfg["kick_v"] != a.kick_v or cfg["kick_pi"] != a.kick_pi
+            or cfg["confidence_mode"] != "fixed" or not cfg.get("critic_audit")
+            or bool(cfg.get("episode_aux")) != a.episode_aux):
+        raise ValueError("Wrong experiment checkpoint or changed guidance")
+
+
 def main(*, curve_hook=None):
     os.chdir(base.ROOT)
     p = argparse.ArgumentParser(description=__doc__)
@@ -345,6 +378,9 @@ def main(*, curve_hook=None):
     cmd.add_argument("--pause-at-target", action="store_true", help="Keep DRAIN after saving a verified target checkpoint")
     cmd.add_argument("--confidence-mode", choices=("fixed", "adaptive"))
     cmd.add_argument("--kick-pi", type=float, help="Override the policy distillation coefficient for this invocation")
+    cmd.add_argument("--kick-v", type=float, help="Teacher value coefficient, including zero")
+    cmd.add_argument("--critic-audit", action="store_true", help="Fixed A10 value ablation with per-act metrics")
+    cmd.add_argument("--episode-aux", action="store_true")
     cmd.add_argument("--a10-curve", action="store_true", help="Save an EMA at every 10M environment steps")
     duration.add_argument("--continuous", action="store_true")
     duration.add_argument("--seconds", type=int, help="Request a checkpoint and pause at the next round boundary")
@@ -376,6 +412,15 @@ def main(*, curve_hook=None):
         return status(run)
     if a.action == "pause":
         return request_pause(run)
+    if a.run.startswith("vlab_") and not a.critic_audit:
+        p.error("Use value19.py for value comparison runs")
+    if a.kick_v is not None and not 0 <= a.kick_v <= 2:
+        p.error("--kick-v requires 0 to 2")
+    if a.episode_aux and not a.critic_audit:
+        p.error("Delayed labels require the value audit")
+    if a.critic_audit and (a.confidence_mode != "fixed" or a.kick_v is None
+                           or a.kick_pi != 1.5 or a.expanded):
+        p.error("Value audit requires fixed 1.5 policy guidance, explicit --kick-v and original A")
     if a.pause_at_target and a.target_steps is None:
         p.error("--pause-at-target requires --target-steps")
     if a.kick_pi is not None and not 0 < a.kick_pi <= 3.0:
@@ -405,7 +450,7 @@ def main(*, curve_hook=None):
         base.locked(run.parent / "amd19-gpu0.lock"),
         base.locked(run / "training.lock"),
     ):
-        if a.expanded:
+        if a.expanded or a.critic_audit:
             base.assets(teacher_only=True)
         else:
             base.assets()

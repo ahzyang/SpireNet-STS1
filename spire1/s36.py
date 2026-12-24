@@ -47,6 +47,27 @@ CONFIDENCE_FIELDS = (
 )
 
 
+CRITIC_KEYS = ("rows", "known", "positive", "predicted", "teacher_gap", "target_gap",
+               "ce_sq", "kd_sq", "dot", "opposed")
+CRITIC_FIELDS = tuple(f"act{a}_{k}" for a in (1,2,3) for k in CRITIC_KEYS)
+
+
+@torch.no_grad()
+def critic_stats(net, z, d, teacher_value, target):
+    """Additive logit gradients, before reduction, for CE and hypothetical kick_v=.5."""
+    p = z["value_logits"].float().softmax(1)
+    v = z["value"].float()
+    ce = .5 * (p - target)
+    kd = .5 * (v - teacher_value)[:, None] * p * (net.centers - v[:, None])
+    dot = (ce * kd).sum(1)
+    known = d["known"].float()
+    cols = torch.stack([torch.ones_like(v), known, known*d["win_y"], z["pwin_logit"].float().sigmoid(),
+                        teacher_value-v, d["ret"]-v, ce.square().sum(1), kd.square().sum(1),
+                        dot, (dot < 0).float()], 1)
+    act = d["obs"][:, 4]
+    return [(cols * (act == a).float()[:, None]).sum(0) for a in (1,2,3)]
+
+
 def confidence_stats(q, valid, mode, coefficient):
     # Unsmoothed teacher preferences. Single legal moves contribute no policy gradient.
     first, second = q.topk(2, dim=1).values.unbind(1)
@@ -119,7 +140,8 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
     lp = z["logits"].log_softmax(1).masked_fill(~legal, 0)
     n = legal.sum(1).float()
     regularizer = ((-(lp.sum(1) / n) - n.log()) * table(x, UNIFORM_KL) * w).sum()
-    vf = -(net.value_dist(d["ret"]) * z["value_logits"].log_softmax(1)).sum() / batch_size
+    target = net.value_dist(d["ret"])
+    vf = -(target * z["value_logits"].log_softmax(1)).sum() / batch_size
     win = F.binary_cross_entropy_with_logits(z["pwin_logit"], d["win_y"], reduction="none")
     floors = (z["floors_pred"] - d["floor_y"]).square()
     hp = (z["hp_pred"] - d["hp_y"]).square()
@@ -130,11 +152,16 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
         loss = loss + 0.12 * outcome_loss(z,d,tot_hp)
     if args.s49:
         loss = loss + 0.15 * (win * d["known"]).sum() / tot_known
+        if getattr(args, "episode_aux", False):
+            # Replace only the censored win/floor labels. Retain HP and flat grad views.
+            loss = .5 * vf + .1 * (hp * d["resolved"]).sum() / tot_hp + 0. * aux
     if not distil:
         loss = loss - gain - ent_bonus + regularizer
     kpi = kv = vf.new_zeros(())
     mode = getattr(args, "confidence_mode", None)
     extra = [kpi] * len(CONFIDENCE_FIELDS) if mode else []
+    audit = getattr(args, "critic_audit", False)
+    diagnostics = [kpi] * len(CRITIC_FIELDS) if audit else []
     # Captured S49 graphs read a scalar buffer. A distinct PPO graph avoids
     # executing the teacher at all when the fade reaches zero.
     if torch.is_tensor(kick) or kick > 0:
@@ -154,6 +181,8 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
             weighted = coefficient * kpi
         # Value guidance stays independent of the per-state policy weight.
         loss = loss + kick * (weighted + (0.5 * getattr(args, "kick_v", 0.5)) * kv)
+        if audit:
+            diagnostics = torch.cat(critic_stats(net, z, d, t["value"], target)).unbind()
     loss.backward()
     return torch.stack(
         [
@@ -166,6 +195,7 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
             kpi.detach(),
             kv.detach(),
             *extra,
+            *diagnostics,
         ]
     )
 
@@ -188,6 +218,11 @@ def apply_step(net, ema, opt, args, scores, scale, distil):
 
 
 def summarize(metrics):
+    audit = None
+    if len(metrics[0]) == 10 + len(CONFIDENCE_FIELDS) + len(CRITIC_FIELDS):
+        i = 8 + len(CONFIDENCE_FIELDS)
+        audit = {key: sum(row[i+j] for row in metrics) for j,key in enumerate(CRITIC_FIELDS)}
+        metrics = [row[:i]+row[-2:] for row in metrics]
     keys = [
         "loss",
         "policy",
@@ -203,6 +238,8 @@ def summarize(metrics):
     if len(metrics[0]) == len(keys) + len(CONFIDENCE_FIELDS):
         keys[8:8] = CONFIDENCE_FIELDS
     result = {k: sum(vals) / len(metrics) for k, vals in zip(keys, zip(*metrics))}
+    if audit is not None:
+        result["critic_audit"] = audit
     if "choice_count" in result:
         for k in CONFIDENCE_FIELDS[:-1]:
             result[k] *= len(metrics)

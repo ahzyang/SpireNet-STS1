@@ -319,6 +319,11 @@ def collect(actor, model, version, *, gate=None):
     raw.update(targets(raw, boot, 1.0, 0.99, 50.0))
     sample = {k: t.flatten(0, 1) for k, t in raw.items()}
     sample["_tiers"] = tiers.ravel()
+    if getattr(args, "episode_aux", False):
+        from .episode_aux import EpisodeReservoir
+        if not hasattr(actor, "episode_bank"):
+            actor.episode_bank = EpisodeReservoir(n, args.seed + version)
+        sample["_completed"] = actor.episode_bank.collect(x, done, cut, won, next_info[:, :, 3])
     timing["finish_s"] = now() - started - sum(timing.values())
     timing["actor_wide"] = actor.fast.wide - wide_start if cuda else 0
     timing["actor_large"] = actor.fast.long_draws - long_start if cuda else 0

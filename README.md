@@ -1,3 +1,5 @@
+> **当前本地实验 · 价值蒸馏对照**　[离线研究结果](benchmarks/value19/README.md) · [AMD 准备与实验方案](VALUE19.md)。本轮尚未启动训练。以下为历史实验说明。
+
 > **19M A10 · Plus 12 小时与四模型评测**　[评审入口与数据](benchmarks/amd19-plus1/README.md) · [队友评审提示词](benchmarks/amd19-plus1/REVIEW.md) · [权重、断点和轨迹](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-plus1-1134440448)　训练已暂停。以下启动命令仅供后续明确安排训练时参考。
 
 > **AMD 1B Plus · 方案 A**　[队友从这里开始](TEAMMATE_PLAN_A.md) · [训练时长、分阶段解冻与评测](PLAN_A.md) · [四条新增路径及迁移细节](PLUS19.md)

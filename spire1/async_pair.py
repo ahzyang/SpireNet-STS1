@@ -379,6 +379,9 @@ class AsyncPair:
         feedback = getattr(self.args, "kl_feedback", False)
         ceiling = opt.param_groups[0].get("rollout_lr_cap", 1.0) if feedback else 1.0
         metrics, scale = [], ceiling
+        completed = sample.get("_completed", [])
+        used = 0
+        aux_loss = []
         n_short = n_wide = n_dynamic = 0
         for _ in range(self.args.epochs):
             order = torch.randperm(len(choices), device=w.device)
@@ -399,6 +402,13 @@ class AsyncPair:
                 else:
                     counts = totals[j]
                 scores, n, m, r = self.minibatch(host_order[begin : begin + len(ids)], tiers, counts)
+                if used < len(completed):
+                    from .episode_aux import auxiliary
+                    block = completed[used:used+16]
+                    extra = auxiliary(w.net, block, w.device)
+                    extra.backward()
+                    aux_loss.append(extra.detach())
+                    used += len(block)
                 if team is not None:
                     scores = team.merge(w.grad, scores)
                 n_short += n
@@ -438,6 +448,9 @@ class AsyncPair:
                 "kick_v": self.args.kick_v, "acting_weights": self.args.acting_weights,
                 "publish_after": self.args.publish_after,
             }
+        if "_completed" in sample:
+            detail.update(episode_available=len(completed), episode_used=used,
+                          episode_loss=float(torch.stack(aux_loss).mean()) if aux_loss else None)
         return dict(
             s36.summarize(metrics),
             **detail,
