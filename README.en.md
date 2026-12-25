@@ -1,4 +1,6 @@
-> **Current experiment · 19M policy lag**  [Teammate instructions](TEAMMATE_LAG19.md) · [12-hour protocol](LAG19.md). Use lag19.py for this branch. Entries below are historical.
+> **Current experiment · 19M counterfactual action ranking**  [Teammate instructions](TEAMMATE_CF19.md) · [12-hour protocol](CF19.md). Use only cf19.py for this study. Entries below are historical.
+
+> **Previous experiment · 19M policy lag**  [Teammate instructions](TEAMMATE_LAG19.md) · [12-hour protocol](LAG19.md). Entries below are historical.
 
 > **Previous branch · Three-arm 19M comparison** [Teammate handoff](TEAMMATE_VALUE19.md) · [12-hour AMD protocol](TRIPLE19.md) · [Offline diagnostics](benchmarks/value19/README.md). Use triple19.py. The following entries describe earlier experiments.
 

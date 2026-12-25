@@ -35,7 +35,7 @@ def history(a):
             if s.endswith(b"\n")] if path.exists() else []
 
 
-def verify_rows(a, rows):
+def verify_rows(a, rows, publication=PUB):
     pre = OPT
     last = None
     for i,r in enumerate(rows, 1):
@@ -45,9 +45,9 @@ def verify_rows(a, rows):
         if not (r["update"] == UPDATE+i and r["steps"] == START+i*ROWS
                 and r["pre_step"] == pre and r["ema_steps"] == pre+n and 1 <= n <= 10
                 and r["lag_steps"] == pre-r["published_step"] == age
-                and (pub is None or pub == min(n, PUB[a]))
-                and r["publish_fallback"] == (pub is not None and pub<PUB[a])
-                and r["publish_after"] == PUB[a] and r["acting_weights"] == "online"
+                and (pub is None or pub == min(n, publication[a]))
+                and r["publish_fallback"] == (pub is not None and pub<publication[a])
+                and r["publish_after"] == publication[a] and r["acting_weights"] == "online"
                 and r["physical_cards"] == [0] and r["mix"] == {"10": 1.0}
                 and r["kick_pi"] == 1.5 and r["kick_v"] == .5 and r["kick_factor"] == 1
                 and r["kl_feedback"] and r["base_lr"] == .0000225

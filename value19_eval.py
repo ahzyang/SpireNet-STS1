@@ -40,7 +40,7 @@ def validate(rows,first,n,complete):
         raise ValueError("Incomplete or mismatched seed panel")
 
 
-def evaluate(out,panel,label,path,step,limits,digest,*,limit=None):
+def evaluate(out,panel,label,path,step,limits,digest,*,limit=None,encoder=encode):
     first,n=limits
     dest=out/f"{panel}-{label}-{step}.json"
     partial=dest.with_suffix(".partial")
@@ -85,7 +85,7 @@ def evaluate(out,panel,label,path,step,limits,digest,*,limit=None):
                         seeds=list(range(first+i,first+i+128))
                         games=ev.play(lambda x,m:net(x,m,actor_only=True),seeds,"ironclad",10,
                                       "cuda",4096,True,False,False)
-                        rows.extend(map(encode,games))
+                        rows.extend(map(encoder,games))
                         validate(rows,first,i+128,True)
                         save(partial,state)
                         print(label,panel,len(rows),n,flush=True)

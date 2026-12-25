@@ -382,6 +382,9 @@ class AsyncPair:
         completed = sample.get("_completed", [])
         used = 0
         aux_loss = []
+        rank = getattr(self,"cf_rank",None)
+        if rank is not None:
+            rank.begin()
         n_short = n_wide = n_dynamic = 0
         for _ in range(self.args.epochs):
             order = torch.randperm(len(choices), device=w.device)
@@ -402,6 +405,7 @@ class AsyncPair:
                 else:
                     counts = totals[j]
                 scores, n, m, r = self.minibatch(host_order[begin : begin + len(ids)], tiers, counts)
+                probe = rank.add(w,j+1) if rank is not None else None
                 if used < len(completed):
                     from .episode_aux import auxiliary
                     block = completed[used:used+16]
@@ -422,6 +426,10 @@ class AsyncPair:
                     row, scale = s36.apply_step(w.net, ema, opt, self.args, scores, scale, False)
                 if self.pace is not None:
                     self.pace.finish()
+                if probe is not None:
+                    old_head,record = probe
+                    record["head_step"] = float((w.net.score.weight.detach()-old_head).norm())
+                    w.check_storage()
                 metrics.append(row)
                 pending = getattr(self, "publish_pending", None)
                 if pending is not None and len(metrics) == self.args.publish_after:
@@ -455,6 +463,8 @@ class AsyncPair:
                         if k.endswith("_clipped")) for m in metrics
                 ]
                 detail["mb_choices"] = [m[8] for m in metrics]
+        if rank is not None:
+            detail["cf19"] = rank.detail()
         if "_completed" in sample:
             from .episode_aux import label_counts
             detail.update(episode_available=len(completed), episode_used=used,

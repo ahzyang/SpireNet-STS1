@@ -426,7 +426,18 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             micro=64,
         )
     args = p.parse_args()
-    args.lag_audit = amd_solo and args.run in ("vlab_lag_p2", "vlab_lag_p6")
+    cf_arm = None
+    if args.run.startswith("vlab_cf_"):
+        from .cf_pairs import RUNS, Rank, OUT, sha
+        cf_arm = RUNS.get(args.run)
+        if not (amd_solo and cf_arm and args.s49_solo and args.async_pair and args.s49_pair
+                and args.publish_after==2 and args.epochs==1 and args.batch==8192 and args.micro==384
+                and args.gpu_mib==args.learner_mib==8192 and args.acting_weights=="online"
+                and args.resume and args.lr==.0000225 and args.ema==.9985
+                and os.environ.get("SPIRE_CF_JOB","").startswith(args.run+"/")
+                and os.environ.get("SPIRE_CF_BANK")==sha(OUT/"bank.json")):
+            raise ValueError("Uncontrolled CF job")
+    args.lag_audit = amd_solo and (bool(cf_arm) or args.run in ("vlab_lag_p2", "vlab_lag_p6"))
     if args.lag_audit and not (args.critic_audit and not args.episode_aux and args.kl_feedback
             and args.publish_after == (6 if args.run.endswith("p6") else 2)
             and args.kick_pi == 1.5 and args.kick_v == .5 and args.size == "19m-ref"):
@@ -706,6 +717,10 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
         torch.set_rng_state(ck["rng"])
         if args.device.startswith("cuda") and "cuda_rng" in ck:
             torch.cuda.set_rng_state(ck["cuda_rng"], args.device)
+        if cf_arm:
+            if ck["args"]["run"]!=args.run or os.environ["SPIRE_CF_JOB"]!=f"{args.run}/{(start+args.updates)*77824}":
+                raise ValueError("CF run or stage mismatch")
+            rank = Rank(cf_arm,ck,os.environ["SPIRE_CF_BANK"])
         del old, ck
     paced = getattr(gate, "use_replay", False)
     if paced:
@@ -738,6 +753,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
         )
         if args.device.startswith("cuda"):
             obj["cuda_rng"] = torch.cuda.get_rng_state(args.device)
+        if cf_arm:
+            obj["cf19"] = rank.state()
         if writer is not None:
             writer.submit(file, obj)
             return
@@ -804,6 +821,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
                 from .s49_async import AsyncKick
 
                 fast = AsyncKick(net, teacher, args, sample, controller, acting)
+                if cf_arm:
+                    fast.cf_rank = rank
                 if amd_solo:
                     actor.acquire_obs = fast.acquire_obs
             elif args.s49_pair:

@@ -1,4 +1,6 @@
-> **当前实验 · 19M 低滞后策略对照**　[队友 Agent 操作单](TEAMMATE_LAG19.md) · [12 小时实验方案](LAG19.md)。本分支仅使用 lag19.py。下方为历史记录。
+> **当前实验 · 19M 反事实动作排序对照**　[队友 Agent 操作单](TEAMMATE_CF19.md) · [12 小时实验方案](CF19.md)。本轮仅使用 cf19.py。下方为历史记录。
+
+> **上轮实验 · 19M 低滞后策略对照**　[队友 Agent 操作单](TEAMMATE_LAG19.md) · [12 小时实验方案](LAG19.md)。下方为历史记录。
 
 > **三组实验已经结束**　[结果与复核入口](benchmarks/triple19/README.md) · [队友评审提示词](benchmarks/triple19/REVIEW.md) · [三组权重与完整断点](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-triple-1082298368)。评审只需读取数据。下方启动说明保留用于复现，未安排新训练。
 

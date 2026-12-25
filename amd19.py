@@ -378,6 +378,13 @@ def validate_value_run(path, a):
             or cfg["confidence_mode"] != "fixed" or not cfg.get("critic_audit")
             or bool(cfg.get("episode_aux")) != a.episode_aux):
         raise ValueError("Wrong experiment checkpoint or changed guidance")
+    if a.run.startswith("vlab_cf_"):
+        from spire1.cf_pairs import RUNS, verify_state, OUT, sha
+        if (a.run not in RUNS or a.publish_after!=2 or cfg.get("publish_after")!=2
+                or not cfg.get("lag_audit") or not cfg["kl_feedback"] or a.episode_aux
+                or a.kick_v!=.5 or a.kick_pi!=1.5 or cfg["acting_weights"]!="online"):
+            raise ValueError("Unexpected CF settings")
+        verify_state(ck,RUNS[a.run],sha(OUT/"bank.json") if ck["step"]>13907 else None)
     if a.run in LAG_RUNS and not (
         a.publish_after == cfg["publish_after"] == LAG_RUNS[a.run]
         and cfg.get("lag_audit") and cfg["acting_weights"] == "online"
@@ -436,6 +443,16 @@ def main(*, curve_hook=None):
         return status(run)
     if a.action == "pause":
         return request_pause(run)
+    if a.run.startswith("vlab_cf_"):
+        from spire1.cf_pairs import RUNS, OUT, sha
+        if (a.run not in RUNS or not a.critic_audit or a.episode_aux or a.kick_v!=.5
+                or a.publish_after!=2 or a.micro!=384 or a.allocator_mib!=8192 or a.amd_attention
+                or not (a.fine_buckets and a.amd_fusion and a.teacher_cache and a.bf16_cache
+                        and a.bf16_bootstrap and a.bucket_actor)
+                or a.target_steps is None or not os.environ.get("SPIRE_LAB_DEADLINE")
+                or os.environ.get("SPIRE_CF_JOB")!=f"{a.run}/{a.target_steps}"
+                or os.environ.get("SPIRE_CF_BANK")!=sha(OUT/"bank.json")):
+            p.error("Use cf19.py for the audited ranking comparison")
     if a.run in LAG_RUNS or a.publish_after == 6:
         if (LAG_RUNS.get(a.run) != a.publish_after or not a.critic_audit or a.episode_aux
                 or a.kick_v != .5 or a.allocator_mib != 8192 or a.micro != 384
