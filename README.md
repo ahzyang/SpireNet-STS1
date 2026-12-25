@@ -1,3 +1,5 @@
+> **三组实验已经结束**　[结果与复核入口](benchmarks/triple19/README.md) · [队友评审提示词](benchmarks/triple19/REVIEW.md) · [三组权重与完整断点](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-triple-1082298368)。评审只需读取数据。下方启动说明保留用于复现，未安排新训练。
+
 > **当前分支 · 19M 三组对照**　[队友 Agent 从这里开始](TEAMMATE_VALUE19.md) · [AMD 单卡 12 小时方案](TRIPLE19.md) · [离线研究结果](benchmarks/value19/README.md)。请使用 triple19.py。以下为历史实验说明。
 
 > **19M A10 · Plus 12 小时与四模型评测**　[评审入口与数据](benchmarks/amd19-plus1/README.md) · [队友评审提示词](benchmarks/amd19-plus1/REVIEW.md) · [权重、断点和轨迹](https://github.com/ahzyang/SpireNet-STS1/releases/tag/amd19-plus1-1134440448)　训练已暂停。以下启动命令仅供后续明确安排训练时参考。

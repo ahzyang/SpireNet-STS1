@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "at": "2026-12-24T09:39:25-05:00",
+      "event": "attached",
+      "deadline": 1798150629.0420506,
+      "commit_mib": 13312,
+      "ram_mib": 4608
+    },
+    {
+      "at": "2026-12-24T16:50:50-05:00",
+      "event": "exit",
+      "status": "complete",
+      "core": true,
+      "final": 1082298368
+    },
+    {
+      "at": "2026-12-24T16:50:50-05:00",
+      "event": "stopped"
+    }
+  ]
+}

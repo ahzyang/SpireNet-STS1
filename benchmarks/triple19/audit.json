@@ -1,0 +1,108 @@
+{
+  "rows": 18432,
+  "core": 11264,
+  "optional": 7168,
+  "score_files": 18,
+  "verified_contrasts": 19,
+  "verified_hashes": 57,
+  "training": [
+    {
+      "arm": "ctrl",
+      "steps": 1082298368,
+      "rounds": 415,
+      "opt": 135842,
+      "sps": 3618.2477728600197,
+      "wall_s": 8926.132765769958,
+      "used": 0.9991122384273938,
+      "kl": 1,
+      "peak": 4944,
+      "gpu": 10755,
+      "edge": 61,
+      "hot": 89,
+      "ram": 1071,
+      "commit": 591,
+      "retries": 0
+    },
+    {
+      "arm": "v0",
+      "steps": 1082298368,
+      "rounds": 415,
+      "opt": 135832,
+      "sps": 3636.7163823469923,
+      "wall_s": 8880.802516460419,
+      "used": 0.9968294229549778,
+      "kl": 3,
+      "peak": 4982,
+      "gpu": 10533,
+      "edge": 61,
+      "hot": 89,
+      "ram": 1231,
+      "commit": 637,
+      "retries": 0
+    },
+    {
+      "arm": "delayed",
+      "steps": 1082298368,
+      "rounds": 415,
+      "opt": 135811,
+      "sps": 3575.2159198252957,
+      "wall_s": 9033.569083452225,
+      "used": 0.9920101458465441,
+      "kl": 7,
+      "peak": 5108,
+      "gpu": 10698,
+      "edge": 61,
+      "hot": 90,
+      "ram": 764,
+      "commit": 146,
+      "retries": 0
+    }
+  ],
+  "exploratory_vs_A": {
+    "ctrl": {
+      "left_only": 125,
+      "right_only": 135,
+      "p_exact": 0.576822439888313,
+      "win_pp": -0.48828125,
+      "floor_delta": 0.0458984375,
+      "win_pp_bootstrap95": [
+        -2.001953125,
+        1.025390625
+      ],
+      "floor_bootstrap95": [
+        -0.2265625,
+        0.3159301757812498
+      ]
+    },
+    "v0": {
+      "left_only": 125,
+      "right_only": 143,
+      "p_exact": 0.29905406077947044,
+      "win_pp": -0.87890625,
+      "floor_delta": -0.1982421875,
+      "win_pp_bootstrap95": [
+        -2.44140625,
+        0.634765625
+      ],
+      "floor_bootstrap95": [
+        -0.494140625,
+        0.103515625
+      ]
+    },
+    "delayed": {
+      "left_only": 119,
+      "right_only": 144,
+      "p_exact": 0.1387502435545098,
+      "win_pp": -1.220703125,
+      "floor_delta": -0.0263671875,
+      "win_pp_bootstrap95": [
+        -2.783203125,
+        0.29296875
+      ],
+      "floor_bootstrap95": [
+        -0.3095703125,
+        0.24758300781249964
+      ]
+    }
+  }
+}

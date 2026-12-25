@@ -1,0 +1,62 @@
+{
+  "ctrl": {
+    "samples": 1082298368,
+    "update": 13907,
+    "optimizer_steps": 135842,
+    "kick_pi": 1.5,
+    "kick_v": 0.5,
+    "episode_aux": false,
+    "policy": {
+      "file": "policy-ctrl-1082298368.pt",
+      "bytes": 77818648,
+      "sha256": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/policy-ctrl-1082298368.pt"
+    },
+    "resume": {
+      "file": "resume-ctrl-1082298368.pt",
+      "bytes": 311272309,
+      "sha256": "cb9311470774704ddf0a0c4f03da9c3ef0a29a86ee825ad847fe2e66d5f8e286",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/resume-ctrl-1082298368.pt"
+    }
+  },
+  "v0": {
+    "samples": 1082298368,
+    "update": 13907,
+    "optimizer_steps": 135832,
+    "kick_pi": 1.5,
+    "kick_v": 0.0,
+    "episode_aux": false,
+    "policy": {
+      "file": "policy-v0-1082298368.pt",
+      "bytes": 77818648,
+      "sha256": "77f82fc56a15b1e4cabc65c420f6b02cf8009730d339be343e9bc69256143295",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/policy-v0-1082298368.pt"
+    },
+    "resume": {
+      "file": "resume-v0-1082298368.pt",
+      "bytes": 311272309,
+      "sha256": "3b9e4639ae3e0af3e9435ea5969c99b313ed9b5e4f47a119f713c814491a0add",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/resume-v0-1082298368.pt"
+    }
+  },
+  "delayed": {
+    "samples": 1082298368,
+    "update": 13907,
+    "optimizer_steps": 135811,
+    "kick_pi": 1.5,
+    "kick_v": 0.5,
+    "episode_aux": true,
+    "policy": {
+      "file": "policy-delayed-1082298368.pt",
+      "bytes": 77818648,
+      "sha256": "7b8c0697f1b0d8a3a6e9272468c594a9b6cc82363177caa881600629e0afff74",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/policy-delayed-1082298368.pt"
+    },
+    "resume": {
+      "file": "resume-delayed-1082298368.pt",
+      "bytes": 311272373,
+      "sha256": "11b03eddb3f1a8bbbd8ef3b7fdf85afe48bc1e2f7536376319b3f07c0923a7ad",
+      "url": "https://github.com/ahzyang/SpireNet-STS1/releases/download/amd19-triple-1082298368/resume-delayed-1082298368.pt"
+    }
+  }
+}

@@ -1,0 +1,196 @@
+"""Local one-budget supervisor. Never removes flags, changes a checkpoint or edits the ledger."""
+from pathlib import Path
+INITIAL_PID = None  # Redacted. Historical session only.
+import sys, os, json, time, shutil, subprocess, msvcrt, ctypes, contextlib, datetime, hashlib, traceback
+
+OUT = Path(__file__).resolve().parent
+ROOT = OUT.parents[1]
+OLD = Path.cwd().resolve()
+CP = ROOT / "checkpoints"
+ARMS = [CP / ("vlab_tri_" + a) for a in ("ctrl", "v0", "delayed")]
+START = 1798107609.0420506
+END = 1798150629.0420506
+COMMIT = "cbebb3068b84dba5a00ae1015ba652fd584ec86f"
+PY = OLD / ".venv19/Scripts/python.exe"
+LAB = ROOT / "triple19.py"
+STOP = OUT / "WATCHDOG_STOP"
+MIN_COMMIT = 13312
+MIN_PHYS = 4608
+IDLE = 60
+HIDDEN = subprocess.CREATE_NO_WINDOW
+sys.path.insert(0, str(ROOT))
+from spire1.amd_windows import ADL, ram
+
+
+def read(p):
+    return json.loads(p.read_bytes())
+
+
+def tail(p):
+    with p.open("rb") as f:
+        f.seek(max(0, p.stat().st_size - 65536))
+        return json.loads(f.read().splitlines()[-1])
+
+
+def log(event, **data):
+    line = dict(at=datetime.datetime.now().astimezone().isoformat(timespec="seconds"),event=event,**data)
+    print(json.dumps(line, ensure_ascii=False), flush=True)
+
+
+def require(ok, msg):
+    if not ok:
+        raise RuntimeError(msg)
+
+
+def lock(f):
+    f.seek(0)
+    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+
+
+def normal(gpu, mem):
+    return (mem["commit_free_mib"] >= MIN_COMMIT and mem["ram_free_mib"] >= MIN_PHYS
+            and gpu["free_mib"] >= 9842 and gpu["edge_c"] < 78 and (gpu["hotspot_c"] or 0) < 95)
+
+
+def flags():
+    return {p:(p/"DRAIN").stat().st_mtime_ns for p in [OUT,*ARMS] if (p/"DRAIN").exists()}
+
+
+def low_interval(records, t):
+    pts = [r for r in records if t-33 <= r["time"] <= t+.015]
+    if not pts or abs(pts[-1]["time"] - t) > 1:
+        return False
+    last = pts[-1]
+    for r in reversed(pts):
+        if r["commit_free_mib"] >= 1024 or not 0 <= last["time"]-r["time"] <= 2:
+            return False
+        if (r["edge_c"] >= 84 or r["free_mib"] < 850 or (r["hotspot_c"] or 0) >= 100):
+            return False
+        if pts[-1]["time"] - r["time"] >= 29.9:
+            return True
+        last = r
+    return False
+
+
+def ledger():
+    b=read(OUT/"budget.json")
+    require(b["schema"]==1 and b["start"]==START and b["end"]==END and Path(b["old"])==OLD, "ledger changed")
+    return b
+
+
+def classify(since):
+    b=ledger()
+    if b["status"]!="paused" or b.get("finished"):
+        return None
+    fs=flags()
+    require(len(fs)==1 and not list(OUT.glob("warn_*.txt")), "manual pause, warning or multiple flags")
+    folder,ns=next(iter(fs.items()))
+    t=ns/1e9
+    require(since<=t<END and not any((a/"KICK_RELEASE").exists() for a in ARMS), "unexpected marker")
+    for a in ARMS:
+        row=tail(a/"train.jsonl")
+        session=tail(a/"amd_sessions.jsonl")
+        require(not row.get("audit_pause") and row["update"]==session["stop"] and row["ema_steps"]==session["post"], "audit or incomplete save")
+        require((a/"latest.pt").stat().st_size>0, "missing weights")
+    if folder!=OUT:
+        require(tail(folder/"amd_sessions.jsonl")["paused"], "no paused session")
+    p=folder/"amd.jsonl"
+    with p.open("rb") as f:
+        offset=max(0,p.stat().st_size-2**20)
+        f.seek(offset)
+        if offset:f.readline()
+        ok=low_interval((json.loads(x) for x in f if x.strip()),t)
+    require(ok,"not a verified memory pause")
+    return fs
+
+
+def ready_for_restart(expected):
+    require(flags()==expected and not STOP.exists(), "pause changed or watchdog stopped")
+    require(ledger()["status"]=="paused" and time.time()<END, "outside permitted time")
+    require(not list(OUT.glob("warn_*.txt")) and not any((p/"KICK_RELEASE").exists() for p in ARMS),"safety marker")
+    require(shutil.disk_usage(OUT).free >= 9*2**30,"insufficient disk")
+    require(subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],creationflags=HIDDEN).decode().strip()==COMMIT,"wrong revision")
+    subprocess.run(["git","-C",str(ROOT),"diff","--quiet","HEAD","--","*.py"],check=True,creationflags=HIDDEN)
+    check = "$p=Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" -ErrorAction Stop|Where-Object {$_.CommandLine -match 'triple19\\.py|amd19\\.py|value19\\.py|spire1\\.train|train\\.py'};if($p){exit 7}"
+    subprocess.run(["pwsh.exe","-NoProfile","-NonInteractive","-Command",check],check=True,creationflags=HIDDEN)
+    with contextlib.ExitStack() as stack:
+        for p in [OUT/"controller.lock",OLD/"checkpoints/amd19-gpu0.lock",CP/"amd19-gpu0.lock",*(a/"training.lock" for a in ARMS)]:
+            lock(stack.enter_context(p.open("r+b")))
+    require(flags()==expected and time.time()<END and not STOP.exists(), "restart canceled")
+
+
+def wait_old(pid):
+    api=ctypes.windll.kernel32
+    api.OpenProcess.restype=ctypes.c_void_p
+    h=api.OpenProcess(0x101000,False,pid)
+    if not h:
+        require(api.GetLastError()==87,"cannot check initial terminal")
+        return
+    h=ctypes.c_void_p(h)
+    try:
+        require(api.WaitForSingleObject(h,0xffffffff)==0,"wait failed")
+        code=ctypes.c_ulong()
+        require(api.GetExitCodeProcess(h,ctypes.byref(code)) and code.value==0,"terminal exited with error")
+    finally:
+        api.CloseHandle(h)
+
+
+def main():
+    require(OLD.name=="SpireNet-STS1-19M-633M" and PY.is_file(),"wrong starting directory")
+    since=1798123070
+    log("attached",terminal=INITIAL_PID,deadline=END,commit_mib=MIN_COMMIT,ram_mib=MIN_PHYS)
+    wait_old(INITIAL_PID)
+    retries=0
+    while True:
+        b=ledger()
+        log("exit",status=b["status"],core=b["core_complete"],final=b.get("final"))
+        if STOP.exists() or time.time()>=END or b["status"]!="paused":return
+        fs=classify(since)
+        arm=next(iter(fs)).name
+        retries=(retries+1) if time.time()-since<600 else 0
+        delay=min(600, IDLE*(2**min(retries,4)))
+        log("memory_pause",arm=arm,cooldown_s=delay)
+        begin=time.monotonic()
+        good=None
+        note=0
+        with contextlib.closing(ADL()) as gpu:
+            while True:
+                if time.time()>=END or STOP.exists() or flags()!=fs:
+                    log("canceled")
+                    return
+                now=time.monotonic()
+                g,m=gpu.read(),ram()
+                good=(good if good is not None else now) if normal(g,m) else None
+                if now>=note:
+                    log("waiting",commit=m["commit_free_mib"],free=m["ram_free_mib"],gpu_free=g["free_mib"])
+                    note=now+60
+                if good is not None and now-good>=IDLE and now-begin>=delay:
+                    ready_for_restart(fs)
+                    if normal(gpu.read(),ram()):break
+                    good=None
+                time.sleep(5)
+        if time.time()>=END or STOP.exists() or flags()!=fs:return
+        stamp=time.strftime("%Y%m%d-%H%M%S")
+        logfile=ROOT/("triple19-"+stamp+".log")
+        since=time.time()
+        with logfile.open("xb") as f:
+            proc=subprocess.Popen([str(PY),"-B","-X","utf8","-u",str(LAB),"run","--resume-paused"],
+                                  cwd=OLD,stdout=f,stderr=subprocess.STDOUT,creationflags=HIDDEN)
+            log("resume",pid=proc.pid,log=logfile.name,remaining_s=int(END-since))
+            require(proc.wait()==0,"controller error, do not retry")
+        with (OUT/("report-"+stamp+".log")).open("xb") as f:
+            subprocess.run([str(PY),"-B","-X","utf8","-u",str(LAB),"report"],cwd=OLD,
+                           stdout=f,stderr=subprocess.STDOUT,check=True,creationflags=HIDDEN)
+
+
+if __name__=="__main__":
+    raise SystemExit("Archived observer. Not a launcher.")
+    with (OUT/"memory_watch.lock").open("a+b") as owned:
+        lock(owned)
+        try:
+            main()
+        except Exception as error:
+            log("halt",reason=str(error))
+            raise
+        finally:
+            log("stopped")

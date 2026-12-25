@@ -1,0 +1,15 @@
+{
+  "logs/vlab_tri_ctrl/amd.jsonl": "4ca5317ee9a07085f3a11814547725824cec1fa2c8b29dfe67bc4e51ca3cfb99",
+  "logs/vlab_tri_ctrl/train.jsonl": "9e06f8582d30614c07ca1ae90a92f171898184a4337a7d9f69c6f25145c9b20d",
+  "logs/vlab_tri_ctrl/amd_sessions.jsonl": "9564da14bc15a94dcd36ffbb9c0a0450375853a53607adf27f1a669173c1d415",
+  "logs/vlab_tri_ctrl/source.json": "cb697c8715c562fe26749c7e0d6522b37df42c9c0e761fa0593063dd14cfed1d",
+  "logs/vlab_tri_v0/amd.jsonl": "7e352f4685d77fb771c51e3787654e6e1aa39168a5703e33e875f1e2e2df2e19",
+  "logs/vlab_tri_v0/train.jsonl": "767866a6cd63fae0def3bc88db2f9e26ca4e527e6a2d7b4b09ed9eadf0036775",
+  "logs/vlab_tri_v0/amd_sessions.jsonl": "856b4932bdafe00e743a5f534bed12ab9b2f5668356255f84f8454b3b77efe32",
+  "logs/vlab_tri_v0/source.json": "d445d5e129b94fc563d89f26dfda77cd319d7e3fb928e99a839112db6d3e6e90",
+  "logs/vlab_tri_delayed/amd.jsonl": "14e59a035f335b76563bd8a0cacfa782d7d41c57374a427e50dca9ddb2017503",
+  "logs/vlab_tri_delayed/train.jsonl": "ea20b60a16933fc54a51ee71103efc094c239f4ec14ba68c16143362ca26c3d6",
+  "logs/vlab_tri_delayed/amd_sessions.jsonl": "ebd7f8fd85b78c478cdd1cff48b04f2a7b49820ada38dec5f4050e2893c9fc95",
+  "logs/vlab_tri_delayed/source.json": "f4c6d0098917e71d93aeb98c032851b5d76e01e131fbeb355e61b5c4ee5ebf4e",
+  "logs/eval/amd.jsonl": "de2ed0b147c110e8ffafb0e7ed17c9b2cec7c4298462f61c260724dcd9b0a20a"
+}
