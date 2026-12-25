@@ -1,0 +1,417 @@
+{
+  "budget": {
+    "schema": "lag-v1",
+    "start": 1798167286.4205751,
+    "end": 1798210306.4205751,
+    "old": "<AMD_ROOT>",
+    "seconds": {
+      "train_p2_2": 50.24983024597168,
+      "train_p6_2": 49.84583306312561,
+      "train_p2_64": 1332.0345859527588,
+      "train_p6_64": 1340.2150070667267
+    },
+    "done": {
+      "train_p2_2": "007be7568e4a4ae00b789c1593a26702ffc93c0b514db5190d6a56dd92308d71",
+      "train_p6_2": "d7ad20c45f4cd54e286842f881b0e6f5a53b0fe00ac897ab8f66cf0ff8321640",
+      "train_p2_64": "aabf89ec10e0d09c5f2becbd2b26fa119511b6ce6cddc2871dd8043df598afa6",
+      "train_p6_64": "154bb888e940fee2c2a897e241d86b6804731f1e9a37fed3a0a7d593892326e8"
+    },
+    "origin": "cb9311470774704ddf0a0c4f03da9c3ef0a29a86ee825ad847fe2e66d5f8e286",
+    "commit": "304b0bb146fe38c8b200c5bae9acb385028c93a1",
+    "recoveries": [],
+    "seeds": {
+      "dev": {
+        "first": 62000000,
+        "n": 512,
+        "sha256": "5dd433ddfe8f23b293020c9990ed33144ebe1f1c46db25b00ff3220c6bb5393a"
+      },
+      "validation": {
+        "first": 91720000,
+        "n": 2048,
+        "sha256": "ca112e1900ea6b700b39d27636f85b202bbf98b893df280463dd43ea7e204803"
+      }
+    },
+    "status": "gate_failed",
+    "core_complete": false,
+    "gate": {
+      "metrics": {
+        "p2": {
+          "rounds": 60,
+          "sps": 3654.469553130786,
+          "choice_fraction": 0.9210781164336623,
+          "utilization": 1.0,
+          "median_lag": 8.0,
+          "median_first_kl": 0.009556462988257408,
+          "stops": 0,
+          "restarts": 0,
+          "fallback": 0,
+          "median_lr": 5.962500000000001e-06,
+          "median_grad": 9.833819389343262,
+          "mean_wait": 0.0067666666666666665,
+          "mean_learn": 21.225816666666667,
+          "choices": 4300919.0,
+          "clipped_fraction": 0.03910792088853568,
+          "choices_not_clipped_per_hour": 11643885.503555544
+        },
+        "p6": {
+          "rounds": 60,
+          "sps": 3626.7072616629316,
+          "choice_fraction": 0.9201305793633126,
+          "utilization": 0.9850877192982456,
+          "median_lag": 4.0,
+          "median_first_kl": 0.007417719112709165,
+          "stops": 1,
+          "restarts": 0,
+          "fallback": 1,
+          "median_lr": 6.102433519041538e-06,
+          "median_grad": 13.588873863220215,
+          "mean_wait": 2.649233333333333,
+          "mean_learn": 18.613966666666666,
+          "choices": 4232424.0,
+          "clipped_fraction": 0.031497553175201726,
+          "choices_not_clipped_per_hour": 11461463.982943764
+        }
+      },
+      "checks": {
+        "age": true,
+        "first_kl": false,
+        "usage": true,
+        "speed": true
+      },
+      "passed": false
+    },
+    "plan": {
+      "remaining_s": 40247.122057914734,
+      "required_s": {
+        "450": 31579,
+        "386": 28432
+      },
+      "target": null
+    },
+    "last_exit": 1798170059.3005195
+  },
+  "arms": {
+    "p2": {
+      "summary": {
+        "steps": 1087279104,
+        "rows_used": 1.0,
+        "stop_rate": 0.0,
+        "acts": {
+          "1": {
+            "rows": 1977908.0,
+            "coverage": 0.06667701429995733,
+            "positive": 0.0,
+            "predicted": 0.0009408474088775426,
+            "teacher_gap": 0.5799538588625939,
+            "target_gap": -0.007460944974535666,
+            "opposed": 0.5346355846682455,
+            "cosine": -0.0261650561225334
+          },
+          "2": {
+            "rows": 1712055.0,
+            "coverage": 0.1483649765924576,
+            "positive": 0.013912892850253338,
+            "predicted": 0.030791863632028214,
+            "teacher_gap": 0.3719519290630905,
+            "target_gap": -0.007819739442312661,
+            "opposed": 0.4980961476120802,
+            "cosine": 0.021797041018408327
+          },
+          "3": {
+            "rows": 1290773.0,
+            "coverage": 0.46220443098825276,
+            "positive": 0.6443854435376407,
+            "predicted": 0.5762304623862852,
+            "teacher_gap": 0.17664712591018392,
+            "target_gap": -0.00547262253769053,
+            "opposed": 0.4494182943089141,
+            "cosine": 0.08713528920707078
+          }
+        }
+      },
+      "warmup_lag": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "conflicts": {
+        "a1_other_close": {
+          "choices": 154658.0,
+          "clipped": 3060.0,
+          "cosine": 0.006936364628243638,
+          "kd_over_ppo": 0.26241064003265274,
+          "active": 151587.0,
+          "opposed": 0.5015403695567562
+        },
+        "a1_other_clear": {
+          "choices": 336046.0,
+          "clipped": 7299.0,
+          "cosine": 0.030547016604216746,
+          "kd_over_ppo": 0.5246388613601444,
+          "active": 328300.0,
+          "opposed": 0.4973987206823028
+        },
+        "a1_combat_close": {
+          "choices": 459181.0,
+          "clipped": 20815.0,
+          "cosine": 0.014723552498320917,
+          "kd_over_ppo": 0.3600758496891254,
+          "active": 438345.0,
+          "opposed": 0.49099453626709555
+        },
+        "a1_combat_clear": {
+          "choices": 810861.0,
+          "clipped": 30644.0,
+          "cosine": 0.029820816680707143,
+          "kd_over_ppo": 0.6340027646069133,
+          "active": 780153.0,
+          "opposed": 0.494668353515272
+        },
+        "a2_other_close": {
+          "choices": 125471.0,
+          "clipped": 2944.0,
+          "cosine": 0.0047498324486783495,
+          "kd_over_ppo": 0.25544899054952513,
+          "active": 122505.0,
+          "opposed": 0.5052446838904534
+        },
+        "a2_other_clear": {
+          "choices": 271076.0,
+          "clipped": 5869.0,
+          "cosine": 0.03182362569604739,
+          "kd_over_ppo": 0.4900230021360245,
+          "active": 264947.0,
+          "opposed": 0.49292122575458486
+        },
+        "a2_combat_close": {
+          "choices": 295731.0,
+          "clipped": 17086.0,
+          "cosine": 0.018614607508597666,
+          "kd_over_ppo": 0.41288684024857253,
+          "active": 278628.0,
+          "opposed": 0.49316651592804744
+        },
+        "a2_combat_clear": {
+          "choices": 910946.0,
+          "clipped": 37039.0,
+          "cosine": 0.025710815389200607,
+          "kd_over_ppo": 0.5743539454350411,
+          "active": 873835.0,
+          "opposed": 0.48357413012754125
+        },
+        "a3_other_close": {
+          "choices": 84413.0,
+          "clipped": 1937.0,
+          "cosine": 0.004314335303678547,
+          "kd_over_ppo": 0.1950049499350774,
+          "active": 82439.0,
+          "opposed": 0.5059741141935249
+        },
+        "a3_other_clear": {
+          "choices": 155393.0,
+          "clipped": 3446.0,
+          "cosine": 0.02160113334102096,
+          "kd_over_ppo": 0.3663264506463615,
+          "active": 151813.0,
+          "opposed": 0.49124251546310266
+        },
+        "a3_combat_close": {
+          "choices": 259463.0,
+          "clipped": 15456.0,
+          "cosine": 0.008085924868098617,
+          "kd_over_ppo": 0.35505478023834547,
+          "active": 243986.0,
+          "opposed": 0.4989917454280164
+        },
+        "a3_combat_clear": {
+          "choices": 722073.0,
+          "clipped": 30440.0,
+          "cosine": 0.021434401918037544,
+          "kd_over_ppo": 0.4015503604926289,
+          "active": 691580.0,
+          "opposed": 0.4706411405766506
+        }
+      },
+      "steady": {
+        "rounds": 60,
+        "sps": 3654.469553130786,
+        "choice_fraction": 0.9210781164336623,
+        "utilization": 1.0,
+        "median_lag": 8.0,
+        "median_first_kl": 0.009556462988257408,
+        "stops": 0,
+        "restarts": 0,
+        "fallback": 0,
+        "median_lr": 5.962500000000001e-06,
+        "median_grad": 9.833819389343262,
+        "mean_wait": 0.0067666666666666665,
+        "mean_learn": 21.225816666666667,
+        "choices": 4300919.0,
+        "clipped_fraction": 0.03910792088853568,
+        "choices_not_clipped_per_hour": 11643885.503555544
+      }
+    },
+    "p6": {
+      "summary": {
+        "steps": 1087279104,
+        "rows_used": 0.9860197368421053,
+        "stop_rate": 0.015625,
+        "acts": {
+          "1": {
+            "rows": 1952604.0,
+            "coverage": 0.06623616462938722,
+            "positive": 0.0,
+            "predicted": 0.0008490349372576956,
+            "teacher_gap": 0.5696731199284621,
+            "target_gap": -0.007966328376815868,
+            "opposed": 0.5425288486554365,
+            "cosine": -0.03207672897261276
+          },
+          "2": {
+            "rows": 1687408.0,
+            "coverage": 0.14865877132264396,
+            "positive": 0.015021048603138156,
+            "predicted": 0.03073649183419573,
+            "teacher_gap": 0.3662445724536642,
+            "target_gap": -0.006273525898298162,
+            "opposed": 0.4967909361577046,
+            "cosine": 0.026717441159311444
+          },
+          "3": {
+            "rows": 1271092.0,
+            "coverage": 0.4628830957947969,
+            "positive": 0.6570813794791346,
+            "predicted": 0.5925817391877606,
+            "teacher_gap": 0.1593146071058416,
+            "target_gap": -0.005555223475637233,
+            "opposed": 0.44709273600966726,
+            "cosine": 0.09938796454010834
+          }
+        }
+      },
+      "warmup_lag": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "conflicts": {
+        "a1_other_close": {
+          "choices": 153065.0,
+          "clipped": 1785.0,
+          "cosine": 0.005211132952460896,
+          "kd_over_ppo": 0.26025655375065154,
+          "active": 151274.0,
+          "opposed": 0.5010642939302193
+        },
+        "a1_other_clear": {
+          "choices": 330436.0,
+          "clipped": 5087.0,
+          "cosine": 0.018530128730060734,
+          "kd_over_ppo": 0.5094093095969994,
+          "active": 324929.0,
+          "opposed": 0.49828424055716786
+        },
+        "a1_combat_close": {
+          "choices": 453619.0,
+          "clipped": 17470.0,
+          "cosine": 0.009676315850874905,
+          "kd_over_ppo": 0.3479552604366506,
+          "active": 436124.0,
+          "opposed": 0.4933940805825866
+        },
+        "a1_combat_clear": {
+          "choices": 798288.0,
+          "clipped": 27103.0,
+          "cosine": 0.030423720916366616,
+          "kd_over_ppo": 0.6188873735169932,
+          "active": 771092.0,
+          "opposed": 0.49142255398836976
+        },
+        "a2_other_close": {
+          "choices": 124103.0,
+          "clipped": 1815.0,
+          "cosine": 0.0003683989339550481,
+          "kd_over_ppo": 0.25097774364746034,
+          "active": 122274.0,
+          "opposed": 0.5069761355643881
+        },
+        "a2_other_clear": {
+          "choices": 267397.0,
+          "clipped": 4180.0,
+          "cosine": 0.026373743717826626,
+          "kd_over_ppo": 0.48217922970092736,
+          "active": 262988.0,
+          "opposed": 0.49549028853027516
+        },
+        "a2_combat_close": {
+          "choices": 292108.0,
+          "clipped": 14135.0,
+          "cosine": 0.006241500782740297,
+          "kd_over_ppo": 0.4096269094451148,
+          "active": 277956.0,
+          "opposed": 0.4957835053029976
+        },
+        "a2_combat_clear": {
+          "choices": 896541.0,
+          "clipped": 30486.0,
+          "cosine": 0.02205789876716877,
+          "kd_over_ppo": 0.5695052768994556,
+          "active": 865967.0,
+          "opposed": 0.4833024815033367
+        },
+        "a3_other_close": {
+          "choices": 84098.0,
+          "clipped": 1217.0,
+          "cosine": 0.00349348350018668,
+          "kd_over_ppo": 0.19513227283072818,
+          "active": 82852.0,
+          "opposed": 0.5080384299715155
+        },
+        "a3_other_clear": {
+          "choices": 154573.0,
+          "clipped": 2542.0,
+          "cosine": 0.01367171503533524,
+          "kd_over_ppo": 0.3664349456192906,
+          "active": 151917.0,
+          "opposed": 0.48912893224589743
+        },
+        "a3_combat_close": {
+          "choices": 256147.0,
+          "clipped": 11591.0,
+          "cosine": 0.009185426900134921,
+          "kd_over_ppo": 0.36368491450714924,
+          "active": 244548.0,
+          "opposed": 0.5005070579190998
+        },
+        "a3_combat_clear": {
+          "choices": 706488.0,
+          "clipped": 23024.0,
+          "cosine": 0.015311528343421383,
+          "kd_over_ppo": 0.4043659526139664,
+          "active": 683404.0,
+          "opposed": 0.46861592849910155
+        }
+      },
+      "steady": {
+        "rounds": 60,
+        "sps": 3626.7072616629316,
+        "choice_fraction": 0.9201305793633126,
+        "utilization": 0.9850877192982456,
+        "median_lag": 4.0,
+        "median_first_kl": 0.007417719112709165,
+        "stops": 1,
+        "restarts": 0,
+        "fallback": 1,
+        "median_lr": 6.102433519041538e-06,
+        "median_grad": 13.588873863220215,
+        "mean_wait": 2.649233333333333,
+        "mean_learn": 18.613966666666666,
+        "choices": 4232424.0,
+        "clipped_fraction": 0.031497553175201726,
+        "choices_not_clipped_per_hour": 11461463.982943764
+      }
+    }
+  }
+}
