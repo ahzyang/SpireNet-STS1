@@ -9,8 +9,9 @@ import numpy as np
 OUT = Path(__file__).resolve().parents[1]/"results/cf19"
 RUNS = {"vlab_cf_base": "base", "vlab_cf_pair": "pair"}
 START_UPDATE = 13907
-FIRST = 94_260_000
-COUNT = 2048
+FIRST = 94_262_048
+COUNT = 4096
+HOLD = 820
 SPLITS = ("train", "hold")
 CAP = dict(train=8192, hold=2048)
 DT = np.dtype([("obs","<f4",1761),("mask","u1",146),("seed","<i8"),("tick","<i4"),
@@ -25,7 +26,7 @@ def sha(p):
 
 def splits():
     seeds = sorted(range(FIRST,FIRST+COUNT), key=lambda s: hashlib.sha256(f"cf19/{s}".encode()).digest())
-    return {s:("hold" if i<410 else "train") for i,s in enumerate(seeds)}
+    return {s:("hold" if i<HOLD else "train") for i,s in enumerate(seeds)}
 
 
 def identity(obs,a):

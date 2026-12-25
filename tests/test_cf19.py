@@ -129,8 +129,8 @@ class CFTests(unittest.TestCase):
             p.validate(np.concatenate([b,b]),"train")
         self.assertEqual(len(gen.partition(np.concatenate([b,b]))["train"]),8)
         self.assertTrue(np.all(np.bincount(p.stream(2049))==8))
-        self.assertEqual(len(set(p.splits())),2048)
-        self.assertEqual(c.seeds()["hold"]["n"],410)
+        self.assertEqual(len(set(p.splits())),4096)
+        self.assertEqual(c.seeds()["hold"]["n"],820)
         self.assertEqual(c.seeds()["validation"]["sha256"],
                          "ca112e1900ea6b700b39d27636f85b202bbf98b893df280463dd43ea7e204803")
         with tempfile.TemporaryDirectory() as tmp:
@@ -421,7 +421,7 @@ class CFTests(unittest.TestCase):
             st.enter_context(patch.object(c,"BANK",root/"bank.json"))
             st.enter_context(patch("builtins.print"))
             # Two synthetic preferences per source, both label directions.
-            for offset in range(0,2048,128):
+            for offset in range(0,p.COUNT,128):
                 first = p.FIRST+offset
                 rows = data(256)
                 rows["seed"] = np.repeat(np.arange(first,first+128),2)
@@ -433,7 +433,7 @@ class CFTests(unittest.TestCase):
                        source=c.ASSETS["start"]["sha256"],teacher=c.ASSETS["T"]["sha256"]))
             gen.finalize(blocks)
             self.assertTrue(c.bank_info()["passed"])
-            for part,n in [("train",3276),("hold",820)]:
+            for part,n in [("train",6552),("hold",1640)]:
                 rows = p.open_bank(part,p.sha(c.BANK),root)
                 self.assertEqual(len(rows),n)
                 self.assertIsInstance(rows,np.memmap)
@@ -441,4 +441,4 @@ class CFTests(unittest.TestCase):
             # An incomplete parent block is never merged.
             (blocks/"interrupted.json").write_text("{}")
             gen.finalize(blocks)
-            self.assertEqual(c.bank_info()["source_seeds"],2048)
+            self.assertEqual(c.bank_info()["source_seeds"],4096)
