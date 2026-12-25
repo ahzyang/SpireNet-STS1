@@ -55,6 +55,8 @@ class Worker:
             extra = len(s36.CONFIDENCE_FIELDS) if getattr(args, "confidence_mode", None) else 0
             if getattr(args, "critic_audit", False):
                 extra += len(s36.CRITIC_FIELDS)
+            if getattr(args, "lag_audit", False):
+                extra += len(s36.LAG_FIELDS)
             self.stats = torch.zeros(8 + extra, device=self.device)
             # All activations die before the next backward replay. Persistent
             # gradients and scores are external to the per-worker scratch pool.

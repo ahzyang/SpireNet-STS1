@@ -1,4 +1,6 @@
-> **Current branch · Three-arm 19M comparison** [Teammate handoff](TEAMMATE_VALUE19.md) · [12-hour AMD protocol](TRIPLE19.md) · [Offline diagnostics](benchmarks/value19/README.md). Use triple19.py. The following entries describe earlier experiments.
+> **Current experiment · 19M policy lag**  [Teammate instructions](TEAMMATE_LAG19.md) · [12-hour protocol](LAG19.md). Use lag19.py for this branch. Entries below are historical.
+
+> **Previous branch · Three-arm 19M comparison** [Teammate handoff](TEAMMATE_VALUE19.md) · [12-hour AMD protocol](TRIPLE19.md) · [Offline diagnostics](benchmarks/value19/README.md). Use triple19.py. The following entries describe earlier experiments.
 
 > **AMD 1B Plus**  See [Plan A](PLAN_A.md) and [teammate handoff](TEAMMATE_PLAN_A.md) for staged runs with plan19.py. It invokes plus19.py for [migration and training](PLUS19.md). The 633M instructions below are for legacy models only.
 

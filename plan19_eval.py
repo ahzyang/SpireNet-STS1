@@ -21,7 +21,14 @@ HEADS = ("combat","target","build","route")
 def save(path, obj):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
-    tmp.replace(path)
+    for i in range(6):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:  # transient Windows reader sharing violation
+            if i == 5:
+                raise
+            time.sleep(.1 * (i + 1))
 
 
 def reference(panel, path=ARCHIVE):

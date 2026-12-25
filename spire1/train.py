@@ -286,6 +286,13 @@ def restore(path, device="cpu"):
     return net.to(device).eval(), ck
 
 
+def finish_publication(fast):
+    """Flush the one pending snapshot if KL cut the update short."""
+    if getattr(fast, "publish_pending", None) is not None:
+        fast.publish_pending()
+        fast.publish_pending = None
+
+
 def extension_elapsed(args):
     """A voluntary stop for the optional three-arm tail only. Never clears DRAIN."""
     return (args.run.startswith("vlab_tri_") and args.critic_audit
@@ -419,6 +426,11 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             micro=64,
         )
     args = p.parse_args()
+    args.lag_audit = amd_solo and args.run in ("vlab_lag_p2", "vlab_lag_p6")
+    if args.lag_audit and not (args.critic_audit and not args.episode_aux and args.kl_feedback
+            and args.publish_after == (6 if args.run.endswith("p6") else 2)
+            and args.kick_pi == 1.5 and args.kick_v == .5 and args.size == "19m-ref"):
+        raise ValueError("Invalid lag study settings")
     fast_kick = args.s49_pair and args.async_pair
     if args.episode_aux and not (args.critic_audit and args.fast_rollout and args.epochs == 1):
         raise ValueError("Delayed outcomes require a single-pass audited AMD rollout")
@@ -446,7 +458,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
         from .devices import ALLOWED
         if not (len(ALLOWED) == 1 and fast_kick and args.resume and args.actor_gpu == 0
                 and args.shard_percent == 0 and not args.assist_actor and args.lean_snapshot
-                and (args.publish_after == 2 or (amd_solo and args.publish_after in (0, 1)))
+                and (args.publish_after == 2 or (amd_solo and args.publish_after in (0, 1))
+                     or (args.lag_audit and args.publish_after == 6))
                 and args.device == "cuda" and args.gpu_mib):
             raise ValueError("Use training19.py train with one explicitly selected GPU")
     from . import turn
@@ -870,6 +883,12 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
 
         future = submit(start) if args.pipeline else None
         audit_window = deque(maxlen=50)
+        if args.lag_audit and (run / "train.jsonl").exists():
+            # Stage changes and memory drains must not reset the rolling KL guard.
+            with (run / "train.jsonl").open(encoding="utf8") as history:
+                for line in deque(history, maxlen=49):
+                    prior = json.loads(line)
+                    audit_window.append((prior["trained_rows"], int(prior["kl_stop"])))
         for step in steps:
             started = time.monotonic()
             if future:
@@ -918,9 +937,8 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
             if gate is not None:
                 gate("checkpoint")
             learn_s = time.monotonic() - learn_start
-            if args.publish_after and step < stop and getattr(fast, "publish_pending", None) is not None:
-                fast.publish_pending()
-                fast.publish_pending = None
+            if args.publish_after and step < stop:
+                finish_publication(fast)
             if args.size in turn.SIZES:
                 with torch.no_grad():
                     turn_g = torch.stack([p.grad.float().square().sum() for p in net.turn.parameters()]).sum().sqrt()
@@ -935,6 +953,12 @@ def main(*, gate=None, amd_solo=False, curve_hook=None):
                 if sum(metrics["asc_rows"].values())!=len(data["obs"]):
                     raise RuntimeError("Invalid high-course rollout")
             if args.lag_stats:
+                if args.lag_audit:
+                    metrics["next_publish_at"] = (published-before_update if future is not None
+                                                  and step < stop and not pause_pending else None)
+                    metrics["actor_restart"] = step == start + 1
+                    metrics["publish_fallback"] = (metrics["next_publish_at"] is not None
+                                                   and metrics["next_publish_at"] < args.publish_after)
                 metrics.update(
                     published_step=used_version, pre_step=before_update,
                     lag_steps=before_update-used_version,

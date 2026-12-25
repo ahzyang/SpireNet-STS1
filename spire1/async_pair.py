@@ -448,6 +448,13 @@ class AsyncPair:
                 "kick_v": self.args.kick_v, "acting_weights": self.args.acting_weights,
                 "publish_after": self.args.publish_after,
             }
+            if getattr(self.args, "lag_audit", False):
+                detail["mb_grad_norm"] = [m[-2] for m in metrics]
+                detail["mb_clipped"] = [
+                    sum(m[-2-len(s36.LAG_FIELDS)+i] for i,k in enumerate(s36.LAG_FIELDS)
+                        if k.endswith("_clipped")) for m in metrics
+                ]
+                detail["mb_choices"] = [m[8] for m in metrics]
         if "_completed" in sample:
             from .episode_aux import label_counts
             detail.update(episode_available=len(completed), episode_used=used,

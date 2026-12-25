@@ -192,6 +192,15 @@ def status(run):
     )
 
 
+def memory_pause(run, token):
+    # A manual / KL / deadline flag must never be classified as memory-only.
+    try:
+        with (run / "DRAIN").open("x", encoding="ascii") as f:
+            f.write("memory:" + token)
+    except FileExistsError:
+        pass
+
+
 def monitor(run, gpu, done, start, timeout, seconds=None):
     try:
         deadline = float(os.environ.get("SPIRE_LAB_DEADLINE", "0"))
@@ -203,9 +212,14 @@ def monitor(run, gpu, done, start, timeout, seconds=None):
                 print(json.dumps(v), file=f, flush=True)
                 if deadline:
                     low_since = (low_since or time.monotonic()) if v["commit_free_mib"] < 1024 else None
-                    if (time.time() >= deadline or
-                            (low_since and time.monotonic()-low_since >= 30)):
+                    if time.time() >= deadline:
                         if not (run / "DRAIN").exists():
+                            request_pause(run)
+                    elif low_since is not None and time.monotonic()-low_since >= 30:
+                        token = os.environ.get("SPIRE_LAG_MEMORY_TOKEN")
+                        if token and shutil.disk_usage(run).free >= 2 * 2**30:
+                            memory_pause(run, token)
+                        elif not (run / "DRAIN").exists():
                             request_pause(run)
                 if seconds and v["elapsed_s"] >= seconds and not (run / "DRAIN").exists():
                     request_pause(run)
@@ -364,6 +378,15 @@ def validate_value_run(path, a):
             or cfg["confidence_mode"] != "fixed" or not cfg.get("critic_audit")
             or bool(cfg.get("episode_aux")) != a.episode_aux):
         raise ValueError("Wrong experiment checkpoint or changed guidance")
+    if a.run in LAG_RUNS and not (
+        a.publish_after == cfg["publish_after"] == LAG_RUNS[a.run]
+        and cfg.get("lag_audit") and cfg["acting_weights"] == "online"
+        and cfg["kl_feedback"] and a.kick_v == .5 and not a.episode_aux
+    ):
+        raise ValueError("Wrong lag experiment arm or publication settings")
+
+
+LAG_RUNS = {"vlab_lag_p2": 2, "vlab_lag_p6": 6}
 
 
 def main(*, curve_hook=None):
@@ -393,7 +416,7 @@ def main(*, curve_hook=None):
     )
     cmd.add_argument("--resume-paused", action="store_true")
     cmd.add_argument("--expanded", action="store_true", help="Only resume a verified A10 Plus checkpoint")
-    cmd.add_argument("--publish-after", type=int, choices=(0, 1, 2), default=2,
+    cmd.add_argument("--publish-after", type=int, choices=(0, 1, 2, 6), default=2,
                      help="Optimizer steps before publishing the next frozen policy")
     for k in TRIALS:
         cmd.add_argument("--" + k.replace("_", "-"), action="store_true")
@@ -413,6 +436,11 @@ def main(*, curve_hook=None):
         return status(run)
     if a.action == "pause":
         return request_pause(run)
+    if a.run in LAG_RUNS or a.publish_after == 6:
+        if (LAG_RUNS.get(a.run) != a.publish_after or not a.critic_audit or a.episode_aux
+                or a.kick_v != .5 or a.allocator_mib != 8192 or a.micro != 384
+                or not os.environ.get("SPIRE_LAB_DEADLINE") or a.target_steps is None):
+            p.error("Use lag19.py for the audited publication experiment")
     if a.run.startswith("vlab_") and not a.critic_audit:
         p.error("Use value19.py for value comparison runs")
     if a.kick_v is not None and not 0 <= a.kick_v <= 2:

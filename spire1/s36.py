@@ -50,6 +50,37 @@ CONFIDENCE_FIELDS = (
 CRITIC_KEYS = ("rows", "known", "positive", "predicted", "teacher_gap", "target_gap",
                "ce_sq", "kd_sq", "dot", "opposed")
 CRITIC_FIELDS = tuple(f"act{a}_{k}" for a in (1,2,3) for k in CRITIC_KEYS)
+LAG_GROUPS = tuple(f"a{a}_{kind}_{gap}" for a in (1, 2, 3)
+                   for kind in ("other", "combat") for gap in ("close", "clear"))
+LAG_KEYS = ("choices", "clipped", "ppo_sq", "kd_sq", "dot", "active", "opposed")
+LAG_FIELDS = tuple(f"{g}_{k}" for g in LAG_GROUPS for k in LAG_KEYS)
+
+
+@torch.no_grad()
+def lag_stats(logits, teacher, d, p, ratio):
+    """S49 action-logit gradients before the common choice denominator, fixed kick=1."""
+    legal, x, adv = d["legal"], d["obs"], d["adv"]
+    idx = d["action"][:, None]
+    clipped = ((adv > 0) & (ratio > 1.2)) | ((adv < 0) & (ratio < .8))
+    temp = torch.where(x[:, 7:8].bool(), .85, 1.)
+    s = (logits.float() / temp).softmax(1)
+    prob = p.gather(1, idx)
+    share = (1 - table(x, S49_EXPLORATION)[:, None]) * s.gather(1, idx) / prob.clamp_min(1e-25)
+    scale = (-adv * ratio * ~clipped)[:, None] * (prob >= 1e-25) * share / temp
+    pg = scale * (torch.zeros_like(s).scatter_(1, idx, 1.) - s)
+    q = teacher.masked_fill(~legal, -torch.inf).float().softmax(1)
+    first, second = q.topk(2, dim=1).values.unbind(1)
+    smooth = (x[:, 6:7] == 1).float() * .05
+    n = legal.sum(1, keepdim=True)
+    kd = 1.5 * (logits.float().softmax(1) - (1-smooth)*q - smooth*legal.float()/n)
+    dot = (pg*kd).sum(1)
+    ps, ks = pg.square().sum(1), kd.square().sum(1)
+    active = (ps > 0) & (ks > 0)
+    cols = torch.stack([torch.ones_like(dot), clipped.float(), ps, ks, dot,
+                        active.float(), ((dot < 0) & active).float()], 1)
+    group = (x[:, 4].long()-1)*4 + x[:, 7].bool().long()*2 + (first-second >= .2).long()
+    mask = (group[:, None] == torch.arange(len(LAG_GROUPS), device=x.device)) & (n > 1)
+    return (mask[:, :, None] * cols[:, None, :]).sum(0).flatten()
 
 
 @torch.no_grad()
@@ -162,6 +193,7 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
     extra = [kpi] * len(CONFIDENCE_FIELDS) if mode else []
     audit = getattr(args, "critic_audit", False)
     diagnostics = [kpi] * len(CRITIC_FIELDS) if audit else []
+    lag = [kpi] * len(LAG_FIELDS) if getattr(args, "lag_audit", False) else []
     # Captured S49 graphs read a scalar buffer. A distinct PPO graph avoids
     # executing the teacher at all when the fade reaches zero.
     if torch.is_tensor(kick) or kick > 0:
@@ -183,6 +215,8 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
         loss = loss + kick * (weighted + (0.5 * getattr(args, "kick_v", 0.5)) * kv)
         if audit:
             diagnostics = torch.cat(critic_stats(net, z, d, t["value"], target)).unbind()
+        if lag:
+            lag = lag_stats(z["logits"], t["logits"], d, p, ratio).unbind()
     loss.backward()
     return torch.stack(
         [
@@ -196,6 +230,7 @@ def backward(net, z, d, w, tot_known, tot_hp, batch_size, args, distil, kick, te
             kv.detach(),
             *extra,
             *diagnostics,
+            *lag,
         ]
     )
 
@@ -219,6 +254,11 @@ def apply_step(net, ema, opt, args, scores, scale, distil):
 
 def summarize(metrics):
     audit = None
+    lag = None
+    if len(metrics[0]) == 10 + len(CONFIDENCE_FIELDS) + len(CRITIC_FIELDS) + len(LAG_FIELDS):
+        i = 8 + len(CONFIDENCE_FIELDS) + len(CRITIC_FIELDS)
+        lag = {key: sum(row[i+j] for row in metrics) for j,key in enumerate(LAG_FIELDS)}
+        metrics = [row[:i]+row[-2:] for row in metrics]
     if len(metrics[0]) == 10 + len(CONFIDENCE_FIELDS) + len(CRITIC_FIELDS):
         i = 8 + len(CONFIDENCE_FIELDS)
         audit = {key: sum(row[i+j] for row in metrics) for j,key in enumerate(CRITIC_FIELDS)}
@@ -240,6 +280,8 @@ def summarize(metrics):
     result = {k: sum(vals) / len(metrics) for k, vals in zip(keys, zip(*metrics))}
     if audit is not None:
         result["critic_audit"] = audit
+    if lag is not None:
+        result["lag_audit"] = lag
     if "choice_count" in result:
         for k in CONFIDENCE_FIELDS[:-1]:
             result[k] *= len(metrics)

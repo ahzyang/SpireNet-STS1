@@ -1,4 +1,6 @@
-> **当前分支 · 19M 三组对照**　请先读[队友交接](TEAMMATE_VALUE19.md)和[实验方案](TRIPLE19.md)。获得训练授权后按说明在原 AMD 项目中调用新目录的 triple19.py。以下为历史实验。
+> **当前实验 · 19M 低滞后策略对照**　[队友 Agent 操作单](TEAMMATE_LAG19.md) · [12 小时实验方案](LAG19.md)。本分支仅使用 lag19.py。下方为历史记录。
+
+> **历史分支 · 19M 三组对照**　请先读[队友交接](TEAMMATE_VALUE19.md)和[实验方案](TRIPLE19.md)。获得训练授权后按说明在原 AMD 项目中调用新目录的 triple19.py。以下为历史实验。
 
 > **AMD 1B Plus**　[方案 A 队友交接](TEAMMATE_PLAN_A.md) · [分阶段解冻与评测](PLAN_A.md) · [迁移细节](PLUS19.md)。请使用 plan19.py 统一调用 plus19.py，以下 633M 入口仅适用于旧版。
 
