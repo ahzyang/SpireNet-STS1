@@ -1,0 +1,30 @@
+test_bad_mask (__main__.Cases.test_bad_mask) ... ok
+test_cache (__main__.Cases.test_cache) ... ok
+test_cap (__main__.Cases.test_cap) ... ok
+test_chain_replay (__main__.Cases.test_chain_replay) ... ok
+test_empty (__main__.Cases.test_empty) ... ok
+test_empty_legal (__main__.Cases.test_empty_legal) ... ok
+test_exact (__main__.Cases.test_exact) ... ok
+test_expired (__main__.Cases.test_expired) ... ok
+test_factorial (__main__.Cases.test_factorial) ... ok
+test_health (__main__.Cases.test_health) ... ok
+test_illegal_logit (__main__.Cases.test_illegal_logit) ... ok
+test_json_recovery (__main__.Cases.test_json_recovery) ... ok
+test_low (__main__.Cases.test_low) ... ok
+test_no_env (__main__.Cases.test_no_env) ... ok
+test_nonfinite (__main__.Cases.test_nonfinite) ... ok
+test_order (__main__.Cases.test_order) ... ok
+test_partitions (__main__.Cases.test_partitions) ... ok
+test_recovery (__main__.Cases.test_recovery) ... ok
+test_reorder (__main__.Cases.test_reorder) ... ok
+test_report (__main__.Cases.test_report) ... ok
+test_rotation_arrival (__main__.Cases.test_rotation_arrival) ... ok
+test_semantic (__main__.Cases.test_semantic) ... ok
+test_single_equivalence_and_tie (__main__.Cases.test_single_equivalence_and_tie) ... ok
+test_synthetic_spacing (__main__.Cases.test_synthetic_spacing) ... ok
+test_tiers (__main__.Cases.test_tiers) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.926s
+
+OK
