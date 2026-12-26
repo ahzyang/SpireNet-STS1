@@ -1,0 +1,24 @@
+{
+  "dev": {
+    "first": 62000000,
+    "n": 512,
+    "sha256": "5dd433ddfe8f23b293020c9990ed33144ebe1f1c46db25b00ff3220c6bb5393a"
+  },
+  "validation": {
+    "first": 91720000,
+    "n": 2048,
+    "sha256": "ca112e1900ea6b700b39d27636f85b202bbf98b893df280463dd43ea7e204803"
+  },
+  "train": {
+    "n": 3276,
+    "sha256": "d6aa202f3124306c5fca0434ff7319a062556146c8dbf0426e9c6917fce756a2"
+  },
+  "hold": {
+    "n": 820,
+    "sha256": "0d212b4f86ba3fe1ea372d0bc765a0c0a08c7041867a061c148f71ff922e6165"
+  },
+  "source": {
+    "first": 94262048,
+    "n": 4096
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "schema": "cf-v1",
+  "start": 1798198129.0065954,
+  "end": 1798241149.0065954,
+  "old": "<AMD_ROOT>",
+  "seconds": {
+    "collect_start_0": 2642.709392786026,
+    "train_base_2": 50.10528492927551,
+    "train_pair_2": 49.856685400009155,
+    "train_base_64": 1327.1996655464172,
+    "train_pair_64": 1346.6478164196014,
+    "hold_base_64": 7.956445932388306,
+    "hold_pair_64": 7.852535963058472,
+    "train_base_193": 2748.478815793991,
+    "dev_base_193": 349.560843706131,
+    "train_pair_193": 2778.0791873931885,
+    "dev_pair_193": 388.9181580543518,
+    "train_base_386": 4145.494465351105,
+    "hold_base_386": 7.5125510692596436,
+    "dev_base_386": 206.6636517047882,
+    "train_pair_386": 4132.5676009655,
+    "hold_pair_386": 7.624313831329346,
+    "dev_pair_386": 167.9707386493683,
+    "validation_base_386": 583.8938162326813,
+    "validation_pair_386": 556.4436473846436,
+    "validation_start_386": 638.0303313732147,
+    "validation_T_386": 388.2022988796234
+  },
+  "done": {
+    "collect_start_0": "0e07a44f36cdf16228431c56105fbe9a937968a61003dc603936e49f48fa8de7",
+    "train_base_2": "0bc9468a0be00b24885647962e7d433dc1b68928f898d8b721b2c640dbd3f6c9",
+    "train_pair_2": "0166d9be47fbdd7e03e7f555c7c3192d90678ade409c13b47b307c94b4282b70",
+    "train_base_64": "50a56a30811f21e8eec9da17f8d05c61ce8b7d4b51d52555cbcf21601fd0b5e8",
+    "train_pair_64": "29254b3b8321bb482e6782ab1455c1c6c79741ab92e09d8c2c748fd39a507115",
+    "hold_base_64": "9b38ee38d0d39bbffd4dbe96a2073674b8cef57b2ba2adaf5cdf40706dceea05",
+    "hold_pair_64": "b949d9f073f99c3fd21607e752e0cf3d73371034bcb7f42307ffaccd39292556",
+    "train_base_193": "6606ddf733d3ba79839861b30151ffdd8ba067637c5f3252f1b969336fa71555",
+    "dev_base_193": "a69b8686c22693da8b17908fb3728b9c797b192edf4b858020582b9fa8e17ad7",
+    "train_pair_193": "6e16acca3466f1f1410eec328d471077aa81cb0bcebba021a8979271dd0e92ce",
+    "dev_pair_193": "54d113e36e91cded675fbe556adf816109dbbd85c3250135c52e30820adfccf2",
+    "train_base_386": "d0737d00bdb07bce3023544e965a05d4c566a93a071cc9fd1dd0581176a7dd98",
+    "hold_base_386": "7328932f7363cc58dd957d38229cad3946ca14e215470a5847f762434d708f75",
+    "dev_base_386": "6acff4602cbfa7995da27bf458dc89fe7a59efb429e76331ed307f671ec99f6d",
+    "train_pair_386": "2520cde380ac6038af39d7640df9837692b7f9ccb2149216d66f1e525ad1cbd8",
+    "hold_pair_386": "d629eb7fa7fb48b4e54e6a17bb3fb5e609a8105854efdbede7ffa195f1a4cfd8",
+    "dev_pair_386": "54f47c0860dc947f009cc735b6f3a8c379842e110882cb1492a650e05922d7a8",
+    "validation_base_386": "e68c3145980b342f949cbc027cafb932ec61971b5472666809b9e09096f5a30d",
+    "validation_pair_386": "47e7dca2bf7bff62859fc89d3c665ae4a959c4cc2f0c62edd971bf6630a3959e",
+    "validation_start_386": "7ebbe7aace83910e05b56cc0a5de3d5c605e6fa78edbb9111a535b3c463d1a7d",
+    "validation_T_386": "94ca6cbf23a36baa30b665768b1465a5638e751eeae5946fa4fade60bed141be"
+  },
+  "origin": "cb9311470774704ddf0a0c4f03da9c3ef0a29a86ee825ad847fe2e66d5f8e286",
+  "commit": "fafd19fe80852d34f27471937e2fcca42db6004e",
+  "recoveries": [
+    {
+      "task": [
+        "train",
+        "pair",
+        64
+      ],
+      "time": 1798206690.092011,
+      "memory": {
+        "rss_mib": 20,
+        "peak_rss_mib": 41,
+        "private_mib": 767,
+        "ram_free_mib": 6664,
+        "commit_free_mib": 13634
+      },
+      "gpu": {
+        "time": 1798206690.0910487,
+        "gpu_pct": 5,
+        "vram_activity_pct": 0,
+        "vram_c": 41,
+        "fan_rpm": 0,
+        "gpu_mhz": 426,
+        "board_w": 30,
+        "used_mib": 2910,
+        "free_mib": 13394,
+        "edge_c": 39,
+        "hotspot_c": 42
+      }
+    }
+  ],
+  "seeds": {
+    "dev": {
+      "first": 62000000,
+      "n": 512,
+      "sha256": "5dd433ddfe8f23b293020c9990ed33144ebe1f1c46db25b00ff3220c6bb5393a"
+    },
+    "validation": {
+      "first": 91720000,
+      "n": 2048,
+      "sha256": "ca112e1900ea6b700b39d27636f85b202bbf98b893df280463dd43ea7e204803"
+    },
+    "train": {
+      "n": 3276,
+      "sha256": "d6aa202f3124306c5fca0434ff7319a062556146c8dbf0426e9c6917fce756a2"
+    },
+    "hold": {
+      "n": 820,
+      "sha256": "0d212b4f86ba3fe1ea372d0bc765a0c0a08c7041867a061c148f71ff922e6165"
+    },
+    "source": {
+      "first": 94262048,
+      "n": 4096
+    }
+  },
+  "simulator": "e37ffcab7aecabf926069a3fa34d5ed3ed4575fe7c557b7c185d3e74620960a8",
+  "seed_ranges_confirmed": true,
+  "status": "complete",
+  "core_complete": true,
+  "counts": {
+    "train": {
+      "n": 2372,
+      "seeds": 1545,
+      "strong": 404,
+      "top_wins": 1167,
+      "teacher_alt": 1328,
+      "uniform": 646,
+      "scenes": {
+        "a3_boss": 164,
+        "a2_elite": 1141,
+        "a2_boss": 258,
+        "a3_monster": 352,
+        "a3_elite": 187,
+        "a2_monster": 270
+      }
+    },
+    "hold": {
+      "n": 624,
+      "seeds": 391,
+      "strong": 112,
+      "top_wins": 312,
+      "teacher_alt": 362,
+      "uniform": 157,
+      "scenes": {
+        "a2_elite": 282,
+        "a2_monster": 97,
+        "a3_elite": 47,
+        "a3_monster": 83,
+        "a2_boss": 66,
+        "a3_boss": 49
+      }
+    }
+  },
+  "gate": {
+    "metrics": {
+      "base": {
+        "rounds": 60,
+        "sps": 3669.2760679502303,
+        "choice_fraction": 0.9215347088381057,
+        "utilization": 0.9956140350877193,
+        "median_lag": 8.0,
+        "median_first_kl": 0.00844035716727376,
+        "stops": 1,
+        "restarts": 0,
+        "fallback": 0,
+        "median_lr": 5.625e-06,
+        "median_grad": 9.493825912475586,
+        "mean_wait": 0.03493333333333333,
+        "mean_learn": 21.11085,
+        "choices": 4284178.0,
+        "clipped_fraction": 0.04014912545650531,
+        "choices_not_clipped_per_hour": 11632936.605850408
+      },
+      "pair": {
+        "rounds": 60,
+        "sps": 3644.532000018668,
+        "choice_fraction": 0.9220786646792763,
+        "utilization": 1.0,
+        "median_lag": 8.0,
+        "median_first_kl": 0.010101363994181156,
+        "stops": 0,
+        "restarts": 1,
+        "fallback": 0,
+        "median_lr": 5.625e-06,
+        "median_grad": 9.555154800415039,
+        "mean_wait": 0.09143333333333334,
+        "mean_learn": 21.192383333333332,
+        "choices": 4305591.0,
+        "clipped_fraction": 0.042261794025489186,
+        "choices_not_clipped_per_hour": 11586681.111254867
+      }
+    },
+    "checks": {
+      "safe": true,
+      "usage": true,
+      "speed": true,
+      "coverage": true,
+      "gradient": true,
+      "hold": true
+    },
+    "passed": true,
+    "rank": {
+      "scenes": {
+        "a2_elite_strong": {
+          "n": 76,
+          "margin_sum": -29.375,
+          "abs_logit_grad_sum": 0.020771237486599148
+        },
+        "a3_monster_weak": {
+          "n": 349,
+          "margin_sum": 117.1171875,
+          "abs_logit_grad_sum": 0.021250016758788348
+        },
+        "a2_boss_strong": {
+          "n": 112,
+          "margin_sum": -49.65625,
+          "abs_logit_grad_sum": 0.03365574534585192
+        },
+        "a2_elite_weak": {
+          "n": 1072,
+          "margin_sum": 175.0439453125,
+          "abs_logit_grad_sum": 0.07011686546827534
+        },
+        "a2_monster_strong": {
+          "n": 30,
+          "margin_sum": -7.171875,
+          "abs_logit_grad_sum": 0.00871814291690498
+        },
+        "a3_elite_weak": {
+          "n": 180,
+          "margin_sum": 58.27734375,
+          "abs_logit_grad_sum": 0.01172008439715988
+        },
+        "a2_monster_weak": {
+          "n": 239,
+          "margin_sum": 80.53564453125,
+          "abs_logit_grad_sum": 0.015792412105938958
+        },
+        "a2_boss_weak": {
+          "n": 148,
+          "margin_sum": 63.48609924316406,
+          "abs_logit_grad_sum": 0.009133861073408411
+        },
+        "a3_boss_strong": {
+          "n": 168,
+          "margin_sum": 31.84375,
+          "abs_logit_grad_sum": 0.04555210139308308
+        },
+        "a3_monster_strong": {
+          "n": 16,
+          "margin_sum": -9.049560546875,
+          "abs_logit_grad_sum": 0.00468403641571058
+        },
+        "a3_elite_strong": {
+          "n": 10,
+          "margin_sum": -2.109375,
+          "abs_logit_grad_sum": 0.0032429785169370007
+        }
+      },
+      "pairs": 2400,
+      "strong": 412,
+      "loss": 0.398902964318792,
+      "margin": 0.1787257957458496,
+      "probes": [
+        {
+          "ratio": 0.006334764417260885,
+          "main": 17.544523239135742,
+          "head": 0.0024942413438111544,
+          "last": 0.016099225729703903,
+          "extra": 0.1111404225230217,
+          "head_step": 1.5633368093403988e-05
+        },
+        {
+          "ratio": 0.0035607744939625263,
+          "main": 26.962575912475586,
+          "head": 0.0011537040118128061,
+          "last": 0.010128880850970745,
+          "extra": 0.09600765258073807,
+          "head_step": 1.5816995073691942e-05
+        },
+        {
+          "ratio": 0.012449027970433235,
+          "main": 13.007980346679688,
+          "head": 0.001824966981075704,
+          "last": 0.018810173496603966,
+          "extra": 0.1619367152452469,
+          "head_step": 2.1145697246538475e-05
+        },
+        {
+          "ratio": 0.008357906714081764,
+          "main": 18.9720401763916,
+          "head": 0.002745706820860505,
+          "last": 0.0200398787856102,
+          "extra": 0.15856653451919556,
+          "head_step": 1.8000866475631483e-05
+        },
+        {
+          "ratio": 0.05497061833739281,
+          "main": 7.141088485717773,
+          "head": 0.009300744161009789,
+          "last": 0.06687945872545242,
+          "extra": 0.3925500512123108,
+          "head_step": 2.0783838408533484e-05
+        },
+        {
+          "ratio": 0.024638118222355843,
+          "main": 13.969453811645508,
+          "head": 0.0057551139034330845,
+          "last": 0.048433054238557816,
+          "extra": 0.3441810607910156,
+          "head_step": 2.50127322942717e-05
+        },
+        {
+          "ratio": 0.004846606869250536,
+          "main": 18.365564346313477,
+          "head": 0.0022833484690636396,
+          "last": 0.0160297192633152,
+          "extra": 0.08901067078113556,
+          "head_step": 1.689309829089325e-05
+        },
+        {
+          "ratio": 0.01784423738718033,
+          "main": 8.652488708496094,
+          "head": 0.003290894441306591,
+          "last": 0.0207827128469944,
+          "extra": 0.15439705550670624,
+          "head_step": 2.9842882213415578e-05
+        },
+        {
+          "ratio": 0.031630195677280426,
+          "main": 8.962788581848145,
+          "head": 0.004204990807920694,
+          "last": 0.046579886227846146,
+          "extra": 0.283494770526886,
+          "head_step": 1.859580515883863e-05
+        }
+      ]
+    },
+    "hold": {
+      "base": {
+        "weak": {
+          "acc": 0.5427966101694914,
+          "loss": 0.9397112403093825,
+          "margin": 0.23695538384092732,
+          "seeds": 354,
+          "pairs": 512
+        },
+        "weak_a2_elite": {
+          "acc": 0.518425460636516,
+          "loss": 0.9243032936951878,
+          "margin": -0.06678049608291295,
+          "seeds": 199,
+          "pairs": 254
+        },
+        "weak_top": {
+          "acc": 0.953968253968254,
+          "loss": 0.4788937265115469,
+          "margin": 1.1976322811747353,
+          "seeds": 210,
+          "pairs": 260
+        },
+        "weak_a2_monster": {
+          "acc": 0.6210045662100457,
+          "loss": 0.9054448419889403,
+          "margin": 0.7388477632988534,
+          "seeds": 73,
+          "pairs": 87
+        },
+        "weak_alt": {
+          "acc": 0.09369817578772802,
+          "loss": 1.4452886011460002,
+          "margin": -0.8456140208995558,
+          "seeds": 201,
+          "pairs": 252
+        },
+        "weak_a3_elite": {
+          "acc": 0.4642857142857143,
+          "loss": 1.202484261009991,
+          "margin": -0.0042243145761035735,
+          "seeds": 42,
+          "pairs": 45
+        },
+        "weak_a3_monster": {
+          "acc": 0.5277777777777778,
+          "loss": 0.8497010892071819,
+          "margin": 0.43560805144133385,
+          "seeds": 72,
+          "pairs": 79
+        },
+        "weak_a2_boss": {
+          "acc": 0.5319148936170213,
+          "loss": 1.021167136303529,
+          "margin": 0.34552725325239464,
+          "seeds": 47,
+          "pairs": 47
+        },
+        "strong": {
+          "acc": 0.4681069958847737,
+          "loss": 1.013380334181551,
+          "margin": 0.4199148257082872,
+          "seeds": 81,
+          "pairs": 112
+        },
+        "strong_a2_boss": {
+          "acc": 0.34375,
+          "loss": 0.9717560108093053,
+          "margin": 0.28999174386262894,
+          "seeds": 16,
+          "pairs": 19
+        },
+        "strong_alt": {
+          "acc": 0.047619047619047616,
+          "loss": 1.5570652122564799,
+          "margin": -1.000643574529224,
+          "seeds": 42,
+          "pairs": 60
+        },
+        "strong_a3_boss": {
+          "acc": 0.5761904761904763,
+          "loss": 0.9359166327189334,
+          "margin": 0.33444458813894357,
+          "seeds": 35,
+          "pairs": 49
+        },
+        "strong_a2_elite": {
+          "acc": 0.6052631578947368,
+          "loss": 0.9346513798062512,
+          "margin": 1.081182975518076,
+          "seeds": 19,
+          "pairs": 28
+        },
+        "strong_top": {
+          "acc": 0.9041666666666668,
+          "loss": 0.4397935796008302,
+          "margin": 1.8972090850273766,
+          "seeds": 40,
+          "pairs": 52
+        },
+        "strong_a2_monster": {
+          "acc": 0.125,
+          "loss": 1.6161549789181573,
+          "margin": 0.17864763736724854,
+          "seeds": 8,
+          "pairs": 10
+        },
+        "strong_a3_monster": {
+          "acc": 0.5,
+          "loss": 0.6580216904703478,
+          "margin": 0.4083918333053589,
+          "seeds": 4,
+          "pairs": 4
+        },
+        "strong_a3_elite": {
+          "acc": 0.0,
+          "loss": 1.039812801402357,
+          "margin": -0.3814356327056885,
+          "seeds": 2,
+          "pairs": 2
+        }
+      },
+      "pair": {
+        "weak": {
+          "acc": 0.535734463276836,
+          "loss": 0.9385898037001772,
+          "margin": 0.23748025875082573,
+          "seeds": 354,
+          "pairs": 512
+        },
+        "weak_a2_elite": {
+          "acc": 0.5154941373534339,
+          "loss": 0.9211168872420039,
+          "margin": -0.06340505349975535,
+          "seeds": 199,
+          "pairs": 254
+        },
+        "weak_top": {
+          "acc": 0.9476190476190476,
+          "loss": 0.4777572253165041,
+          "margin": 1.198230961201683,
+          "seeds": 210,
+          "pairs": 260
+        },
+        "weak_a2_monster": {
+          "acc": 0.5936073059360731,
+          "loss": 0.8961806926353858,
+          "margin": 0.74436594389345,
+          "seeds": 73,
+          "pairs": 87
+        },
+        "weak_alt": {
+          "acc": 0.08789386401326699,
+          "loss": 1.4433330218714848,
+          "margin": -0.8432517381845224,
+          "seeds": 201,
+          "pairs": 252
+        },
+        "weak_a3_elite": {
+          "acc": 0.4642857142857143,
+          "loss": 1.1995358506004703,
+          "margin": 0.00517679112298148,
+          "seeds": 42,
+          "pairs": 45
+        },
+        "weak_a3_monster": {
+          "acc": 0.5,
+          "loss": 0.8589650144138096,
+          "margin": 0.4234553685894719,
+          "seeds": 72,
+          "pairs": 79
+        },
+        "weak_a2_boss": {
+          "acc": 0.5531914893617021,
+          "loss": 1.0236089143195446,
+          "margin": 0.34440700297660015,
+          "seeds": 47,
+          "pairs": 47
+        },
+        "strong": {
+          "acc": 0.4958847736625515,
+          "loss": 1.010339193031652,
+          "margin": 0.42442543393790483,
+          "seeds": 81,
+          "pairs": 112
+        },
+        "strong_a2_boss": {
+          "acc": 0.34375,
+          "loss": 0.9926183826272384,
+          "margin": 0.28009679168462753,
+          "seeds": 16,
+          "pairs": 19
+        },
+        "strong_alt": {
+          "acc": 0.08333333333333333,
+          "loss": 1.5484766410525164,
+          "margin": -0.9828277878345006,
+          "seeds": 42,
+          "pairs": 60
+        },
+        "strong_a3_boss": {
+          "acc": 0.6047619047619048,
+          "loss": 0.9153012106205884,
+          "margin": 0.34878192118235996,
+          "seeds": 35,
+          "pairs": 49
+        },
+        "strong_a2_elite": {
+          "acc": 0.6842105263157895,
+          "loss": 0.9414854437226823,
+          "margin": 1.0769399613664863,
+          "seeds": 19,
+          "pairs": 28
+        },
+        "strong_top": {
+          "acc": 0.9291666666666668,
+          "loss": 0.4406094931778619,
+          "margin": 1.8907246639331183,
+          "seeds": 40,
+          "pairs": 52
+        },
+        "strong_a2_monster": {
+          "acc": 0.125,
+          "loss": 1.5998015609358875,
+          "margin": 0.20987924933433533,
+          "seeds": 8,
+          "pairs": 10
+        },
+        "strong_a3_monster": {
+          "acc": 0.5,
+          "loss": 0.6805991965610322,
+          "margin": 0.38705170154571533,
+          "seeds": 4,
+          "pairs": 4
+        },
+        "strong_a3_elite": {
+          "acc": 0.0,
+          "loss": 1.0287877506553635,
+          "margin": -0.3629748821258545,
+          "seeds": 2,
+          "pairs": 2
+        }
+      }
+    }
+  },
+  "plan": {
+    "remaining_s": 33173.219964027405,
+    "required_s": {
+      "386": 28362,
+      "322": 25229
+    },
+    "target": 386
+  },
+  "last_exit": 1798225076.6987617
+}

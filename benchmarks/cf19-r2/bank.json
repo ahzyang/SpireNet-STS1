@@ -1,0 +1,701 @@
+{
+  "blocks": [
+    {
+      "first": 94262048,
+      "n": 128,
+      "seconds": 73.24997568130493,
+      "counts": {
+        "parent_steps": 89348,
+        "parent_cuts": 0,
+        "anchors": 1955,
+        "branch_steps": 44148,
+        "same_successor": 120,
+        "replay_steps": 178696,
+        "tie_or_resources": 1736,
+        "weak": 73,
+        "strong": 26
+      },
+      "pairs": 99,
+      "sha256": "c791ee2e80e34fb6f1f9e4665e8e96b6a5d847e096568fe55b43ded9fc7c3fa8",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262176,
+      "n": 128,
+      "seconds": 127.98833155632019,
+      "counts": {
+        "parent_steps": 91573,
+        "parent_cuts": 1,
+        "anchors": 1898,
+        "branch_steps": 43367,
+        "same_successor": 111,
+        "replay_steps": 183146,
+        "weak": 78,
+        "tie_or_resources": 1692,
+        "strong": 14,
+        "cut_or_unknown": 3
+      },
+      "pairs": 92,
+      "sha256": "36c970867a7080e6c1992739d1fb7c303403601e6bd1e1b14e5ef2db1b246832",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262304,
+      "n": 128,
+      "seconds": 62.753488540649414,
+      "counts": {
+        "parent_steps": 88327,
+        "parent_cuts": 0,
+        "anchors": 1936,
+        "branch_steps": 44579,
+        "same_successor": 110,
+        "replay_steps": 176654,
+        "tie_or_resources": 1725,
+        "weak": 82,
+        "strong": 17,
+        "cut_or_unknown": 2
+      },
+      "pairs": 99,
+      "sha256": "5704fb4fde37a77afde32b52f8032daed06a543f0ed2aaaa305cdb25b987d5ff",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262432,
+      "n": 128,
+      "seconds": 66.39251255989075,
+      "counts": {
+        "parent_steps": 90424,
+        "parent_cuts": 0,
+        "anchors": 1945,
+        "branch_steps": 44469,
+        "same_successor": 104,
+        "replay_steps": 180848,
+        "tie_or_resources": 1737,
+        "weak": 84,
+        "strong": 19,
+        "cut_or_unknown": 1
+      },
+      "pairs": 103,
+      "sha256": "f24904f9617947937e5c96ebade52b22cf998f7201c6408bf83f5801ac6ebe5a",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262560,
+      "n": 128,
+      "seconds": 62.04106068611145,
+      "counts": {
+        "parent_steps": 87544,
+        "parent_cuts": 0,
+        "anchors": 1911,
+        "branch_steps": 42507,
+        "replay_steps": 175088,
+        "same_successor": 132,
+        "tie_or_resources": 1698,
+        "weak": 66,
+        "strong": 15
+      },
+      "pairs": 81,
+      "sha256": "4ebc675c42445c44574ac702183736e3acd49f6cb95ea80273728bcbcee55c7b",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262688,
+      "n": 128,
+      "seconds": 65.01310634613037,
+      "counts": {
+        "parent_steps": 90671,
+        "parent_cuts": 0,
+        "anchors": 1944,
+        "branch_steps": 43546,
+        "same_successor": 127,
+        "replay_steps": 181342,
+        "tie_or_resources": 1708,
+        "weak": 91,
+        "strong": 18
+      },
+      "pairs": 109,
+      "sha256": "6c68e7004e3151ae1b29547acd02b08576453d176461ad5412787d5c108da00c",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262816,
+      "n": 128,
+      "seconds": 130.92896938323975,
+      "counts": {
+        "parent_steps": 97455,
+        "parent_cuts": 1,
+        "anchors": 2002,
+        "branch_steps": 45886,
+        "same_successor": 113,
+        "replay_steps": 194910,
+        "tie_or_resources": 1780,
+        "weak": 98,
+        "strong": 8,
+        "cut_or_unknown": 3
+      },
+      "pairs": 106,
+      "sha256": "7917f5c9040e69f2403dc8aa55c17f0be8ab470963718329c7ad6ac1b83c653e",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94262944,
+      "n": 128,
+      "seconds": 63.426337480545044,
+      "counts": {
+        "parent_steps": 90860,
+        "parent_cuts": 0,
+        "anchors": 1971,
+        "branch_steps": 45993,
+        "same_successor": 115,
+        "replay_steps": 181720,
+        "tie_or_resources": 1752,
+        "weak": 78,
+        "strong": 25,
+        "cut_or_unknown": 1
+      },
+      "pairs": 103,
+      "sha256": "1bf83218a00d861930d1bd81834e592d93e19d3859539296cd2e55aed5c52eb1",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263072,
+      "n": 128,
+      "seconds": 67.92387986183167,
+      "counts": {
+        "parent_steps": 90728,
+        "parent_cuts": 0,
+        "anchors": 1943,
+        "branch_steps": 45818,
+        "same_successor": 129,
+        "replay_steps": 181456,
+        "tie_or_resources": 1715,
+        "strong": 19,
+        "weak": 80
+      },
+      "pairs": 99,
+      "sha256": "7db8ec4914f27582a25493ed13a593f66c5b4a0487050b2614ad7a72e9823dd8",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263200,
+      "n": 128,
+      "seconds": 63.82956123352051,
+      "counts": {
+        "parent_steps": 89376,
+        "parent_cuts": 0,
+        "replay_steps": 178752,
+        "anchors": 1947,
+        "branch_steps": 45300,
+        "same_successor": 117,
+        "tie_or_resources": 1748,
+        "strong": 17,
+        "weak": 65
+      },
+      "pairs": 82,
+      "sha256": "c33c291c790b3b5c638c0fe7abe581251387892c3a60fc708da339e97979101b",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263328,
+      "n": 128,
+      "seconds": 127.92858529090881,
+      "counts": {
+        "parent_steps": 94249,
+        "parent_cuts": 1,
+        "anchors": 1988,
+        "branch_steps": 44924,
+        "replay_steps": 188498,
+        "same_successor": 130,
+        "tie_or_resources": 1770,
+        "strong": 10,
+        "weak": 75,
+        "cut_or_unknown": 3
+      },
+      "pairs": 85,
+      "sha256": "4579a0bd7519af5cd8996c487269e37a3fa2b9a7a233b016c9e39c5e404e634a",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263456,
+      "n": 128,
+      "seconds": 66.91915893554688,
+      "counts": {
+        "parent_steps": 93476,
+        "parent_cuts": 0,
+        "anchors": 2032,
+        "branch_steps": 48037,
+        "replay_steps": 186952,
+        "same_successor": 119,
+        "tie_or_resources": 1810,
+        "weak": 80,
+        "strong": 23
+      },
+      "pairs": 103,
+      "sha256": "d5c803150b9729a31f95b54b45900ec64467a4e81e0209821496b5fe35cec299",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263584,
+      "n": 128,
+      "seconds": 129.69893217086792,
+      "counts": {
+        "parent_steps": 97305,
+        "parent_cuts": 1,
+        "anchors": 1994,
+        "branch_steps": 45161,
+        "same_successor": 125,
+        "replay_steps": 194610,
+        "tie_or_resources": 1776,
+        "weak": 77,
+        "strong": 12,
+        "cut_or_unknown": 4
+      },
+      "pairs": 89,
+      "sha256": "387c4705247c78ca5007fa1606774b9698218aec40a585a78ab2e0174d8625c1",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263712,
+      "n": 128,
+      "seconds": 130.1375904083252,
+      "counts": {
+        "parent_steps": 95054,
+        "parent_cuts": 1,
+        "anchors": 1968,
+        "branch_steps": 45633,
+        "same_successor": 126,
+        "replay_steps": 190108,
+        "tie_or_resources": 1756,
+        "weak": 67,
+        "strong": 16,
+        "cut_or_unknown": 3
+      },
+      "pairs": 83,
+      "sha256": "29549b51b1405305af3d82023906f9199f7b5e810a174dfbd3bb300d8ec79aa3",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263840,
+      "n": 128,
+      "seconds": 69.59039044380188,
+      "counts": {
+        "parent_steps": 89031,
+        "parent_cuts": 0,
+        "anchors": 1966,
+        "branch_steps": 43204,
+        "replay_steps": 178062,
+        "same_successor": 104,
+        "tie_or_resources": 1765,
+        "weak": 80,
+        "strong": 17
+      },
+      "pairs": 97,
+      "sha256": "bb3b65513e40b6e10ec6a8fa3dc2c0f6ddbcbc7a0ca05f048708b4ff9d960e7a",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94263968,
+      "n": 128,
+      "seconds": 128.71825742721558,
+      "counts": {
+        "parent_steps": 94125,
+        "parent_cuts": 1,
+        "anchors": 1940,
+        "branch_steps": 44803,
+        "same_successor": 126,
+        "replay_steps": 188250,
+        "tie_or_resources": 1716,
+        "strong": 8,
+        "weak": 83,
+        "cut_or_unknown": 7
+      },
+      "pairs": 91,
+      "sha256": "51d8902e6294ccdb434e1cd198928578906d2540f7af617783c8db83cdd36a96",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264096,
+      "n": 128,
+      "seconds": 71.27829813957214,
+      "counts": {
+        "parent_steps": 94459,
+        "parent_cuts": 0,
+        "anchors": 1934,
+        "branch_steps": 45996,
+        "same_successor": 105,
+        "replay_steps": 188918,
+        "tie_or_resources": 1738,
+        "weak": 71,
+        "strong": 19,
+        "cut_or_unknown": 1
+      },
+      "pairs": 90,
+      "sha256": "4dcb6e47f8d60e8edd1b4382ad9ad8e59a6edb71dde7d66f65e1b438efef2e8e",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264224,
+      "n": 128,
+      "seconds": 125.61196208000183,
+      "counts": {
+        "parent_steps": 96684,
+        "parent_cuts": 1,
+        "anchors": 1973,
+        "branch_steps": 45461,
+        "same_successor": 105,
+        "replay_steps": 193368,
+        "tie_or_resources": 1779,
+        "weak": 74,
+        "strong": 12,
+        "cut_or_unknown": 3
+      },
+      "pairs": 86,
+      "sha256": "d7838055b6028daddef082e13938f65c2490ec3bea4ff1ca0261d399c5979df7",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264352,
+      "n": 128,
+      "seconds": 134.8758306503296,
+      "counts": {
+        "parent_steps": 93980,
+        "parent_cuts": 1,
+        "anchors": 1975,
+        "branch_steps": 45354,
+        "replay_steps": 187960,
+        "same_successor": 103,
+        "tie_or_resources": 1771,
+        "weak": 76,
+        "strong": 21,
+        "cut_or_unknown": 4
+      },
+      "pairs": 97,
+      "sha256": "e36fc9c4efd322fe508176d72a8b969451dd08c3f9531ac76809e5d9a48a6242",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264480,
+      "n": 128,
+      "seconds": 64.89550352096558,
+      "counts": {
+        "parent_steps": 91738,
+        "parent_cuts": 0,
+        "anchors": 1922,
+        "branch_steps": 44137,
+        "same_successor": 131,
+        "replay_steps": 183476,
+        "tie_or_resources": 1709,
+        "weak": 66,
+        "strong": 15,
+        "cut_or_unknown": 1
+      },
+      "pairs": 81,
+      "sha256": "f17ccf4e8054c9d06917d919d2d8b2172bdf38dddc966f7dcad545546ef8e007",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264608,
+      "n": 128,
+      "seconds": 84.71999096870422,
+      "counts": {
+        "parent_steps": 90121,
+        "parent_cuts": 0,
+        "anchors": 1912,
+        "branch_steps": 43641,
+        "same_successor": 104,
+        "replay_steps": 180242,
+        "tie_or_resources": 1727,
+        "weak": 63,
+        "strong": 17,
+        "cut_or_unknown": 1
+      },
+      "pairs": 80,
+      "sha256": "94736cc6ee36493a81b2e5446b085bbc2979bb4247b2565a8fad918336fb6618",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264736,
+      "n": 128,
+      "seconds": 75.96988534927368,
+      "counts": {
+        "parent_steps": 93970,
+        "parent_cuts": 0,
+        "anchors": 1993,
+        "branch_steps": 46792,
+        "same_successor": 119,
+        "replay_steps": 187940,
+        "tie_or_resources": 1775,
+        "weak": 84,
+        "strong": 13,
+        "cut_or_unknown": 2
+      },
+      "pairs": 97,
+      "sha256": "1e4ae7ad1fb20c45037a593f01b67795b22eaf0e8946e8d09cdb563bf85ab7ff",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264864,
+      "n": 128,
+      "seconds": 74.50361824035645,
+      "counts": {
+        "parent_steps": 94958,
+        "parent_cuts": 0,
+        "anchors": 1995,
+        "branch_steps": 46811,
+        "same_successor": 132,
+        "replay_steps": 189916,
+        "tie_or_resources": 1794,
+        "weak": 59,
+        "strong": 10
+      },
+      "pairs": 69,
+      "sha256": "c1f3bc3b5f0bf7016f6a6141e5ea367d9e285755c204205fc3910afa27a311ef",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94264992,
+      "n": 128,
+      "seconds": 63.567790031433105,
+      "counts": {
+        "parent_steps": 90123,
+        "parent_cuts": 0,
+        "replay_steps": 180246,
+        "anchors": 1955,
+        "branch_steps": 44193,
+        "same_successor": 107,
+        "tie_or_resources": 1759,
+        "weak": 76,
+        "strong": 13
+      },
+      "pairs": 89,
+      "sha256": "741f4a2534f6daf9103267a1fca3040c90cd46cafbd36207d2b53d0faf3daeaa",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265120,
+      "n": 128,
+      "seconds": 63.47420024871826,
+      "counts": {
+        "parent_steps": 87594,
+        "parent_cuts": 0,
+        "anchors": 1915,
+        "branch_steps": 42226,
+        "replay_steps": 175188,
+        "same_successor": 115,
+        "tie_or_resources": 1681,
+        "weak": 95,
+        "strong": 24
+      },
+      "pairs": 119,
+      "sha256": "61e1ac9dea5b220c5c2435c1c41ecf6386fea1f56428b6ae0c78b204ebe8d497",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265248,
+      "n": 128,
+      "seconds": 63.66452360153198,
+      "counts": {
+        "parent_steps": 91208,
+        "parent_cuts": 0,
+        "anchors": 1915,
+        "branch_steps": 45129,
+        "replay_steps": 182416,
+        "same_successor": 120,
+        "tie_or_resources": 1704,
+        "weak": 73,
+        "strong": 18
+      },
+      "pairs": 91,
+      "sha256": "4e234c85d5ad9cf60b4044ebdbefb9a917a36f368f386d254e91e17ddaacd47f",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265376,
+      "n": 128,
+      "seconds": 63.585036516189575,
+      "counts": {
+        "parent_steps": 90457,
+        "parent_cuts": 0,
+        "anchors": 1989,
+        "branch_steps": 44835,
+        "same_successor": 97,
+        "replay_steps": 180914,
+        "tie_or_resources": 1805,
+        "weak": 72,
+        "strong": 15
+      },
+      "pairs": 87,
+      "sha256": "31f209b9aacd46b68b9efd85a4dbb0679334d017c1a1304a64a43af857d27127",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265504,
+      "n": 128,
+      "seconds": 67.72485518455505,
+      "counts": {
+        "parent_steps": 90624,
+        "parent_cuts": 0,
+        "anchors": 1977,
+        "branch_steps": 47741,
+        "same_successor": 129,
+        "replay_steps": 181248,
+        "tie_or_resources": 1755,
+        "weak": 85,
+        "strong": 8
+      },
+      "pairs": 93,
+      "sha256": "752b3bf41e64c7c8e86cab0329d290f1ad89f8bf7f06c8bca74431555ca048aa",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265632,
+      "n": 128,
+      "seconds": 62.20527172088623,
+      "counts": {
+        "parent_steps": 90313,
+        "parent_cuts": 0,
+        "anchors": 1924,
+        "branch_steps": 44390,
+        "replay_steps": 180626,
+        "same_successor": 102,
+        "tie_or_resources": 1740,
+        "strong": 18,
+        "weak": 64
+      },
+      "pairs": 82,
+      "sha256": "4794dedbc4e42898291c27d51228befedd527c81ca69a4fbe7c900bda8406ac1",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265760,
+      "n": 128,
+      "seconds": 63.57192516326904,
+      "counts": {
+        "parent_steps": 88927,
+        "parent_cuts": 0,
+        "anchors": 1923,
+        "branch_steps": 45035,
+        "same_successor": 106,
+        "replay_steps": 177854,
+        "tie_or_resources": 1719,
+        "weak": 81,
+        "strong": 16,
+        "cut_or_unknown": 1
+      },
+      "pairs": 97,
+      "sha256": "6e1acbadba5418b165bd72deebf9be2b589d0a9b30324a886ecc6c0d32534381",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94265888,
+      "n": 128,
+      "seconds": 60.93733739852905,
+      "counts": {
+        "parent_steps": 89390,
+        "parent_cuts": 0,
+        "anchors": 1968,
+        "branch_steps": 44289,
+        "same_successor": 109,
+        "replay_steps": 178780,
+        "tie_or_resources": 1755,
+        "strong": 14,
+        "weak": 90
+      },
+      "pairs": 104,
+      "sha256": "2656193bae72701a1bb983baed480e924c26a8a20d8d57677f75cb8730c6673a",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    },
+    {
+      "first": 94266016,
+      "n": 128,
+      "seconds": 61.65101718902588,
+      "counts": {
+        "parent_steps": 89386,
+        "parent_cuts": 0,
+        "anchors": 1969,
+        "branch_steps": 45928,
+        "replay_steps": 178772,
+        "tie_or_resources": 1736,
+        "same_successor": 120,
+        "weak": 94,
+        "strong": 19
+      },
+      "pairs": 113,
+      "sha256": "42530985cb8faf51766b2e26584d42cc3972163ff5b49f2981f80f3ad226596a",
+      "source": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+      "teacher": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+    }
+  ],
+  "counts": {
+    "train": {
+      "n": 2372,
+      "seeds": 1545,
+      "strong": 404,
+      "top_wins": 1167,
+      "teacher_alt": 1328,
+      "uniform": 646,
+      "scenes": {
+        "a3_boss": 164,
+        "a2_elite": 1141,
+        "a2_boss": 258,
+        "a3_monster": 352,
+        "a3_elite": 187,
+        "a2_monster": 270
+      }
+    },
+    "hold": {
+      "n": 624,
+      "seeds": 391,
+      "strong": 112,
+      "top_wins": 312,
+      "teacher_alt": 362,
+      "uniform": 157,
+      "scenes": {
+        "a2_elite": 282,
+        "a2_monster": 97,
+        "a3_elite": 47,
+        "a3_monster": 83,
+        "a2_boss": 66,
+        "a3_boss": 49
+      }
+    }
+  },
+  "hashes": {
+    "train": "635c25c701ebd8d2eca52e57febdeea49d30ee26b5a3ac6eeb25f1ef65d6f93b",
+    "hold": "a6e4d73204592392765475d257027d15eb9dd9f00856cf04a4a62660d3cd6f1d"
+  },
+  "passed": true,
+  "raw_pairs": 2996,
+  "source_seeds": 4096
+}
