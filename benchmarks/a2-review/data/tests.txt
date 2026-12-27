@@ -1,0 +1,39 @@
+test_category (__main__.A2.test_category) ... ok
+test_clock (__main__.A2.test_clock) ... ok
+test_equiv (__main__.A2.test_equiv) ... ok
+test_local (__main__.A2.test_local) ... ok
+test_pairing (__main__.A2.test_pairing) ... ok
+test_plan (__main__.A2.test_plan) ... ok
+test_seals (__main__.A2.test_seals) ... ok
+test_seeds (__main__.A2.test_seeds) ... ok
+test_selection (__main__.A2.test_selection) ... ok
+test_bad_mask (test_swap_A12.Cases.test_bad_mask) ... ok
+test_cache (test_swap_A12.Cases.test_cache) ... ok
+test_cap (test_swap_A12.Cases.test_cap) ... ok
+test_chain_replay (test_swap_A12.Cases.test_chain_replay) ... ok
+test_empty (test_swap_A12.Cases.test_empty) ... ok
+test_empty_legal (test_swap_A12.Cases.test_empty_legal) ... ok
+test_exact (test_swap_A12.Cases.test_exact) ... ok
+test_expired (test_swap_A12.Cases.test_expired) ... ok
+test_factorial (test_swap_A12.Cases.test_factorial) ... ok
+test_health (test_swap_A12.Cases.test_health) ... ok
+test_illegal_logit (test_swap_A12.Cases.test_illegal_logit) ... ok
+test_json_recovery (test_swap_A12.Cases.test_json_recovery) ... ok
+test_low (test_swap_A12.Cases.test_low) ... ok
+test_no_env (test_swap_A12.Cases.test_no_env) ... ok
+test_nonfinite (test_swap_A12.Cases.test_nonfinite) ... ok
+test_order (test_swap_A12.Cases.test_order) ... ok
+test_partitions (test_swap_A12.Cases.test_partitions) ... ok
+test_recovery (test_swap_A12.Cases.test_recovery) ... ok
+test_reorder (test_swap_A12.Cases.test_reorder) ... ok
+test_report (test_swap_A12.Cases.test_report) ... ok
+test_rotation_arrival (test_swap_A12.Cases.test_rotation_arrival) ... ok
+test_semantic (test_swap_A12.Cases.test_semantic) ... ok
+test_single_equivalence_and_tie (test_swap_A12.Cases.test_single_equivalence_and_tie) ... ok
+test_synthetic_spacing (test_swap_A12.Cases.test_synthetic_spacing) ... ok
+test_tiers (test_swap_A12.Cases.test_tiers) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.143s
+
+OK

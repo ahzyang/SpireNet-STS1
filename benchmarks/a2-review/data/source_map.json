@@ -1,0 +1,87 @@
+{
+  "archive.py": {
+    "original_sha256": "2c4b0c3c4a2f7db75b9bfddb7f80bc0433924d90e03ebbbc6a634517b6afe512",
+    "public_sha256": "2c4b0c3c4a2f7db75b9bfddb7f80bc0433924d90e03ebbbc6a634517b6afe512",
+    "adapted": false
+  },
+  "audit.py": {
+    "original_sha256": "20ce011a19b4be2aed84b02d06b97fe288d4e41e4dbe81c8b869b69b2a74a165",
+    "public_sha256": "20ce011a19b4be2aed84b02d06b97fe288d4e41e4dbe81c8b869b69b2a74a165",
+    "adapted": false
+  },
+  "branches.py": {
+    "original_sha256": "631de7bed6e02a449cc7ede8aeab68be7e49c19bb295d5be709cdf9a75bb27f5",
+    "public_sha256": "631de7bed6e02a449cc7ede8aeab68be7e49c19bb295d5be709cdf9a75bb27f5",
+    "adapted": false
+  },
+  "charts.py": {
+    "original_sha256": "66e35b38cc79db8206a55c3787238c757b6ec5940da4de7505de174bc1b06c33",
+    "public_sha256": "5d789bbf66d30d4b959090e6a40f0e8e98090edcc922274e4be5142688181758",
+    "adapted": true
+  },
+  "evaluate.py": {
+    "original_sha256": "8af95c213fdae15e1e8e5ad464b55f1a104b84523797d013c5e901bf49bafc66",
+    "public_sha256": "8af95c213fdae15e1e8e5ad464b55f1a104b84523797d013c5e901bf49bafc66",
+    "adapted": false
+  },
+  "historical.py": {
+    "original_sha256": "e87af3c5ed4d60f4f277fdca2c33b811e9ff39857a831e5b0aff5b6c4a677ff9",
+    "public_sha256": "e87af3c5ed4d60f4f277fdca2c33b811e9ff39857a831e5b0aff5b6c4a677ff9",
+    "adapted": false
+  },
+  "ledger.py": {
+    "original_sha256": "a39dc75d6e94def01e60b52f1768105df16103a0126ab95a79a33a43c23ac3b5",
+    "public_sha256": "8f5012a4d9f40f0ef73bc3c9ba71c8e7a50c83e10ceb301c1c896fcd8b26e69e",
+    "adapted": true
+  },
+  "manual_device.py": {
+    "original_sha256": "713786d8dd8781e8bbfff5acd55fe19a4ef04b4a536885e2b895d93b21d51201",
+    "public_sha256": "713786d8dd8781e8bbfff5acd55fe19a4ef04b4a536885e2b895d93b21d51201",
+    "adapted": false
+  },
+  "manual_preflight.py": {
+    "original_sha256": "327ced449582a2cd48209a8be20914d1cd26a169e556df8465cc342e358a10f9",
+    "public_sha256": "327ced449582a2cd48209a8be20914d1cd26a169e556df8465cc342e358a10f9",
+    "adapted": false
+  },
+  "offline_regression.py": {
+    "original_sha256": "190edf637f3abfc2a1cb21cffd5ee6f19825a8ff700b3686e4898f9cb0e92e76",
+    "public_sha256": "190edf637f3abfc2a1cb21cffd5ee6f19825a8ff700b3686e4898f9cb0e92e76",
+    "adapted": false
+  },
+  "old_scenes.py": {
+    "original_sha256": "81fb9cd22437c48198d8cbcbd7db73a399906c47f34506b92b71570b72943501",
+    "public_sha256": "81fb9cd22437c48198d8cbcbd7db73a399906c47f34506b92b71570b72943501",
+    "adapted": false
+  },
+  "readiness_plot.py": {
+    "original_sha256": "43fa0350b93928e04c0b913e5ce6514629ffb7e35117bc45547f398d80b0da85",
+    "public_sha256": "43fa0350b93928e04c0b913e5ce6514629ffb7e35117bc45547f398d80b0da85",
+    "adapted": false
+  },
+  "retained.py": {
+    "original_sha256": "eadecc9cca330cb82f3250c0371a252950c6e593667248c47b42437a5f54fada",
+    "public_sha256": "eadecc9cca330cb82f3250c0371a252950c6e593667248c47b42437a5f54fada",
+    "adapted": false
+  },
+  "runner.py": {
+    "original_sha256": "1bf12a9b425cd51765b94ec27b51b0ca0c776e23f9756b6a3584dd768ee1b9fc",
+    "public_sha256": "65ca32eef7c681cac9a9608f1ffaa8f2a7e342783effdfd82f26389b9e67879d",
+    "adapted": true
+  },
+  "spec.py": {
+    "original_sha256": "eb636d8c402112c26ee9b706d1ea4e5846ef17ce737223e3b0419ba3dcbb05c6",
+    "public_sha256": "a89f176846e21055fe4494aa574ebb6be6af9134a8f017787fc882d69bd8a268",
+    "adapted": true
+  },
+  "test_a2.py": {
+    "original_sha256": "0f218a710b03655655a3459d2eb3c5fdb831e12d49f11f09dac81904f1a482b9",
+    "public_sha256": "0f218a710b03655655a3459d2eb3c5fdb831e12d49f11f09dac81904f1a482b9",
+    "adapted": false
+  },
+  "test_evaluate.py": {
+    "original_sha256": "ea14e9ed91c9688c1913783740173ade258e20e977a522cf30eecb5943924265",
+    "public_sha256": "ea14e9ed91c9688c1913783740173ade258e20e977a522cf30eecb5943924265",
+    "adapted": false
+  }
+}

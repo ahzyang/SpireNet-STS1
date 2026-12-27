@@ -1,0 +1,57 @@
+{
+  "a12": "c9397c3fa64ceb345690ea419c339b135c66c08c3214637ab01cad262faddcec",
+  "base": "04823a78139a031881350bb848cc52b38fbcb0d544e39a2a860d6dd22672608d",
+  "cells": {
+    "final": [
+      8448,
+      3840
+    ],
+    "local": [
+      4352,
+      4096
+    ],
+    "pilot": [
+      0,
+      256
+    ],
+    "swap": [
+      256,
+      4096
+    ]
+  },
+  "cpu_inference": false,
+  "disk": 354832109568,
+  "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2",
+  "files": {
+    "branches.py": "631de7bed6e02a449cc7ede8aeab68be7e49c19bb295d5be709cdf9a75bb27f5",
+    "ledger.json": "5355c11c5ae6eaaf62e853fadd24be9333bab7fd0b427c4f883efe0ca539e09d",
+    "ledger.py": "a39dc75d6e94def01e60b52f1768105df16103a0126ab95a79a33a43c23ac3b5",
+    "logs/tests.txt": "9644ae4fb8c6074a83a3b1fd31465d8f27bb379fedf2f6e9f53cdb33c96948a4",
+    "origin.json": "d4be0f850b2d63d6ecd1e2e09bd6005f1bcaa521f5fac37176afac86753d16bb",
+    "panels.json": "174384459467ac40db80222589e2047187434d34e584651c42651cff9241cb14",
+    "protocol.md": "421a2c4cb8329ecad5d22d58c73cd3fd512d6b47ed11ae4bf065767013fa56a1",
+    "runner.py": "1bf12a9b425cd51765b94ec27b51b0ca0c776e23f9756b6a3584dd768ee1b9fc",
+    "spec.py": "eb636d8c402112c26ee9b706d1ea4e5846ef17ce737223e3b0419ba3dcbb05c6",
+    "test_a2.py": "0f218a710b03655655a3459d2eb3c5fdb831e12d49f11f09dac81904f1a482b9"
+  },
+  "numpy": "2.2.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "registered": {
+    "mono": 468579.343,
+    "wall": 1798310187.684464
+  },
+  "remaining_s": 28377.312046188337,
+  "simulator": "e37ffcab7aecabf926069a3fa34d5ed3ed4575fe7c557b7c185d3e74620960a8",
+  "start": {
+    "mono": 468156.65504618833,
+    "wall": 1798309765
+  },
+  "torch": "2.13.0+rocm10.1.0",
+  "training_steps": 0,
+  "version": "A2.0",
+  "weights": {
+    "S": "b371146223fe97b80a9350d3f5e11b8ec6806d9bc6d203cdbd27310821a6edfd",
+    "T": "72f22c6c94043cb6c13eb9f35e640f49895cc6d462b850fe7c8c64cb233dcf9e"
+  }
+}

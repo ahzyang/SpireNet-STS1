@@ -1,0 +1,1963 @@
+{
+  "counts": {
+    "hold": {
+      "all": 624,
+      "real_T": 362,
+      "strong": 112,
+      "strong_valid": 78,
+      "weak_valid": 284
+    },
+    "train": {
+      "all": 2372,
+      "real_T": 1328,
+      "strong": 404,
+      "strong_valid": 278,
+      "weak_valid": 1050
+    }
+  },
+  "results": {
+    "hold/strong/C": {
+      "S": 21,
+      "T": 38,
+      "ci": [
+        -0.038461538461538464,
+        0.4743589743589744
+      ],
+      "net_seed_mean": 0.21794871794871792,
+      "seed_S": 20,
+      "seed_T": 32,
+      "seed_balanced": 0,
+      "seeds": 52
+    },
+    "hold/strong/C_Send": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/C_Send_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/C_Tend": {
+      "S": 1,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 1,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/C_Tend_boss": {
+      "S": 1,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 1,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/C_card": {
+      "S": 19,
+      "T": 34,
+      "ci": [
+        -0.08695652173913043,
+        0.46376811594202905
+      ],
+      "net_seed_mean": 0.20289855072463767,
+      "seed_S": 18,
+      "seed_T": 28,
+      "seed_balanced": 0,
+      "seeds": 46
+    },
+    "hold/strong/C_card_boss": {
+      "S": 12,
+      "T": 21,
+      "ci": [
+        -0.2,
+        0.5333333333333333
+      ],
+      "net_seed_mean": 0.2,
+      "seed_S": 12,
+      "seed_T": 18,
+      "seed_balanced": 0,
+      "seeds": 30
+    },
+    "hold/strong/C_card_elite": {
+      "S": 6,
+      "T": 7,
+      "ci": [
+        -0.6363636363636364,
+        0.45454545454545453
+      ],
+      "net_seed_mean": -0.09090909090909091,
+      "seed_S": 6,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 11
+    },
+    "hold/strong/C_card_monster": {
+      "S": 1,
+      "T": 6,
+      "ci": null,
+      "net_seed_mean": 0.6666666666666666,
+      "seed_S": 1,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 6
+    },
+    "hold/strong/C_target": {
+      "S": 1,
+      "T": 3,
+      "ci": null,
+      "net_seed_mean": 0.5,
+      "seed_S": 1,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "hold/strong/C_target_boss": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/C_target_elite": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/strong/C_target_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/P": {
+      "S": 7,
+      "T": 12,
+      "ci": [
+        -0.29411764705882354,
+        0.6470588235294118
+      ],
+      "net_seed_mean": 0.17647058823529413,
+      "seed_S": 7,
+      "seed_T": 10,
+      "seed_balanced": 0,
+      "seeds": 17
+    },
+    "hold/strong/P_Suse": {
+      "S": 4,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.6,
+      "seed_S": 4,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "hold/strong/P_Suse_boss": {
+      "S": 3,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.5,
+      "seed_S": 3,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "hold/strong/P_Suse_elite": {
+      "S": 1,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 1,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/P_Tuse": {
+      "S": 1,
+      "T": 10,
+      "ci": [
+        0.4,
+        1.0
+      ],
+      "net_seed_mean": 0.8,
+      "seed_S": 1,
+      "seed_T": 9,
+      "seed_balanced": 0,
+      "seeds": 10
+    },
+    "hold/strong/P_Tuse_boss": {
+      "S": 1,
+      "T": 5,
+      "ci": null,
+      "net_seed_mean": 0.6,
+      "seed_S": 1,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "hold/strong/P_Tuse_elite": {
+      "S": 0,
+      "T": 4,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "hold/strong/P_Tuse_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/strong/P_both": {
+      "S": 2,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.3333333333333333,
+      "seed_S": 2,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "hold/strong/P_both_boss": {
+      "S": 2,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.3333333333333333,
+      "seed_S": 2,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "hold/strong/a2": {
+      "S": 12,
+      "T": 27,
+      "ci": [
+        -0.0625,
+        0.6041666666666667
+      ],
+      "net_seed_mean": 0.29166666666666663,
+      "seed_S": 11,
+      "seed_T": 21,
+      "seed_balanced": 0,
+      "seeds": 32
+    },
+    "hold/strong/a2_boss": {
+      "S": 4,
+      "T": 11,
+      "ci": [
+        -0.07692307692307693,
+        0.8461538461538461
+      ],
+      "net_seed_mean": 0.38461538461538464,
+      "seed_S": 4,
+      "seed_T": 9,
+      "seed_balanced": 0,
+      "seeds": 13
+    },
+    "hold/strong/a2_elite": {
+      "S": 8,
+      "T": 10,
+      "ci": [
+        -0.6,
+        0.4666666666666667
+      ],
+      "net_seed_mean": -0.06666666666666667,
+      "seed_S": 8,
+      "seed_T": 7,
+      "seed_balanced": 0,
+      "seeds": 15
+    },
+    "hold/strong/a2_monster": {
+      "S": 0,
+      "T": 6,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "hold/strong/a3": {
+      "S": 16,
+      "T": 23,
+      "ci": [
+        -0.29411764705882354,
+        0.4117647058823529
+      ],
+      "net_seed_mean": 0.058823529411764705,
+      "seed_S": 16,
+      "seed_T": 18,
+      "seed_balanced": 0,
+      "seeds": 34
+    },
+    "hold/strong/a3_boss": {
+      "S": 15,
+      "T": 18,
+      "ci": [
+        -0.42857142857142855,
+        0.2857142857142857
+      ],
+      "net_seed_mean": -0.07142857142857142,
+      "seed_S": 15,
+      "seed_T": 13,
+      "seed_balanced": 0,
+      "seeds": 28
+    },
+    "hold/strong/a3_elite": {
+      "S": 0,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/strong/a3_monster": {
+      "S": 1,
+      "T": 3,
+      "ci": null,
+      "net_seed_mean": 0.5,
+      "seed_S": 1,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "hold/strong/all": {
+      "S": 28,
+      "T": 50,
+      "ci": [
+        -0.05641025641025642,
+        0.4153846153846154
+      ],
+      "net_seed_mean": 0.18974358974358974,
+      "seed_S": 26,
+      "seed_T": 39,
+      "seed_balanced": 0,
+      "seeds": 65
+    },
+    "hold/strong/boss": {
+      "S": 19,
+      "T": 29,
+      "ci": [
+        -0.2,
+        0.4
+      ],
+      "net_seed_mean": 0.1,
+      "seed_S": 18,
+      "seed_T": 22,
+      "seed_balanced": 0,
+      "seeds": 40
+    },
+    "hold/strong/elite": {
+      "S": 8,
+      "T": 12,
+      "ci": [
+        -0.4117647058823529,
+        0.5294117647058824
+      ],
+      "net_seed_mean": 0.058823529411764705,
+      "seed_S": 8,
+      "seed_T": 9,
+      "seed_balanced": 0,
+      "seeds": 17
+    },
+    "hold/strong/high": {
+      "S": 14,
+      "T": 27,
+      "ci": [
+        -0.08108108108108109,
+        0.5675675675675675
+      ],
+      "net_seed_mean": 0.24324324324324326,
+      "seed_S": 14,
+      "seed_T": 23,
+      "seed_balanced": 0,
+      "seeds": 37
+    },
+    "hold/strong/low": {
+      "S": 14,
+      "T": 23,
+      "ci": [
+        -0.15151515151515152,
+        0.5151515151515151
+      ],
+      "net_seed_mean": 0.1919191919191919,
+      "seed_S": 13,
+      "seed_T": 20,
+      "seed_balanced": 0,
+      "seeds": 33
+    },
+    "hold/strong/monster": {
+      "S": 1,
+      "T": 9,
+      "ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "net_seed_mean": 0.7777777777777778,
+      "seed_S": 1,
+      "seed_T": 8,
+      "seed_balanced": 0,
+      "seeds": 9
+    },
+    "hold/strong/prioritized": {
+      "S": 27,
+      "T": 49,
+      "ci": [
+        -0.041666666666666664,
+        0.4375
+      ],
+      "net_seed_mean": 0.20833333333333334,
+      "seed_S": 25,
+      "seed_T": 39,
+      "seed_balanced": 0,
+      "seeds": 64
+    },
+    "hold/strong/uniform": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/C": {
+      "S": 106,
+      "T": 167,
+      "ci": [
+        0.0776255707762557,
+        0.32572298325722987
+      ],
+      "net_seed_mean": 0.2024353120243531,
+      "seed_S": 80,
+      "seed_T": 125,
+      "seed_balanced": 14,
+      "seeds": 219
+    },
+    "hold/weak/C_Send": {
+      "S": 2,
+      "T": 4,
+      "ci": null,
+      "net_seed_mean": 0.2,
+      "seed_S": 2,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "hold/weak/C_Send_elite": {
+      "S": 1,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 1,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "hold/weak/C_Send_monster": {
+      "S": 1,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/C_Tend": {
+      "S": 1,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 1,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "hold/weak/C_Tend_elite": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/weak/C_Tend_monster": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/C_card": {
+      "S": 88,
+      "T": 139,
+      "ci": [
+        0.05584642233856893,
+        0.3263525305410122
+      ],
+      "net_seed_mean": 0.19197207678883071,
+      "seed_S": 72,
+      "seed_T": 110,
+      "seed_balanced": 9,
+      "seeds": 191
+    },
+    "hold/weak/C_card_boss": {
+      "S": 6,
+      "T": 14,
+      "ci": [
+        0.0,
+        0.8
+      ],
+      "net_seed_mean": 0.4,
+      "seed_S": 6,
+      "seed_T": 14,
+      "seed_balanced": 0,
+      "seeds": 20
+    },
+    "hold/weak/C_card_elite": {
+      "S": 56,
+      "T": 82,
+      "ci": [
+        -0.005578512396694201,
+        0.33884297520661155
+      ],
+      "net_seed_mean": 0.1680440771349862,
+      "seed_S": 48,
+      "seed_T": 69,
+      "seed_balanced": 4,
+      "seeds": 121
+    },
+    "hold/weak/C_card_monster": {
+      "S": 26,
+      "T": 43,
+      "ci": [
+        -0.015873015873015872,
+        0.4603174603174603
+      ],
+      "net_seed_mean": 0.2275132275132275,
+      "seed_S": 24,
+      "seed_T": 39,
+      "seed_balanced": 0,
+      "seeds": 63
+    },
+    "hold/weak/C_target": {
+      "S": 15,
+      "T": 22,
+      "ci": [
+        -0.16666666666666666,
+        0.5
+      ],
+      "net_seed_mean": 0.16666666666666666,
+      "seed_S": 15,
+      "seed_T": 21,
+      "seed_balanced": 0,
+      "seeds": 36
+    },
+    "hold/weak/C_target_boss": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/weak/C_target_elite": {
+      "S": 10,
+      "T": 13,
+      "ci": [
+        -0.36363636363636365,
+        0.5454545454545454
+      ],
+      "net_seed_mean": 0.09090909090909091,
+      "seed_S": 10,
+      "seed_T": 12,
+      "seed_balanced": 0,
+      "seeds": 22
+    },
+    "hold/weak/C_target_monster": {
+      "S": 5,
+      "T": 8,
+      "ci": [
+        -0.23076923076923078,
+        0.6923076923076923
+      ],
+      "net_seed_mean": 0.23076923076923078,
+      "seed_S": 5,
+      "seed_T": 8,
+      "seed_balanced": 0,
+      "seeds": 13
+    },
+    "hold/weak/P": {
+      "S": 4,
+      "T": 7,
+      "ci": [
+        -0.4,
+        0.8
+      ],
+      "net_seed_mean": 0.2,
+      "seed_S": 4,
+      "seed_T": 6,
+      "seed_balanced": 0,
+      "seeds": 10
+    },
+    "hold/weak/P_Suse": {
+      "S": 2,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 2,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "hold/weak/P_Suse_elite": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/P_Suse_monster": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/P_Tuse": {
+      "S": 2,
+      "T": 3,
+      "ci": null,
+      "net_seed_mean": 0.2,
+      "seed_S": 2,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "hold/weak/P_Tuse_elite": {
+      "S": 2,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.3333333333333333,
+      "seed_S": 2,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "hold/weak/P_Tuse_monster": {
+      "S": 0,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "hold/weak/P_both": {
+      "S": 0,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/weak/P_both_monster": {
+      "S": 0,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "hold/weak/a2": {
+      "S": 86,
+      "T": 126,
+      "ci": [
+        0.03875968992248062,
+        0.32364341085271314
+      ],
+      "net_seed_mean": 0.1821705426356589,
+      "seed_S": 64,
+      "seed_T": 96,
+      "seed_balanced": 12,
+      "seeds": 172
+    },
+    "hold/weak/a2_boss": {
+      "S": 6,
+      "T": 15,
+      "ci": [
+        0.047619047619047616,
+        0.8095238095238095
+      ],
+      "net_seed_mean": 0.42857142857142855,
+      "seed_S": 6,
+      "seed_T": 15,
+      "seed_balanced": 0,
+      "seeds": 21
+    },
+    "hold/weak/a2_elite": {
+      "S": 61,
+      "T": 84,
+      "ci": [
+        -0.024193548387096774,
+        0.31720430107526876
+      ],
+      "net_seed_mean": 0.14516129032258066,
+      "seed_S": 52,
+      "seed_T": 70,
+      "seed_balanced": 2,
+      "seeds": 124
+    },
+    "hold/weak/a2_monster": {
+      "S": 19,
+      "T": 27,
+      "ci": [
+        -0.12612612612612614,
+        0.4594594594594595
+      ],
+      "net_seed_mean": 0.17117117117117117,
+      "seed_S": 13,
+      "seed_T": 20,
+      "seed_balanced": 4,
+      "seeds": 37
+    },
+    "hold/weak/a3": {
+      "S": 24,
+      "T": 48,
+      "ci": [
+        0.07692307692307693,
+        0.5384615384615384
+      ],
+      "net_seed_mean": 0.3230769230769231,
+      "seed_S": 22,
+      "seed_T": 43,
+      "seed_balanced": 0,
+      "seeds": 65
+    },
+    "hold/weak/a3_elite": {
+      "S": 9,
+      "T": 16,
+      "ci": [
+        -0.16666666666666666,
+        0.5833333333333334
+      ],
+      "net_seed_mean": 0.25,
+      "seed_S": 9,
+      "seed_T": 15,
+      "seed_balanced": 0,
+      "seeds": 24
+    },
+    "hold/weak/a3_monster": {
+      "S": 15,
+      "T": 32,
+      "ci": [
+        0.11627906976744186,
+        0.6744186046511628
+      ],
+      "net_seed_mean": 0.3953488372093023,
+      "seed_S": 13,
+      "seed_T": 30,
+      "seed_balanced": 0,
+      "seeds": 43
+    },
+    "hold/weak/all": {
+      "S": 110,
+      "T": 174,
+      "ci": [
+        0.06994047619047619,
+        0.3199404761904762
+      ],
+      "net_seed_mean": 0.19791666666666666,
+      "seed_S": 82,
+      "seed_T": 127,
+      "seed_balanced": 15,
+      "seeds": 224
+    },
+    "hold/weak/boss": {
+      "S": 6,
+      "T": 15,
+      "ci": [
+        0.047619047619047616,
+        0.8095238095238095
+      ],
+      "net_seed_mean": 0.42857142857142855,
+      "seed_S": 6,
+      "seed_T": 15,
+      "seed_balanced": 0,
+      "seeds": 21
+    },
+    "hold/weak/elite": {
+      "S": 70,
+      "T": 100,
+      "ci": [
+        -0.011655011655011658,
+        0.3076923076923077
+      ],
+      "net_seed_mean": 0.14918414918414918,
+      "seed_S": 59,
+      "seed_T": 81,
+      "seed_balanced": 3,
+      "seeds": 143
+    },
+    "hold/weak/high": {
+      "S": 95,
+      "T": 148,
+      "ci": [
+        0.0735042735042735,
+        0.34192307692307633
+      ],
+      "net_seed_mean": 0.20683760683760682,
+      "seed_S": 71,
+      "seed_T": 112,
+      "seed_balanced": 12,
+      "seeds": 195
+    },
+    "hold/weak/low": {
+      "S": 15,
+      "T": 26,
+      "ci": [
+        -0.08108108108108109,
+        0.5135135135135135
+      ],
+      "net_seed_mean": 0.21621621621621623,
+      "seed_S": 14,
+      "seed_T": 22,
+      "seed_balanced": 1,
+      "seeds": 37
+    },
+    "hold/weak/monster": {
+      "S": 34,
+      "T": 59,
+      "ci": [
+        0.07792207792207792,
+        0.4848484848484848
+      ],
+      "net_seed_mean": 0.2857142857142857,
+      "seed_S": 25,
+      "seed_T": 47,
+      "seed_balanced": 5,
+      "seeds": 77
+    },
+    "hold/weak/prioritized": {
+      "S": 104,
+      "T": 173,
+      "ci": [
+        0.10397553516819573,
+        0.3486238532110092
+      ],
+      "net_seed_mean": 0.2262996941896024,
+      "seed_S": 77,
+      "seed_T": 127,
+      "seed_balanced": 14,
+      "seeds": 218
+    },
+    "hold/weak/uniform": {
+      "S": 6,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": -0.7142857142857143,
+      "seed_S": 6,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 7
+    },
+    "train/strong/C": {
+      "S": 79,
+      "T": 122,
+      "ci": [
+        0.06321839080459771,
+        0.3505747126436782
+      ],
+      "net_seed_mean": 0.21264367816091953,
+      "seed_S": 68,
+      "seed_T": 105,
+      "seed_balanced": 1,
+      "seeds": 174
+    },
+    "train/strong/C_Send": {
+      "S": 1,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 1,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "train/strong/C_Send_monster": {
+      "S": 1,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 1,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "train/strong/C_Tend": {
+      "S": 2,
+      "T": 4,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 2,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 6
+    },
+    "train/strong/C_Tend_boss": {
+      "S": 2,
+      "T": 4,
+      "ci": null,
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 2,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 6
+    },
+    "train/strong/C_card": {
+      "S": 71,
+      "T": 108,
+      "ci": [
+        0.05161290322580645,
+        0.36129032258064514
+      ],
+      "net_seed_mean": 0.2064516129032258,
+      "seed_S": 61,
+      "seed_T": 93,
+      "seed_balanced": 1,
+      "seeds": 155
+    },
+    "train/strong/C_card_boss": {
+      "S": 56,
+      "T": 85,
+      "ci": [
+        0.04979166666666674,
+        0.39166666666666666
+      ],
+      "net_seed_mean": 0.225,
+      "seed_S": 46,
+      "seed_T": 73,
+      "seed_balanced": 1,
+      "seeds": 120
+    },
+    "train/strong/C_card_elite": {
+      "S": 12,
+      "T": 17,
+      "ci": [
+        -0.25925925925925924,
+        0.48148148148148145
+      ],
+      "net_seed_mean": 0.1111111111111111,
+      "seed_S": 12,
+      "seed_T": 15,
+      "seed_balanced": 0,
+      "seeds": 27
+    },
+    "train/strong/C_card_monster": {
+      "S": 3,
+      "T": 6,
+      "ci": [
+        -0.5,
+        1.0
+      ],
+      "net_seed_mean": 0.25,
+      "seed_S": 3,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 8
+    },
+    "train/strong/C_target": {
+      "S": 5,
+      "T": 8,
+      "ci": [
+        -0.23076923076923078,
+        0.6923076923076923
+      ],
+      "net_seed_mean": 0.23076923076923078,
+      "seed_S": 5,
+      "seed_T": 8,
+      "seed_balanced": 0,
+      "seeds": 13
+    },
+    "train/strong/C_target_boss": {
+      "S": 2,
+      "T": 7,
+      "ci": [
+        -0.1111111111111111,
+        1.0
+      ],
+      "net_seed_mean": 0.5555555555555556,
+      "seed_S": 2,
+      "seed_T": 7,
+      "seed_balanced": 0,
+      "seeds": 9
+    },
+    "train/strong/C_target_elite": {
+      "S": 3,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 3,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "train/strong/C_target_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/strong/P": {
+      "S": 19,
+      "T": 58,
+      "ci": [
+        0.28169014084507044,
+        0.676056338028169
+      ],
+      "net_seed_mean": 0.4788732394366197,
+      "seed_S": 18,
+      "seed_T": 52,
+      "seed_balanced": 1,
+      "seeds": 71
+    },
+    "train/strong/P_Suse": {
+      "S": 9,
+      "T": 9,
+      "ci": [
+        -0.4444444444444444,
+        0.4444444444444444
+      ],
+      "net_seed_mean": 0.0,
+      "seed_S": 9,
+      "seed_T": 9,
+      "seed_balanced": 0,
+      "seeds": 18
+    },
+    "train/strong/P_Suse_boss": {
+      "S": 4,
+      "T": 4,
+      "ci": [
+        -0.75,
+        0.75
+      ],
+      "net_seed_mean": 0.0,
+      "seed_S": 4,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 8
+    },
+    "train/strong/P_Suse_elite": {
+      "S": 3,
+      "T": 3,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 3,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 6
+    },
+    "train/strong/P_Suse_monster": {
+      "S": 2,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 2,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "train/strong/P_Tuse": {
+      "S": 8,
+      "T": 40,
+      "ci": [
+        0.4444444444444444,
+        0.8666666666666667
+      ],
+      "net_seed_mean": 0.6666666666666666,
+      "seed_S": 7,
+      "seed_T": 37,
+      "seed_balanced": 1,
+      "seeds": 45
+    },
+    "train/strong/P_Tuse_boss": {
+      "S": 5,
+      "T": 23,
+      "ci": [
+        0.3333333333333333,
+        0.9259259259259259
+      ],
+      "net_seed_mean": 0.6296296296296297,
+      "seed_S": 5,
+      "seed_T": 22,
+      "seed_balanced": 0,
+      "seeds": 27
+    },
+    "train/strong/P_Tuse_elite": {
+      "S": 3,
+      "T": 10,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "net_seed_mean": 0.5,
+      "seed_S": 3,
+      "seed_T": 9,
+      "seed_balanced": 0,
+      "seeds": 12
+    },
+    "train/strong/P_Tuse_monster": {
+      "S": 0,
+      "T": 7,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 7,
+      "seed_balanced": 0,
+      "seeds": 7
+    },
+    "train/strong/P_both": {
+      "S": 2,
+      "T": 9,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "net_seed_mean": 0.6,
+      "seed_S": 2,
+      "seed_T": 8,
+      "seed_balanced": 0,
+      "seeds": 10
+    },
+    "train/strong/P_both_boss": {
+      "S": 2,
+      "T": 6,
+      "ci": null,
+      "net_seed_mean": 0.42857142857142855,
+      "seed_S": 2,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 7
+    },
+    "train/strong/P_both_elite": {
+      "S": 0,
+      "T": 3,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 3
+    },
+    "train/strong/a2": {
+      "S": 22,
+      "T": 112,
+      "ci": [
+        0.49549549549549554,
+        0.7777777777777779
+      ],
+      "net_seed_mean": 0.6456456456456456,
+      "seed_S": 19,
+      "seed_T": 92,
+      "seed_balanced": 0,
+      "seeds": 111
+    },
+    "train/strong/a2_boss": {
+      "S": 6,
+      "T": 68,
+      "ci": [
+        0.6507936507936508,
+        0.9365079365079365
+      ],
+      "net_seed_mean": 0.8095238095238095,
+      "seed_S": 6,
+      "seed_T": 57,
+      "seed_balanced": 0,
+      "seeds": 63
+    },
+    "train/strong/a2_elite": {
+      "S": 16,
+      "T": 30,
+      "ci": [
+        -0.10526315789473684,
+        0.5263157894736842
+      ],
+      "net_seed_mean": 0.21052631578947367,
+      "seed_S": 15,
+      "seed_T": 23,
+      "seed_balanced": 0,
+      "seeds": 38
+    },
+    "train/strong/a2_monster": {
+      "S": 0,
+      "T": 14,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 12,
+      "seed_balanced": 0,
+      "seeds": 12
+    },
+    "train/strong/a3": {
+      "S": 76,
+      "T": 68,
+      "ci": [
+        -0.264,
+        0.088
+      ],
+      "net_seed_mean": -0.088,
+      "seed_S": 68,
+      "seed_T": 57,
+      "seed_balanced": 0,
+      "seeds": 125
+    },
+    "train/strong/a3_boss": {
+      "S": 65,
+      "T": 61,
+      "ci": [
+        -0.2523364485981308,
+        0.12149532710280374
+      ],
+      "net_seed_mean": -0.06542056074766354,
+      "seed_S": 57,
+      "seed_T": 50,
+      "seed_balanced": 0,
+      "seeds": 107
+    },
+    "train/strong/a3_elite": {
+      "S": 5,
+      "T": 3,
+      "ci": [
+        -0.75,
+        0.5
+      ],
+      "net_seed_mean": -0.25,
+      "seed_S": 5,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 8
+    },
+    "train/strong/a3_monster": {
+      "S": 6,
+      "T": 4,
+      "ci": [
+        -0.8,
+        0.4
+      ],
+      "net_seed_mean": -0.2,
+      "seed_S": 6,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 10
+    },
+    "train/strong/all": {
+      "S": 98,
+      "T": 180,
+      "ci": [
+        0.14163090128755365,
+        0.38197424892703863
+      ],
+      "net_seed_mean": 0.2632331902718169,
+      "seed_S": 85,
+      "seed_T": 147,
+      "seed_balanced": 1,
+      "seeds": 233
+    },
+    "train/strong/boss": {
+      "S": 71,
+      "T": 129,
+      "ci": [
+        0.125,
+        0.4107142857142857
+      ],
+      "net_seed_mean": 0.26785714285714285,
+      "seed_S": 61,
+      "seed_T": 106,
+      "seed_balanced": 1,
+      "seeds": 168
+    },
+    "train/strong/elite": {
+      "S": 21,
+      "T": 33,
+      "ci": [
+        -0.17391304347826086,
+        0.43478260869565216
+      ],
+      "net_seed_mean": 0.13043478260869565,
+      "seed_S": 20,
+      "seed_T": 26,
+      "seed_balanced": 0,
+      "seeds": 46
+    },
+    "train/strong/high": {
+      "S": 49,
+      "T": 74,
+      "ci": [
+        0.02564102564102564,
+        0.38461538461538464
+      ],
+      "net_seed_mean": 0.20512820512820512,
+      "seed_S": 46,
+      "seed_T": 70,
+      "seed_balanced": 1,
+      "seeds": 117
+    },
+    "train/strong/low": {
+      "S": 49,
+      "T": 106,
+      "ci": [
+        0.1691666666666667,
+        0.4898076923076914
+      ],
+      "net_seed_mean": 0.32564102564102565,
+      "seed_S": 43,
+      "seed_T": 86,
+      "seed_balanced": 1,
+      "seeds": 130
+    },
+    "train/strong/monster": {
+      "S": 6,
+      "T": 18,
+      "ci": [
+        0.09090909090909091,
+        0.8181818181818182
+      ],
+      "net_seed_mean": 0.45454545454545453,
+      "seed_S": 6,
+      "seed_T": 16,
+      "seed_balanced": 0,
+      "seeds": 22
+    },
+    "train/strong/prioritized": {
+      "S": 93,
+      "T": 174,
+      "ci": [
+        0.14414414414414414,
+        0.4009009009009009
+      ],
+      "net_seed_mean": 0.27177177177177175,
+      "seed_S": 80,
+      "seed_T": 141,
+      "seed_balanced": 1,
+      "seeds": 222
+    },
+    "train/strong/uniform": {
+      "S": 5,
+      "T": 6,
+      "ci": [
+        -0.45454545454545453,
+        0.6363636363636364
+      ],
+      "net_seed_mean": 0.09090909090909091,
+      "seed_S": 5,
+      "seed_T": 6,
+      "seed_balanced": 0,
+      "seeds": 11
+    },
+    "train/weak/C": {
+      "S": 418,
+      "T": 583,
+      "ci": [
+        0.06966520650813517,
+        0.2002503128911139
+      ],
+      "net_seed_mean": 0.1347517730496454,
+      "seed_S": 321,
+      "seed_T": 429,
+      "seed_balanced": 49,
+      "seeds": 799
+    },
+    "train/weak/C_Send": {
+      "S": 9,
+      "T": 12,
+      "ci": [
+        -0.23809523809523808,
+        0.5238095238095238
+      ],
+      "net_seed_mean": 0.14285714285714285,
+      "seed_S": 9,
+      "seed_T": 12,
+      "seed_balanced": 0,
+      "seeds": 21
+    },
+    "train/weak/C_Send_boss": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/weak/C_Send_elite": {
+      "S": 1,
+      "T": 5,
+      "ci": null,
+      "net_seed_mean": 0.6666666666666666,
+      "seed_S": 1,
+      "seed_T": 5,
+      "seed_balanced": 0,
+      "seeds": 6
+    },
+    "train/weak/C_Send_monster": {
+      "S": 8,
+      "T": 6,
+      "ci": [
+        -0.5714285714285714,
+        0.42857142857142855
+      ],
+      "net_seed_mean": -0.14285714285714285,
+      "seed_S": 8,
+      "seed_T": 6,
+      "seed_balanced": 0,
+      "seeds": 14
+    },
+    "train/weak/C_Tend": {
+      "S": 9,
+      "T": 20,
+      "ci": [
+        -0.037037037037037035,
+        0.7037037037037037
+      ],
+      "net_seed_mean": 0.3333333333333333,
+      "seed_S": 9,
+      "seed_T": 18,
+      "seed_balanced": 0,
+      "seeds": 27
+    },
+    "train/weak/C_Tend_elite": {
+      "S": 2,
+      "T": 7,
+      "ci": [
+        -0.25,
+        1.0
+      ],
+      "net_seed_mean": 0.5,
+      "seed_S": 2,
+      "seed_T": 6,
+      "seed_balanced": 0,
+      "seeds": 8
+    },
+    "train/weak/C_Tend_monster": {
+      "S": 7,
+      "T": 13,
+      "ci": [
+        -0.1,
+        0.7
+      ],
+      "net_seed_mean": 0.3,
+      "seed_S": 7,
+      "seed_T": 13,
+      "seed_balanced": 0,
+      "seeds": 20
+    },
+    "train/weak/C_card": {
+      "S": 363,
+      "T": 479,
+      "ci": [
+        0.042318268770923005,
+        0.1848397895743663
+      ],
+      "net_seed_mean": 0.11406025824964132,
+      "seed_S": 290,
+      "seed_T": 370,
+      "seed_balanced": 37,
+      "seeds": 697
+    },
+    "train/weak/C_card_boss": {
+      "S": 19,
+      "T": 27,
+      "ci": [
+        -0.11222222222222183,
+        0.4222222222222222
+      ],
+      "net_seed_mean": 0.15555555555555556,
+      "seed_S": 19,
+      "seed_T": 26,
+      "seed_balanced": 0,
+      "seeds": 45
+    },
+    "train/weak/C_card_elite": {
+      "S": 232,
+      "T": 291,
+      "ci": [
+        0.008948545861297539,
+        0.1849366144668158
+      ],
+      "net_seed_mean": 0.0976882923191648,
+      "seed_S": 193,
+      "seed_T": 236,
+      "seed_balanced": 18,
+      "seeds": 447
+    },
+    "train/weak/C_card_monster": {
+      "S": 112,
+      "T": 161,
+      "ci": [
+        0.015117079889807164,
+        0.2658402203856749
+      ],
+      "net_seed_mean": 0.1418732782369146,
+      "seed_S": 102,
+      "seed_T": 137,
+      "seed_balanced": 3,
+      "seeds": 242
+    },
+    "train/weak/C_target": {
+      "S": 37,
+      "T": 72,
+      "ci": [
+        0.1320754716981132,
+        0.49056603773584906
+      ],
+      "net_seed_mean": 0.3113207547169811,
+      "seed_S": 36,
+      "seed_T": 69,
+      "seed_balanced": 1,
+      "seeds": 106
+    },
+    "train/weak/C_target_boss": {
+      "S": 1,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 1,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "train/weak/C_target_elite": {
+      "S": 27,
+      "T": 46,
+      "ci": [
+        0.027777777777777776,
+        0.4722222222222222
+      ],
+      "net_seed_mean": 0.25,
+      "seed_S": 27,
+      "seed_T": 45,
+      "seed_balanced": 0,
+      "seeds": 72
+    },
+    "train/weak/C_target_monster": {
+      "S": 9,
+      "T": 25,
+      "ci": [
+        0.15625,
+        0.75
+      ],
+      "net_seed_mean": 0.46875,
+      "seed_S": 8,
+      "seed_T": 23,
+      "seed_balanced": 1,
+      "seeds": 32
+    },
+    "train/weak/P": {
+      "S": 18,
+      "T": 31,
+      "ci": [
+        0.0,
+        0.5217391304347826
+      ],
+      "net_seed_mean": 0.2608695652173913,
+      "seed_S": 17,
+      "seed_T": 29,
+      "seed_balanced": 0,
+      "seeds": 46
+    },
+    "train/weak/P_Suse": {
+      "S": 8,
+      "T": 4,
+      "ci": [
+        -0.8333333333333334,
+        0.16666666666666666
+      ],
+      "net_seed_mean": -0.3333333333333333,
+      "seed_S": 8,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 12
+    },
+    "train/weak/P_Suse_boss": {
+      "S": 1,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 1,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/weak/P_Suse_elite": {
+      "S": 7,
+      "T": 3,
+      "ci": [
+        -1.0,
+        0.2
+      ],
+      "net_seed_mean": -0.4,
+      "seed_S": 7,
+      "seed_T": 3,
+      "seed_balanced": 0,
+      "seeds": 10
+    },
+    "train/weak/P_Suse_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/weak/P_Tuse": {
+      "S": 8,
+      "T": 25,
+      "ci": [
+        0.1875,
+        0.8125
+      ],
+      "net_seed_mean": 0.5,
+      "seed_S": 8,
+      "seed_T": 24,
+      "seed_balanced": 0,
+      "seeds": 32
+    },
+    "train/weak/P_Tuse_boss": {
+      "S": 2,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 2,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "train/weak/P_Tuse_elite": {
+      "S": 5,
+      "T": 19,
+      "ci": [
+        0.21739130434782608,
+        0.9130434782608695
+      ],
+      "net_seed_mean": 0.5652173913043478,
+      "seed_S": 5,
+      "seed_T": 18,
+      "seed_balanced": 0,
+      "seeds": 23
+    },
+    "train/weak/P_Tuse_monster": {
+      "S": 1,
+      "T": 4,
+      "ci": null,
+      "net_seed_mean": 0.6,
+      "seed_S": 1,
+      "seed_T": 4,
+      "seed_balanced": 0,
+      "seeds": 5
+    },
+    "train/weak/P_both": {
+      "S": 2,
+      "T": 2,
+      "ci": null,
+      "net_seed_mean": 0.0,
+      "seed_S": 2,
+      "seed_T": 2,
+      "seed_balanced": 0,
+      "seeds": 4
+    },
+    "train/weak/P_both_boss": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/weak/P_both_elite": {
+      "S": 2,
+      "T": 0,
+      "ci": null,
+      "net_seed_mean": -1.0,
+      "seed_S": 2,
+      "seed_T": 0,
+      "seed_balanced": 0,
+      "seeds": 2
+    },
+    "train/weak/P_both_monster": {
+      "S": 0,
+      "T": 1,
+      "ci": null,
+      "net_seed_mean": 1.0,
+      "seed_S": 0,
+      "seed_T": 1,
+      "seed_balanced": 0,
+      "seeds": 1
+    },
+    "train/weak/a2": {
+      "S": 312,
+      "T": 460,
+      "ci": [
+        0.09957401490947818,
+        0.24920127795527156
+      ],
+      "net_seed_mean": 0.17438764643237487,
+      "seed_S": 242,
+      "seed_T": 351,
+      "seed_balanced": 33,
+      "seeds": 626
+    },
+    "train/weak/a2_boss": {
+      "S": 23,
+      "T": 32,
+      "ci": [
+        -0.1111111111111111,
+        0.4074074074074074
+      ],
+      "net_seed_mean": 0.14814814814814814,
+      "seed_S": 23,
+      "seed_T": 31,
+      "seed_balanced": 0,
+      "seeds": 54
+    },
+    "train/weak/a2_elite": {
+      "S": 240,
+      "T": 333,
+      "ci": [
+        0.057801418439716305,
+        0.22836879432624113
+      ],
+      "net_seed_mean": 0.1421985815602837,
+      "seed_S": 191,
+      "seed_T": 257,
+      "seed_balanced": 22,
+      "seeds": 470
+    },
+    "train/weak/a2_monster": {
+      "S": 49,
+      "T": 95,
+      "ci": [
+        0.10317460317460317,
+        0.4365079365079365
+      ],
+      "net_seed_mean": 0.2777777777777778,
+      "seed_S": 45,
+      "seed_T": 80,
+      "seed_balanced": 1,
+      "seeds": 126
+    },
+    "train/weak/a3": {
+      "S": 124,
+      "T": 154,
+      "ci": [
+        -0.02656042496679947,
+        0.2111885790172638
+      ],
+      "net_seed_mean": 0.09296148738379813,
+      "seed_S": 110,
+      "seed_T": 134,
+      "seed_balanced": 7,
+      "seeds": 251
+    },
+    "train/weak/a3_elite": {
+      "S": 36,
+      "T": 38,
+      "ci": [
+        -0.19444444444444445,
+        0.25
+      ],
+      "net_seed_mean": 0.027777777777777776,
+      "seed_S": 35,
+      "seed_T": 37,
+      "seed_balanced": 0,
+      "seeds": 72
+    },
+    "train/weak/a3_monster": {
+      "S": 88,
+      "T": 116,
+      "ci": [
+        -0.03783783783783784,
+        0.24144144144144142
+      ],
+      "net_seed_mean": 0.10450450450450452,
+      "seed_S": 81,
+      "seed_T": 101,
+      "seed_balanced": 3,
+      "seeds": 185
+    },
+    "train/weak/all": {
+      "S": 436,
+      "T": 614,
+      "ci": [
+        0.07931726907630524,
+        0.20903614457831327
+      ],
+      "net_seed_mean": 0.14497991967871485,
+      "seed_S": 327,
+      "seed_T": 447,
+      "seed_balanced": 56,
+      "seeds": 830
+    },
+    "train/weak/boss": {
+      "S": 23,
+      "T": 32,
+      "ci": [
+        -0.1111111111111111,
+        0.4074074074074074
+      ],
+      "net_seed_mean": 0.14814814814814814,
+      "seed_S": 23,
+      "seed_T": 31,
+      "seed_balanced": 0,
+      "seeds": 54
+    },
+    "train/weak/elite": {
+      "S": 276,
+      "T": 371,
+      "ci": [
+        0.04298286604361371,
+        0.20686137071651078
+      ],
+      "net_seed_mean": 0.12679127725856698,
+      "seed_S": 220,
+      "seed_T": 287,
+      "seed_balanced": 28,
+      "seeds": 535
+    },
+    "train/weak/high": {
+      "S": 392,
+      "T": 538,
+      "ci": [
+        0.05833883751651255,
+        0.19352708058124174
+      ],
+      "net_seed_mean": 0.12527520915896082,
+      "seed_S": 304,
+      "seed_T": 402,
+      "seed_balanced": 51,
+      "seeds": 757
+    },
+    "train/weak/low": {
+      "S": 44,
+      "T": 76,
+      "ci": [
+        0.06542056074766354,
+        0.4392523364485981
+      ],
+      "net_seed_mean": 0.2523364485981308,
+      "seed_S": 40,
+      "seed_T": 67,
+      "seed_balanced": 0,
+      "seeds": 107
+    },
+    "train/weak/monster": {
+      "S": 137,
+      "T": 211,
+      "ci": [
+        0.05664488017429194,
+        0.27668845315904134
+      ],
+      "net_seed_mean": 0.1710239651416122,
+      "seed_S": 124,
+      "seed_T": 177,
+      "seed_balanced": 5,
+      "seeds": 306
+    },
+    "train/weak/prioritized": {
+      "S": 414,
+      "T": 580,
+      "ci": [
+        0.07604034643008027,
+        0.2087082805238698
+      ],
+      "net_seed_mean": 0.1432192648922687,
+      "seed_S": 310,
+      "seed_T": 424,
+      "seed_balanced": 55,
+      "seeds": 789
+    },
+    "train/weak/uniform": {
+      "S": 22,
+      "T": 34,
+      "ci": [
+        -0.03636363636363636,
+        0.4727272727272727
+      ],
+      "net_seed_mean": 0.21818181818181817,
+      "seed_S": 21,
+      "seed_T": 33,
+      "seed_balanced": 1,
+      "seeds": 55
+    }
+  },
+  "sources": {
+    "hold": "a6e4d73204592392765475d257027d15eb9dd9f00856cf04a4a62660d3cd6f1d",
+    "train": "635c25c701ebd8d2eca52e57febdeea49d30ee26b5a3ac6eeb25f1ef65d6f93b"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "definition": "Unweighted local pairs. Seeds may contribute multiple rows. alt means S did not win; T means teacher alternative.",
+  "table": {
+    "strong": {
+      "base": 50,
+      "gained": 6,
+      "lost": 5,
+      "n": 112,
+      "pair": 51,
+      "seeds": 81
+    },
+    "strong/S": {
+      "base": 46,
+      "gained": 3,
+      "lost": 3,
+      "n": 52,
+      "pair": 46,
+      "seeds": 40
+    },
+    "strong/T": {
+      "base": 27,
+      "gained": 6,
+      "lost": 5,
+      "n": 78,
+      "pair": 28,
+      "seeds": 65
+    },
+    "strong/T/S": {
+      "base": 23,
+      "gained": 3,
+      "lost": 3,
+      "n": 28,
+      "pair": 23,
+      "seeds": 27
+    },
+    "strong/T/S/C_Tend": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "strong/T/S/C_card": {
+      "base": 16,
+      "gained": 1,
+      "lost": 2,
+      "n": 19,
+      "pair": 15,
+      "seeds": 19
+    },
+    "strong/T/S/C_target": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "strong/T/S/P_Suse": {
+      "base": 2,
+      "gained": 2,
+      "lost": 1,
+      "n": 4,
+      "pair": 3,
+      "seeds": 4
+    },
+    "strong/T/S/P_Tuse": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "strong/T/S/P_both": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "strong/T/alt": {
+      "base": 4,
+      "gained": 3,
+      "lost": 2,
+      "n": 50,
+      "pair": 5,
+      "seeds": 39
+    },
+    "strong/T/alt/C_Send": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 0,
+      "seeds": 1
+    },
+    "strong/T/alt/C_card": {
+      "base": 2,
+      "gained": 2,
+      "lost": 1,
+      "n": 34,
+      "pair": 3,
+      "seeds": 28
+    },
+    "strong/T/alt/C_target": {
+      "base": 1,
+      "gained": 1,
+      "lost": 0,
+      "n": 3,
+      "pair": 2,
+      "seeds": 3
+    },
+    "strong/T/alt/P_Suse": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 0,
+      "seeds": 1
+    },
+    "strong/T/alt/P_Tuse": {
+      "base": 1,
+      "gained": 0,
+      "lost": 1,
+      "n": 10,
+      "pair": 0,
+      "seeds": 9
+    },
+    "strong/T/alt/P_both": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 0,
+      "seeds": 1
+    },
+    "strong/alt": {
+      "base": 4,
+      "gained": 3,
+      "lost": 2,
+      "n": 60,
+      "pair": 5,
+      "seeds": 42
+    },
+    "strong/second": {
+      "base": 23,
+      "gained": 0,
+      "lost": 0,
+      "n": 34,
+      "pair": 23,
+      "seeds": 31
+    },
+    "strong/second/S": {
+      "base": 23,
+      "gained": 0,
+      "lost": 0,
+      "n": 24,
+      "pair": 23,
+      "seeds": 21
+    },
+    "strong/second/S/C_Send": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "strong/second/S/C_Tend": {
+      "base": 4,
+      "gained": 0,
+      "lost": 0,
+      "n": 4,
+      "pair": 4,
+      "seeds": 4
+    },
+    "strong/second/S/C_card": {
+      "base": 9,
+      "gained": 0,
+      "lost": 0,
+      "n": 9,
+      "pair": 9,
+      "seeds": 9
+    },
+    "strong/second/S/C_target": {
+      "base": 3,
+      "gained": 0,
+      "lost": 0,
+      "n": 3,
+      "pair": 3,
+      "seeds": 3
+    },
+    "strong/second/S/P_Suse": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "strong/second/S/P_Tuse": {
+      "base": 3,
+      "gained": 0,
+      "lost": 0,
+      "n": 4,
+      "pair": 3,
+      "seeds": 4
+    },
+    "strong/second/S/P_drop": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "strong/second/alt": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 10,
+      "pair": 0,
+      "seeds": 10
+    },
+    "strong/second/alt/C_card": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 5,
+      "pair": 0,
+      "seeds": 5
+    },
+    "strong/second/alt/P_Tuse": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 5,
+      "pair": 0,
+      "seeds": 5
+    },
+    "weak": {
+      "base": 273,
+      "gained": 26,
+      "lost": 23,
+      "n": 512,
+      "pair": 276,
+      "seeds": 354
+    },
+    "weak/S": {
+      "base": 233,
+      "gained": 11,
+      "lost": 6,
+      "n": 260,
+      "pair": 238,
+      "seeds": 210
+    },
+    "weak/T": {
+      "base": 127,
+      "gained": 22,
+      "lost": 19,
+      "n": 284,
+      "pair": 130,
+      "seeds": 224
+    },
+    "weak/T/S": {
+      "base": 93,
+      "gained": 8,
+      "lost": 5,
+      "n": 110,
+      "pair": 96,
+      "seeds": 100
+    },
+    "weak/T/S/C_Send": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "weak/T/S/C_Tend": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 1,
+      "pair": 1,
+      "seeds": 1
+    },
+    "weak/T/S/C_card": {
+      "base": 73,
+      "gained": 8,
+      "lost": 2,
+      "n": 88,
+      "pair": 79,
+      "seeds": 83
+    },
+    "weak/T/S/C_target": {
+      "base": 13,
+      "gained": 0,
+      "lost": 3,
+      "n": 15,
+      "pair": 10,
+      "seeds": 15
+    },
+    "weak/T/S/P_Suse": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "weak/T/S/P_Tuse": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "weak/T/alt": {
+      "base": 34,
+      "gained": 14,
+      "lost": 14,
+      "n": 174,
+      "pair": 34,
+      "seeds": 144
+    },
+    "weak/T/alt/C_Send": {
+      "base": 1,
+      "gained": 0,
+      "lost": 1,
+      "n": 4,
+      "pair": 0,
+      "seeds": 3
+    },
+    "weak/T/alt/C_Tend": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 0,
+      "seeds": 2
+    },
+    "weak/T/alt/C_card": {
+      "base": 28,
+      "gained": 14,
+      "lost": 11,
+      "n": 139,
+      "pair": 31,
+      "seeds": 119
+    },
+    "weak/T/alt/C_target": {
+      "base": 5,
+      "gained": 0,
+      "lost": 2,
+      "n": 22,
+      "pair": 3,
+      "seeds": 21
+    },
+    "weak/T/alt/P_Suse": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 0,
+      "seeds": 2
+    },
+    "weak/T/alt/P_Tuse": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 3,
+      "pair": 0,
+      "seeds": 3
+    },
+    "weak/T/alt/P_both": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 0,
+      "seeds": 1
+    },
+    "weak/alt": {
+      "base": 40,
+      "gained": 15,
+      "lost": 17,
+      "n": 252,
+      "pair": 38,
+      "seeds": 201
+    },
+    "weak/second": {
+      "base": 146,
+      "gained": 4,
+      "lost": 4,
+      "n": 228,
+      "pair": 146,
+      "seeds": 193
+    },
+    "weak/second/S": {
+      "base": 140,
+      "gained": 3,
+      "lost": 1,
+      "n": 150,
+      "pair": 142,
+      "seeds": 132
+    },
+    "weak/second/S/C_Send": {
+      "base": 6,
+      "gained": 1,
+      "lost": 0,
+      "n": 7,
+      "pair": 7,
+      "seeds": 7
+    },
+    "weak/second/S/C_Tend": {
+      "base": 16,
+      "gained": 0,
+      "lost": 0,
+      "n": 16,
+      "pair": 16,
+      "seeds": 16
+    },
+    "weak/second/S/C_card": {
+      "base": 95,
+      "gained": 2,
+      "lost": 1,
+      "n": 102,
+      "pair": 96,
+      "seeds": 91
+    },
+    "weak/second/S/C_target": {
+      "base": 16,
+      "gained": 0,
+      "lost": 0,
+      "n": 18,
+      "pair": 16,
+      "seeds": 18
+    },
+    "weak/second/S/P_Suse": {
+      "base": 5,
+      "gained": 0,
+      "lost": 0,
+      "n": 5,
+      "pair": 5,
+      "seeds": 5
+    },
+    "weak/second/S/P_Tuse": {
+      "base": 2,
+      "gained": 0,
+      "lost": 0,
+      "n": 2,
+      "pair": 2,
+      "seeds": 2
+    },
+    "weak/second/alt": {
+      "base": 6,
+      "gained": 1,
+      "lost": 3,
+      "n": 78,
+      "pair": 4,
+      "seeds": 75
+    },
+    "weak/second/alt/C_Send": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 6,
+      "pair": 0,
+      "seeds": 6
+    },
+    "weak/second/alt/C_Tend": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 4,
+      "pair": 0,
+      "seeds": 4
+    },
+    "weak/second/alt/C_card": {
+      "base": 5,
+      "gained": 1,
+      "lost": 3,
+      "n": 56,
+      "pair": 3,
+      "seeds": 55
+    },
+    "weak/second/alt/C_target": {
+      "base": 1,
+      "gained": 0,
+      "lost": 0,
+      "n": 6,
+      "pair": 1,
+      "seeds": 6
+    },
+    "weak/second/alt/P_Tuse": {
+      "base": 0,
+      "gained": 0,
+      "lost": 0,
+      "n": 6,
+      "pair": 0,
+      "seeds": 6
+    }
+  }
+}

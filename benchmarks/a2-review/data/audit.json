@@ -1,0 +1,212 @@
+{
+  "actual_model_memory": null,
+  "automatic_restarts": 0,
+  "blocks": 0,
+  "budget": "ff1d6451361905ad19c8d48b7633d5f4864538599daa21382e9769167b22c35f",
+  "completed": false,
+  "core_complete_field_present": false,
+  "deadline": "2026-12-26T21:29:25-05:00",
+  "dispatched_gpu_blocks": 0,
+  "end": "2026-12-26T20:49:24-05:00",
+  "episodes": 0,
+  "files_verified": 10,
+  "initial_deadline_preserved": true,
+  "locked": false,
+  "manual_preflight_resumptions": 2,
+  "old_record_prefixes_verified": true,
+  "readiness": [
+    {
+      "commit_low": 28103,
+      "elapsed": 14156.79700000002,
+      "end": "2026-12-26T17:32:32-05:00",
+      "longest": 10.061999999976251,
+      "n": 28126,
+      "passed": 23,
+      "ram_low": 5918,
+      "start": "2026-12-26T13:36:36-05:00",
+      "stats": {
+        "commit_free_mib": {
+          "max": 13336,
+          "median": 13105.0,
+          "min": 4234,
+          "p95": 13266
+        },
+        "edge_c": {
+          "max": 44,
+          "median": 25.0,
+          "min": 24,
+          "p95": 38
+        },
+        "free_mib": {
+          "max": 13519,
+          "median": 13412.0,
+          "min": 10578,
+          "p95": 13425
+        },
+        "hotspot_c": {
+          "max": 47,
+          "median": 28.0,
+          "min": 27,
+          "p95": 41
+        },
+        "ram_free_mib": {
+          "max": 5273,
+          "median": 5048.0,
+          "min": 307,
+          "p95": 5231
+        },
+        "used_mib": {
+          "max": 5726,
+          "median": 2892.0,
+          "min": 2785,
+          "p95": 3965
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "commit_low": 6785,
+      "elapsed": 4482.5779999999795,
+      "end": "2026-12-26T18:49:24-05:00",
+      "longest": 60.375,
+      "n": 8910,
+      "passed": 2125,
+      "ram_low": 0,
+      "start": "2026-12-26T17:34:42-05:00",
+      "stats": {
+        "commit_free_mib": {
+          "max": 13345,
+          "median": 13282.0,
+          "min": 12949,
+          "p95": 13326
+        },
+        "edge_c": {
+          "max": 25,
+          "median": 25.0,
+          "min": 24,
+          "p95": 25
+        },
+        "free_mib": {
+          "max": 13504,
+          "median": 13412.0,
+          "min": 13339,
+          "p95": 13422
+        },
+        "hotspot_c": {
+          "max": 28,
+          "median": 28.0,
+          "min": 27,
+          "p95": 28
+        },
+        "ram_free_mib": {
+          "max": 5258,
+          "median": 5159.5,
+          "min": 4906,
+          "p95": 5223
+        },
+        "used_mib": {
+          "max": 2965,
+          "median": 2892.0,
+          "min": 2800,
+          "p95": 2921
+        }
+      },
+      "threshold": 60
+    },
+    {
+      "commit_low": 13227,
+      "elapsed": 6651.438000000024,
+      "end": "2026-12-26T20:49:23-05:00",
+      "longest": 0.0,
+      "n": 13227,
+      "passed": 0,
+      "ram_low": 190,
+      "start": "2026-12-26T18:58:32-05:00",
+      "stats": {
+        "commit_free_mib": {
+          "max": 13032,
+          "median": 12945,
+          "min": 11457,
+          "p95": 13002
+        },
+        "edge_c": {
+          "max": 43,
+          "median": 26,
+          "min": 25,
+          "p95": 40
+        },
+        "free_mib": {
+          "max": 13435,
+          "median": 13412,
+          "min": 12448,
+          "p95": 13422
+        },
+        "hotspot_c": {
+          "max": 45,
+          "median": 29,
+          "min": 28,
+          "p95": 43
+        },
+        "ram_free_mib": {
+          "max": 5166,
+          "median": 5059,
+          "min": 4444,
+          "p95": 5127
+        },
+        "used_mib": {
+          "max": 3856,
+          "median": 2892,
+          "min": 2869,
+          "p95": 3104
+        }
+      },
+      "threshold": 60
+    }
+  ],
+  "registration": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15",
+  "start": "2026-12-26T13:29:25-05:00",
+  "status": "insufficient_time",
+  "training": 0,
+  "worker_checks": [
+    {
+      "board_w": 12,
+      "commit_free_mib": 13200,
+      "edge_c": 25,
+      "fan_rpm": 0,
+      "free_mib": 13412,
+      "gpu_mhz": 235,
+      "gpu_pct": 3,
+      "hotspot_c": 28,
+      "mono": 482752.546,
+      "peak_rss_mib": 42,
+      "private_mib": 27,
+      "ram_free_mib": 5089,
+      "rss_mib": 42,
+      "time": 1798324359.8532114,
+      "used_mib": 2892,
+      "vram_activity_pct": 0,
+      "vram_c": 24,
+      "wall": 1798324359.8532114
+    },
+    {
+      "board_w": 18,
+      "commit_free_mib": 13323,
+      "edge_c": 25,
+      "fan_rpm": 0,
+      "free_mib": 13420,
+      "gpu_mhz": 1105,
+      "gpu_pct": 10,
+      "hotspot_c": 28,
+      "mono": 487357.515,
+      "peak_rss_mib": 42,
+      "private_mib": 27,
+      "ram_free_mib": 5158,
+      "rss_mib": 42,
+      "time": 1798328964.8153675,
+      "used_mib": 2884,
+      "vram_activity_pct": 0,
+      "vram_c": 24,
+      "wall": 1798328964.8163571
+    }
+  ]
+}

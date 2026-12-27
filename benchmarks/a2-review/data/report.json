@@ -1,0 +1,98 @@
+{
+  "budget": {
+    "deadline": 1798338565,
+    "device_elapsed": 19203.71995381167,
+    "device_end": {
+      "mono": 487360.375,
+      "wall": 1798328967.682896
+    },
+    "device_error": "ValueError('nonzero worker 1')",
+    "elapsed": 26400.140953811642,
+    "finished": {
+      "mono": 494556.796,
+      "wall": 1798336164.107526
+    },
+    "last": {
+      "finish": {
+        "mono": 494556.656,
+        "wall": 1798336163.9595776
+      },
+      "memory_flag": false,
+      "progress": {
+        "count": 0,
+        "head": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+      },
+      "reason": "insufficient_time",
+      "seal": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+    },
+    "manual": [
+      {
+        "commit_free_mib": 13200,
+        "driver": "327ced449582a2cd48209a8be20914d1cd26a169e556df8465cc342e358a10f9",
+        "note": "One pre-inference continuation. Worker residency included in stability test. Same original sealed evaluator, same deadlines and no reset.",
+        "previous": "1602459cd7e88b30ab97e234114dde554921e43d86c82d7b3e28615a5c7d3bb0",
+        "reviewed": {
+          "mono": 482874.265,
+          "wall": 1798324481.5680726
+        }
+      },
+      {
+        "allowed": [
+          0
+        ],
+        "commit_free_mib": 13323,
+        "driver": "713786d8dd8781e8bbfff5acd55fe19a4ef04b4a536885e2b895d93b21d51201",
+        "note": "A1.2 process-only device selector restored after import omitted __main__ settings. Same original sealed evaluator, same deadlines and no reset.",
+        "previous": "6c49972f629c815827f2e4b0b084d77308c68252eec663a926ae88c296b21e2e",
+        "reviewed": {
+          "mono": 487904.203,
+          "wall": 1798329511.511572
+        }
+      }
+    ],
+    "previous_elapsed": 14596.062953811663,
+    "previous_end": {
+      "mono": 482752.718,
+      "wall": 1798324360.0172293
+    },
+    "previous_error": "ValueError('nonzero worker 1')",
+    "progress": {
+      "count": 0,
+      "head": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+    },
+    "recoveries": [],
+    "seal": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15",
+    "start": {
+      "mono": 468156.65504618833,
+      "wall": 1798309765
+    },
+    "status": "insufficient_time",
+    "training_steps": 0
+  },
+  "counts": {},
+  "hardware": {
+    "means": {
+      "board_w": 0.0,
+      "gpu_pct": 0.0
+    },
+    "peak": {},
+    "physical_low_samples": 0,
+    "samples": 0
+  },
+  "hashes": {
+    "budget": "ff1d6451361905ad19c8d48b7633d5f4864538599daa21382e9769167b22c35f",
+    "registration": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+  },
+  "pending": [
+    "pilot-000-SS",
+    "pilot-000-TSS",
+    "pilot-000-STS",
+    "pilot-000-TS",
+    "pilot-000-discover",
+    "pilot-001-confirm"
+  ],
+  "plan": null,
+  "rule": null,
+  "seconds": {},
+  "status": "insufficient_time"
+}

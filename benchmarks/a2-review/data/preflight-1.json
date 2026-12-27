@@ -1,0 +1,21 @@
+{
+  "deadline": 1798338565,
+  "elapsed": 14596.062953811663,
+  "error": "ValueError('nonzero worker 1')",
+  "finished": {
+    "mono": 482752.718,
+    "wall": 1798324360.0172293
+  },
+  "progress": {
+    "count": 0,
+    "head": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+  },
+  "recoveries": [],
+  "seal": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15",
+  "start": {
+    "mono": 468156.65504618833,
+    "wall": 1798309765
+  },
+  "status": "error",
+  "training_steps": 0
+}

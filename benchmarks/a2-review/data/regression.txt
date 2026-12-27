@@ -1,0 +1,11 @@
+MOCK namespace(name='AMD Radeon RX 9070 XT', pci_bus_id=4, pci_device_id=0) 13000 16304
+test_environment (__main__.Offline.test_environment) ... ok
+test_guard (__main__.Offline.test_guard) ... ok
+test_replay_and_local_stop (__main__.Offline.test_replay_and_local_stop) ... ok
+test_two_pass_but_different_winner (__main__.Offline.test_two_pass_but_different_winner) ... ok
+test_unaffected (__main__.Offline.test_unaffected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

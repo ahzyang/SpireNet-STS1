@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "runner.py", line 244, in <module>
+    elif sys.argv[1:2]==['_worker']:worker(sys.argv[2])
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "runner.py", line 132, in worker
+    need(a.health(v,True) and a.free()>=9*2**30 and not reason(),'prelaunch headroom')
+  File "panel_stats.py", line 13, in need
+    raise ValueError(msg)
+ValueError: prelaunch headroom
+Traceback (most recent call last):
+  File "runner.py", line 243, in <module>
+    elif sys.argv[1:]==['run']:control()
+                               ^^^^^^^^^
+  File "runner.py", line 222, in control
+    need(code==0,'nonzero worker '+str(code))
+  File "panel_stats.py", line 13, in need
+    raise ValueError(msg)
+ValueError: nonzero worker 1

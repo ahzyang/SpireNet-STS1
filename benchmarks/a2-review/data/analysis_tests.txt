@@ -1,0 +1,8 @@
+test_confirm (__main__.Report.test_confirm) ... ok
+test_empty (__main__.Report.test_empty) ... ok
+test_swap (__main__.Report.test_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.011s
+
+OK

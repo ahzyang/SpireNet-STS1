@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "manual_preflight.py", line 76, in <module>
+    elif sys.argv[1:2]==['resident']:prechecked(sys.argv[2],int(sys.argv[3]))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "manual_preflight.py", line 26, in prechecked
+    worker(token)
+  File "runner.py", line 136, in worker
+    verify(1)
+  File "amd_windows.py", line 116, in verify
+    raise RuntimeError("Expected one HIP device")
+RuntimeError: Expected one HIP device
+Traceback (most recent call last):
+  File "manual_preflight.py", line 75, in <module>
+    elif sys.argv[1:]==['manual',OLD]:reviewed()
+                                      ^^^^^^^^^^
+  File "manual_preflight.py", line 53, in reviewed
+    need(code==0,'nonzero worker '+str(code))
+  File "panel_stats.py", line 13, in need
+    raise ValueError(msg)
+ValueError: nonzero worker 1

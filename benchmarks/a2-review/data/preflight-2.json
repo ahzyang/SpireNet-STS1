@@ -1,0 +1,39 @@
+{
+  "deadline": 1798338565,
+  "elapsed": 19203.71995381167,
+  "error": "ValueError('nonzero worker 1')",
+  "finished": {
+    "mono": 487360.375,
+    "wall": 1798328967.682896
+  },
+  "manual": [
+    {
+      "commit_free_mib": 13200,
+      "driver": "327ced449582a2cd48209a8be20914d1cd26a169e556df8465cc342e358a10f9",
+      "note": "One pre-inference continuation. Worker residency included in stability test. Same original sealed evaluator, same deadlines and no reset.",
+      "previous": "1602459cd7e88b30ab97e234114dde554921e43d86c82d7b3e28615a5c7d3bb0",
+      "reviewed": {
+        "mono": 482874.265,
+        "wall": 1798324481.5680726
+      }
+    }
+  ],
+  "previous_elapsed": 14596.062953811663,
+  "previous_end": {
+    "mono": 482752.718,
+    "wall": 1798324360.0172293
+  },
+  "previous_error": "ValueError('nonzero worker 1')",
+  "progress": {
+    "count": 0,
+    "head": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15"
+  },
+  "recoveries": [],
+  "seal": "85482cb29f2bf6b148e9360bf151ebceba91cfc48087625f66264acae5ec0f15",
+  "start": {
+    "mono": 468156.65504618833,
+    "wall": 1798309765
+  },
+  "status": "error",
+  "training_steps": 0
+}
