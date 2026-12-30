@@ -158,3 +158,9 @@ if __name__ == "__main__":
     for run in sorted((ROOT / "benchmarks").glob("*/evaluation.json")):
         verify(run.parent)
     verify_ironclad()
+    if __package__:
+        from .verify_plus3 import verify as verify_plus3
+    else:
+        from verify_plus3 import verify as verify_plus3
+    verify_plus3()
+    print("Plus3 A10  6954/8192 · teacher 6927/8192 · R12 6575/8192")

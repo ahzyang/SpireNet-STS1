@@ -13,3 +13,5 @@ SpireNet-STS1 is an independent research project. It distributes code, experimen
 The Windows bundle also contains the simulator extension, replay executable and environment checker compiled with LLVM-MinGW, our inference weights and a standalone web page. The `licenses/` directory includes relevant notices for pybind11, nlohmann/json, LLVM and MinGW-w64. To rebuild native components, use `setup-windows.cmd --rebuild` from source. Python, PyTorch and the game are separate installations.
 
 Each upstream notice applies to its respective materials. This project is unaffiliated with the game's developers.
+
+The [separate desktop builds](docs/desktop.en.md) bundle their runtime, model weights, helper programs and bridge components. The Windows package includes component notices under `程序/许可与来源`. You must supply the Steam game and Workshop dependencies. The public evaluation records are numerical simulations. The desktop viewers include derived demonstration summaries.

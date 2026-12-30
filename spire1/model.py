@@ -8,10 +8,15 @@ import torch.nn.functional as F
 from .env import native as s, ROOT
 from .blocks import Block, hl_gauss_probs
 from .structured import Structured
+from . import turn
 
 # d, layers, heads, feedforward width, ID width. Names mirror SpireNet presets.
 SIZES = {"tiny": (64, 2, 4, 192, 32), "4m": (224, 4, 7, 896, 64), "19m": (384, 8, 8, 1536, 96)}
 SIZES.update({name + "-ref": SIZES[name] for name in ("4m", "19m")})
+SIZES["4m-rank"] = SIZES["4m-ref"]
+SIZES["4m-pair"] = SIZES["4m-ref"]
+SIZES["4m-focus"] = SIZES["4m-ref"]
+SIZES.update({k:SIZES["19m-ref"] for k in turn.SIZES})
 
 
 def symlog(x):
@@ -106,7 +111,12 @@ class Spire1(nn.Module):
         self.win = head(d, 1)
         self.floor = head(d, 1)
         self.hp = head(d, 1)
-        self.structured = Structured(d) if size.endswith("-ref") else None
+        ranking = size in ("4m-rank", "4m-pair", "4m-focus")
+        self.structured = Structured(d) if size.endswith("-ref") or ranking or size in turn.SIZES else None
+        self.ranker = None
+        if ranking:
+            from .rank4 import FocusRanker, ResidualRanker
+            self.ranker = FocusRanker(d) if size == "4m-focus" else ResidualRanker(d)
         self.register_buffer("edges", torch.linspace(-0.5, 2.5, 52))
         self.register_buffer("centers", (self.edges[1:] + self.edges[:-1]) / 2)
         # The fixed action mapping points into the unpadded entity bank.
@@ -143,8 +153,13 @@ class Spire1(nn.Module):
         # Avoid an optimistic critic prior for untrained low-floor policies.
         with torch.no_grad():
             self.value_head[-1].bias.copy_(-4 * self.centers.abs())
+        if size in turn.PLUS:
+            from .expand import ExpandedTurn
+            self.turn = ExpandedTurn(d, turn.PLUS[size])
+        else:
+            self.turn = turn.Turn(d,turn.SIZES[size]) if size in turn.SIZES else None
 
-    def encode(self, o, entity_limit=None):
+    def encode(self, o, entity_limit=None, token_budget=None, *, slots=False):
         B = o.shape[0]
         g = o[:, :32]
         char = o[:, 1697:]
@@ -227,19 +242,29 @@ class Spire1(nn.Module):
         x = self.project(take(torch.cat(bank, 1), ids))
         if self.structured is not None:
             x, cond = self.structured(x, ids, active, cond)
-        for block in self.blocks:
-            x = block(x, active[:, None, None, :], cond)
-        x = self.norm(x)
+        if token_budget is not None:
+            from .packed_actor import packed_forward
+
+            x = packed_forward(self, x, active, cond, token_budget)
+        else:
+            for block in self.blocks:
+                x = block(x, active[:, None, None, :], cond)
+            x = self.norm(x)
         # source and target references are remapped through the same stable compaction.
         where = valid.long().cumsum(1) - 1
         targets = torch.cat([hand[..., 4].bool(), self.aim[pot]], 1)
+        if slots:
+            return x, where, targets, ids, active
         return x, where, targets
 
-    def forward(self, obs, legal, layout=None, *, actor_only=False):
+    def forward(self, obs, legal, layout=None, *, actor_only=False, action_features=False):
         legal = policy_mask(obs, legal)
         if layout is None and not legal.any(-1).all():
             raise ValueError("empty legal mask on decision frame")
-        x, where, targets = self.encode(obs, layout[0] if layout is not None else None)
+        budget = layout[2] if actor_only and layout is not None and len(layout) == 3 else None
+        plus = self.size in turn.PLUS
+        encoded = self.encode(obs, layout[0] if layout is not None else None, budget, slots=plus)
+        x, where, targets = encoded[:3]
         g = x[:, 0]
         player = x[:, 1]
         a, keep = compact(legal, layout[1] if layout is not None else None)
@@ -254,6 +279,34 @@ class Spire1(nn.Module):
             self.structured.action(h, ctx) if self.structured is not None else torch.tanh(h + ctx[:, None])
         )
         action = self.score(scores).squeeze(-1).float()
+        if action_features:
+            return dict(scores=scores,ids=a,keep=keep,base=action)
+        aux_turn = {}
+        if self.turn is not None and not self.turn.bypass:
+            if plus:
+                diff, outcomes = self.turn.corrections(
+                    scores, keep, source, target, has, x, encoded[3], encoded[4], obs
+                )
+                action = action + diff
+            else:
+                diff, outcomes = self.turn(scores,keep)
+                use = obs[:,7:8].bool() & (keep.sum(1,keepdim=True)>1) & keep
+                action = action + diff.masked_fill(~use,0)
+            if not actor_only:
+                aux_turn = dict(turn_ids=a,turn_keep=keep,turn_outcomes=outcomes)
+        if self.ranker is not None:
+            screen = obs[:, 6].long()
+            if self.size == "4m-focus":
+                screen = screen.masked_fill(obs[:, 7].bool(), 0)
+            delta = self.ranker(scores, keep, screen)
+            if self.size == "4m-pair":
+                from .rank4 import paired_logits
+                action = paired_logits(action, delta, keep)
+            elif self.size == "4m-focus":
+                from .rank4 import FOCUS_MARGIN, paired_logits
+                action = paired_logits(action, delta, keep, max_gap=FOCUS_MARGIN)
+            else:
+                action = action + delta
         logits = obs.new_full(legal.shape, -torch.inf).scatter(1, a, action.masked_fill(~keep, -torch.inf))
         bins = self.value_head(g).float()
         if actor_only:
@@ -268,6 +321,7 @@ class Spire1(nn.Module):
             pwin_logit=self.win(g)[:, 0].float(),
             floors_pred=self.floor(g)[:, 0].float(),
             hp_pred=self.hp(g)[:, 0].float().sigmoid(),
+            **aux_turn,
         )
 
     def value_dist(self, y):

@@ -1,6 +1,6 @@
 "use strict";
 const el = id => document.getElementById(id);
-const {panels, floors, prompts} = JSON.parse(el("data").textContent);
+const {panels, floors, prompts, terminal, curve} = JSON.parse(el("data").textContent);
 const models = Object.keys(panels);
 let english = false;
 const wording = (zh, en) => english ? en : zh;
@@ -158,6 +158,55 @@ copyButtons.forEach(button => {
     }
   };
 });
+const names = () => ["Plus3", wording("4M 教师", "4M teacher"), "R12"];
+function terminalStats() {
+  el("terminal-scores").innerHTML = names().map((label, i) => {
+    let wins = 0, cuts = 0;
+    terminal.forEach(row => { wins += row[i+1][0]; cuts += row[i+1][1]; });
+    return `<div><small>${label}</small><b>${(100*wins/terminal.length).toFixed(3)}%</b><span>${wins} / 8192 · ${cuts} ${wording("截断", "capped")}</span></div>`;
+  }).join("");
+}
+function showTrial() {
+  const index = Number(el("trial-id").value);
+  const [seed, ...results] = terminal[index];
+  el("trial-cmd").textContent = "python scripts/play.py --steps 5440000000 --download --paired " + (index+1) + " --json";
+  el("trial-seed").textContent = `#${index+1} / 8192 · ${seed}`;
+  el("trial-result").innerHTML = results.map(([won, cut, floor, steps], i) => {
+    const status = cut ? wording("截断","Capped") : won ? wording("通关","Win") : wording("未通关","Loss");
+    return `<div><small>${names()[i]}</small><strong class="${won ? "won" : "lost"}">${status}</strong><span>${wording("第 "+floor+" 层 · "+steps+" 步", "Floor "+floor+" · "+steps+" moves")}</span></div>`;
+  }).join("");
+}
+el("trial-id").oninput = showTrial;
+el("disagree").onclick = () => {
+  const slider = el("trial-id");
+  for (let offset=1; offset<=terminal.length; offset++) {
+    const next = (Number(slider.value)+offset) % terminal.length;
+    if (terminal[next][1][0] !== terminal[next][2][0]) {
+      slider.value = next;
+      showTrial();
+      break;
+    }
+  }
+};
+el("trend-id").max = curve.length-1;
+el("trend-id").value = curve.length-1;
+function showCurve() {
+  const idx = +el("trend-id").value;
+  const [archive, samples, ...wins] = curve[idx];
+  const colors = ["var(--gold)", "var(--mint)", "var(--muted)"];
+  const x = r => 54 + 550*(r[1]-curve[0][1])/(curve[curve.length-1][1]-curve[0][1]);
+  const y = p => 130 - 12*(p-77);
+  const grid = [78,82,86].map(p => `<text x="2" y="${y(p)+5}" fill="var(--muted)">${p}%</text><path d="M54 ${y(p)}h550" stroke="var(--rule)"/>`);
+  const traces = colors.map((color, i) => {
+    const points = curve.map(r => x(r)+","+y(100*r[2+i]/2048)).join(" ");
+    return `<polyline points="${points}" stroke="${color}" stroke-width="2.5" fill="none"/><circle cx="${x(curve[idx])}" cy="${y(100*wins[i]/2048)}" r="4" fill="${color}"/>`;
+  });
+  el("trend").innerHTML = grid.join("") + `<path d="M${x(curve[idx])} 5v125" stroke="var(--paper)" stroke-dasharray="3 4"/>` + traces.join("");
+  el("trend-score").innerHTML = `#${archive} · ${samples.toLocaleString("en-US")} ${wording("步", "samples")}` +
+    wins.map((w,i)=>`<span style="color:${colors[i]}">${names()[i]} ${(100*w/2048).toFixed(2)}%</span>`).join("");
+}
+el("trend-id").oninput = showCurve;
+
 function switchLanguage(lang, remember = false) {
   english = lang === "en";
   document.documentElement.lang = english ? "en" : "zh-CN";
@@ -169,8 +218,11 @@ function switchLanguage(lang, remember = false) {
   translations.forEach(([node, zh]) => node.textContent = wording(zh, node.dataset.en));
   descriptions.forEach(([node, zh]) => node.setAttribute("aria-label", wording(zh, node.dataset.aria)));
   links.forEach(([node, zh]) => node.href = wording(zh, "https://github.com/ahzyang/SpireNet-STS1/blob/main/" + node.dataset.path));
-  meta.content = wording(originalDescription, "Compare three Ironclad policies on 512 seeds and explore one A10 Steam run by floor.");
+  meta.content = wording(originalDescription, "Compare Plus3, its teacher and R12 on 8,192 paired seeds and explore a Steam run by floor.");
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  terminalStats();
+  showTrial();
+  showCurve();
   compare(level, remember);
   floorAt(+el("floor").value);
   if (remember) {

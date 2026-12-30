@@ -26,7 +26,8 @@ def partitions(order, small, micro, workers):
 
 
 class Worker:
-    def __init__(self, model, args, sample, layout):
+    def __init__(self, model, args, sample, layout, *, prewarm=(), pace=None):
+        self.pace = pace
         self.net = model.train()
         self.args = args
         self.device = next(model.parameters()).device
@@ -51,11 +52,28 @@ class Worker:
             self.data["action"] = torch.full((n,), action, device=self.device, dtype=torch.long)
             self.ids = torch.arange(args.micro, device=self.device)
             self.counts = torch.full((4,), float(args.batch), device=self.device)
-            self.stats = torch.zeros(8, device=self.device)
+            extra = len(s36.CONFIDENCE_FIELDS) if getattr(args, "confidence_mode", None) else 0
+            if getattr(args, "critic_audit", False):
+                extra += len(s36.CRITIC_FIELDS)
+            if getattr(args, "lag_audit", False):
+                extra += len(s36.LAG_FIELDS)
+            self.stats = torch.zeros(8 + extra, device=self.device)
             # All activations die before the next backward replay. Persistent
             # gradients and scores are external to the per-worker scratch pool.
             self.scratch = torch.cuda.graph_pool_handle() if getattr(args, "bucket_step", False) else None
             self.capture_stream = torch.cuda.Stream(device=self.device)
+            self.prewarmed = set()
+            # Warm all extra shapes before the first private graph pool becomes
+            # resident. The temporary EAGER activations can then be released.
+            if prewarm:
+                self.capture_stream.wait_stream(torch.cuda.current_stream())
+                with torch.cuda.stream(self.capture_stream):
+                    for rows, extra in prewarm:
+                        ids = torch.arange(rows, device=self.device)
+                        for _ in range(3):
+                            self.accumulate(ids, extra)
+                        self.prewarmed.add((rows, extra))
+                torch.cuda.current_stream().wait_stream(self.capture_stream)
             self.graph = self.capture(self.ids, layout)
             self.check_storage()
 
@@ -63,8 +81,13 @@ class Worker:
         stream = self.capture_stream
         stream.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(stream):
-            for _ in range(3):
-                self.accumulate(ids, layout)
+            if (len(ids), layout) not in self.prewarmed:
+                for _ in range(3):
+                    if self.pace is not None:
+                        self.pace("warmup")
+                    self.accumulate(ids, layout)
+                    if self.pace is not None:
+                        self.pace.finish()
             graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(graph, stream=stream, pool=self.scratch):
                 self.accumulate(ids, layout)

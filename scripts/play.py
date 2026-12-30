@@ -117,8 +117,13 @@ def menu():
         folder = input(label + " > ").strip().strip('"')
         cmd = [sys.executable, "scripts/bootstrap.py", "--bridge", "--game"]
         return subprocess.call(cmd + (["--steamapps", folder] if folder else []), cwd=ROOT)
-    models = [s for s, item in manifest().items() if "resume" not in item["assets"]]
+    releases = manifest()
+    models = [s for s, item in releases.items() if "resume" not in item["assets"] or "architecture" in item]
     for i, steps in enumerate(models, 1):
+        if "architecture" in releases[steps]:
+            label = {"5440000000": "Plus3", "4598775808": "Plus3 #44", "1442779136": "R12"}[steps]
+            print(f"  {i}   19M {label} · {int(steps):,} " + ("steps" if en else "步"))
+            continue
         score = json.loads((ROOT / f"benchmarks/ironclad/{steps}.json").read_bytes())["dev"]["10"]
         version = int(steps) // 100_000_000
         if en:
@@ -149,7 +154,7 @@ def simulate(path, steps, release, args):
     cfg = ck["args"]
     if (cfg["hero"], cfg["size"], ck["samples"], ck["step"]) != (
         "ironclad",
-        "4m-ref",
+        release.get("architecture", "4m-ref"),
         int(steps),
         release["step"],
     ):
@@ -173,6 +178,8 @@ def simulate(path, steps, release, args):
         "hp": ep["hp"],
         "episode": dest.relative_to(ROOT).as_posix(),
     }
+    if args.paired is not None:
+        result.update(paired=args.paired, seed_decimal=str(args.seed))
     if args.json:
         print(json.dumps(result))
     else:
@@ -247,7 +254,9 @@ def main(argv=None):
     p.add_argument("--lang", choices=("zh", "en"), default="zh", help="Language of the simulation summary")
     p.add_argument("--steps", choices=sorted(releases, key=int), help="Default: featured policy")
     p.add_argument("--asc", type=int, choices=range(21), default=10)
-    p.add_argument("--seed", type=seed_value, default=DEFAULT_SEED, help="Positive integer or random")
+    seeds = p.add_mutually_exclusive_group()
+    seeds.add_argument("--seed", type=seed_value, default=DEFAULT_SEED, help="Positive integer or random")
+    seeds.add_argument("--paired", type=int, help="Simulate A10 with an explorer row number (1–8192)")
     p.add_argument("--download", action="store_true", help="Fetch the policy if missing")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--json", action="store_true", help="One JSON object on stdout")
@@ -255,6 +264,11 @@ def main(argv=None):
     mode.add_argument("--watch", action="store_true", help="Launch the configured private Steam copy")
     p.add_argument("--speed", type=int, choices=range(1, 5), help="Only with --watch (default 3)")
     args = p.parse_args(argv)
+    if args.paired is not None:
+        from scripts.verify_plus3 import N, seed
+        if args.watch or args.protocol or args.asc != 10 or not 1 <= args.paired <= N:
+            p.error(f"--paired requires a CPU simulation at A10 and a row from 1 to {N}")
+        args.seed = int(seed(args.paired - 1))
     if args.speed and not args.watch:
         p.error("--speed requires --watch")
     steps, release = select(releases, "policy", args.steps)

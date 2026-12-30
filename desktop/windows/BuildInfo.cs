@@ -1,0 +1,1 @@
+static class BuildInfo { public const string Runtime = "68503e924c645e6fa186cd574eb36b0456e3818587c8cfecdcc19027b2f5ea00"; public const string App = "4383fa7217a6554dbca0cade28d9df6e8c3c75b7fdb6febbcc57c1de41324b03"; }

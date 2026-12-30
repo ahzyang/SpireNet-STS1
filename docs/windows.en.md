@@ -1,23 +1,25 @@
 # Windows setup and live playback
 
+This guide covers the CMD package. For the separate desktop apps and 20× controls see [Windows v1.3.1 and the Mac preview](desktop.en.md). To run the final Plus3 choose **1 → 4** or run `.\SpireNet.cmd --steps 5440000000 --asc 10 --seed 62000000 --json`. [Model and data](plus3.en.md).
+
 **Before you download** · Use the [browser replay](https://ahzyang.github.io/SpireNet-STS1/?lang=en#run), CPU simulation or results audit without owning the game. Only live playback requires your full Steam installation of Slay the Spire 1 V2.3.4, ModTheSpire and BaseMod. Downloads exclude the game and mods.
 
 [Copy the setup prompt](https://ahzyang.github.io/SpireNet-STS1/?lang=en#agent) · [Read both prompts](../README.en.md#ai-setup) · [Steam prerequisites](#steam) · [F1–F7 walkthrough](#controls)
 
-[中文](windows.md) · [Overview](../README.en.md) · [Release](https://github.com/ahzyang/SpireNet-STS1/releases/tag/ironclad-4m-20261220.1) · [Benchmark protocol](../benchmarks/ironclad/README.en.md)
+[中文](windows.md) · [Overview](../README.en.md) · [Release](https://github.com/ahzyang/SpireNet-STS1/releases/tag/plus3-5440-20261230) · [Benchmark protocol](../benchmarks/ironclad/README.en.md)
 
 ## First run
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) or 64-bit CPython 3.12 on Windows x64. Extract the [Windows bundle](https://github.com/ahzyang/SpireNet-STS1/releases/download/ironclad-4m-20261220.1/SpireNet-Windows-x64.zip) into a new folder such as `D:\SpireNet`. Open the folder that contains `SpireNet.cmd`, `scripts` and `config`. For a browser-only tour, open the included `SpireNet-explorer.html` and choose English.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) or 64-bit CPython 3.12 on Windows x64. Extract the [Windows bundle](https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-5440-20261230/SpireNet-Windows-x64.zip) into a new folder such as `D:\SpireNet`. Open the folder that contains `SpireNet.cmd`, `scripts` and `config`. For a browser-only tour, open the included `SpireNet-explorer.html` and choose English.
 
-Double-click `SpireNet.cmd`. On first run, `setup-windows.cmd` creates `.venv`, installs pinned NumPy, PyTorch and pybind11 with uv or pip, audits the published scores and checks the featured policy. Internet access is required for setup. The quick bundle includes the three native components and the 3.8B policy. Source distributions also need the pinned simulator, build inputs and portable compiler (about 191 MB for the compiler archive). As each file compiles, its name appears in the terminal.
+Double-click `SpireNet.cmd`. On first run, `setup-windows.cmd` creates `.venv`, installs pinned NumPy, PyTorch and pybind11 with uv or pip, audits the published scores and checks the featured policy. Internet access is required for setup. The quick bundle includes three native components, the 3.8B teacher policy and the 5.44B Plus3 policy. Source distributions also need the pinned simulator, build inputs and portable compiler (about 191 MB for the compiler archive). As each file compiles, its name appears in the terminal.
 
 Compare `Get-FileHash .\SpireNet-Windows-x64.zip -Algorithm SHA256` with `SHA256SUMS.txt` from the same release. `BUNDLE-SHA256.txt` in the extracted folder lists the extra components. `REVISION.txt` identifies the source commit.
 
 | Option | Action | Result |
 |---|---|---|
 | 5 | Switch the current menu between Chinese and English. | Enter 5 once for English. The Steam overlay is in Chinese. |
-| 1 | Simulate one run. Select 1, 2 or 3 for 3.8B, 3.9B or 4.0B. Enter `17` or `A17` for Ascension 17. | Uses a random seed, downloads the selected policy if absent and writes to `results/demo/`. |
+| 1 | Simulate one run. Models 1–3 are the 4M checkpoints. Pick 4 for final Plus3, 5 for R12 or 6 for Plus3 archive 44. Enter `17` or `A17` for Ascension 17. | Uses a random seed, downloads the selected policy if absent and writes to `results/demo/`. |
 | 2 | Audit the published results. | To bypass setup, run `python scripts/verify_results.py` with Python 3.10 or newer. |
 | 3 | Configure optional Steam playback. | Reads your Steam library and builds `steam/sandbox/`. |
 | 4 | Watch the agent in Steam. | Complete option 3 first. Select a policy, ascension and initial speed. |
@@ -103,4 +105,4 @@ After 12 turns with no new low for enemy HP the live driver may sample an action
 | Missing `sts_env` or `sts_replay.exe` | Run `.\setup-windows.cmd --no-pause --rebuild`. Use the project interpreter. Set `$env:JOBS = '1'` first if memory is low. |
 | Steam library or version error | Check both `common\SlayTheSpire` and `workshop\content\646570`. See `vendor/toolkit/sts.config.json`. Configure a fresh directory when changing libraries. |
 | A live run reports DIFF | Keep the log. Run `--protocol` with the same model and decimal seed. Share the version, seed, first mismatch and a redacted summary. Keep private files local. |
-| No local setup available | Open the [online explorer](https://ahzyang.github.io/SpireNet-STS1/?lang=en) or download the [standalone HTML](https://github.com/ahzyang/SpireNet-STS1/releases/download/ironclad-4m-20261220.1/SpireNet-explorer.html). |
+| No local setup available | Open the [online explorer](https://ahzyang.github.io/SpireNet-STS1/?lang=en) or download the [standalone HTML](https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-5440-20261230/SpireNet-explorer.html). |

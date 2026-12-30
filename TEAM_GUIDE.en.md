@@ -1,8 +1,10 @@
 # Resuming training and contributing
 
+**Latest training state** · [Plus3 at 5,440,000,000 samples](docs/plus3.en.md) uses one AdamW group and a partial last update. Download the pair with `python scripts/download.py --steps 5440000000` and inspect it with `python scripts/verify_plus3.py --resume downloads`. The S36 commands below are for 4M only.
+
 [中文](TEAM_GUIDE.md) · [Overview](README.en.md) · [Evaluation of 3.8B–4.0B](benchmarks/ironclad/README.en.md)
 
-The newest **resumable checkpoint** is at 452,535,040 steps. With no arguments, `scripts/download.py` fetches that resume file and matching policy. Use `--kind resume` for the full checkpoint, `--kind policy` for the featured 3.8B inference policy or `--steps 331678208` for the earlier pair. Adjust the paths below for a different checkpoint.
+The 4M S36 **resume example** below uses 452,535,040 steps. With no arguments, `scripts/download.py` fetches that resume file and matching policy. Use `--kind resume` for the full checkpoint, `--kind policy` for the featured 3.8B inference policy or `--steps 331678208` for the earlier pair. Adjust the paths below for a different checkpoint.
 
 ## Linux training environment
 

@@ -28,6 +28,7 @@ def main():
     build()
     steps, release = select(manifest(), "policy")
     policy = verified_policy(steps, release)
+    plus3 = verified_policy("5440000000", manifest()["5440000000"])
     llvm = ROOT / "vendor/llvm"
     runtime = llvm / "x86_64-w64-mingw32/share/mingw32"
     pkg = distribution("pybind11")
@@ -35,6 +36,7 @@ def main():
     extras = {
         "SpireNet-explorer.html": ROOT / "build/site/index.html",
         "downloads/" + policy.name: policy,
+        "downloads/" + plus3.name: plus3,
         "licenses/LLVM.txt": llvm / "LICENSE.TXT",
         "licenses/pybind11-windows.txt": Path(pkg.locate_file(notice)),
         "licenses/nlohmann-json.hpp": ROOT / "vendor/json.hpp",
@@ -66,6 +68,8 @@ def main():
         "tests",
         "docs",
         "showcase",
+        "research/plus3",
+        "desktop",
     )
     lines = []
     with (

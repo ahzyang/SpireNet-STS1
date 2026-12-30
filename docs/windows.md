@@ -1,18 +1,20 @@
 # Windows 安装与实战
 
+本文介绍 CMD 快速包。独立图形版与 20 倍调速见 [Windows v1.3.1 和 Mac 预览版](desktop.md)。选 **1 → 4** 或执行 `.\SpireNet.cmd --steps 5440000000 --asc 10 --seed 62000000 --json` 可以运行 [Plus3 终档](plus3.md)。
+
 **下载前先看用途。** 没有游戏也能[网页复盘](https://ahzyang.github.io/SpireNet-STS1/?lang=zh#run)、模拟和核对数据。只有实战观战需要你自备并安装完整的 Steam《杀戮尖塔》一代 V2.3.4、ModTheSpire 和 BaseMod。下载包不含游戏或模组。
 
 [复制 AI 安装提示词](https://ahzyang.github.io/SpireNet-STS1/?lang=zh#agent) · [查看两段提示词](../README.md#ai-setup) · [实战准备](#steam) · [F1–F7 演练](#controls)
 
 [English](windows.en.md)
 
-[返回首页](../README.md) · [模型下载](https://github.com/ahzyang/SpireNet-STS1/releases/tag/ironclad-4m-20261220.1) · [评测记录](../benchmarks/ironclad/)
+[返回首页](../README.md) · [模型下载](https://github.com/ahzyang/SpireNet-STS1/releases/tag/plus3-5440-20261230) · [评测记录](../benchmarks/ironclad/)
 
 ## 第一次打开
 
 准备 Windows x64 和 [uv](https://docs.astral.sh/uv/getting-started/installation/) 或 64 位 CPython 3.12。完整解压源码，进入能看到 `SpireNet.cmd`、`config` 和 `scripts` 的那一层。建议直接使用 `D:\SpireNet`，以便以后连接 Steam。请在解压后的文件夹中运行。
 
-**推荐使用 [Windows x64 快速包](https://github.com/ahzyang/SpireNet-STS1/releases/download/ironclad-4m-20261220.1/SpireNet-Windows-x64.zip)。** 包内已有三项本机编译的模拟器组件、38 亿步推理权重与离线展示页。首次运行需联网安装 Python 依赖。若只想查看已有对局，可直接打开 `SpireNet-explorer.html`。
+**推荐使用 [Windows x64 快速包](https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-5440-20261230/SpireNet-Windows-x64.zip)。** 包内已有三项本机编译的模拟器组件、4M 教师、54.4 亿步 Plus3 权重与离线展示页。首次运行需联网安装 Python 依赖。若只想查看已有对局，可直接打开 `SpireNet-explorer.html`。
 
 **双击 `SpireNet.cmd`** 会在首次使用时调用 `setup-windows.cmd`。安装器在项目内建立 `.venv`，用 uv 或 pip 安装锁定版本的 NumPy、PyTorch、pybind11。若使用源码包，还会从上游获取模拟器、构建输入与便携编译器，编译器压缩包约 191 MB。首次编译会滚动显示源文件名称。安装最后一步核对公开统计，按需下载并检查约 17 MB 的推荐模型。安装不需要 Steam。
 
@@ -20,7 +22,7 @@
 
 | 菜单 | 操作 | 磁盘或窗口变化 |
 |---|---|---|
-| 1 | 模拟一局。再选 1、2、3 对应 38、39、40 亿步，进阶可填 `17` 或 `A17`。 | 自动获取所选缺失模型，用随机种子。详细记录保存在 `results/demo/`。 |
+| 1 | 模拟一局。模型 1–3 是 4M 的 38、39、40 亿步，4 是 Plus3 终档，5 是 R12，6 是 Plus3 第 44 档。进阶可填 `17` 或 `A17`。 | 自动获取所选缺失模型，用随机种子。详细记录保存在 `results/demo/`。 |
 | 2 | 核对统计。 | 只读已发布的逐局数据。已有 Python 时可直接运行 `python scripts/verify_results.py`，跳过安装。 |
 | 3 | 配置可选的实战副本。 | 读取本机 Steam 库，下载桥接所需文件，创建 `steam/sandbox/`。 |
 | 4 | 启动实战。 | 先完成 3。选择模型、进阶与速度，打开独立游戏窗口。 |
@@ -119,4 +121,4 @@
 | 找不到 `sts_env` 或 `sts_replay.exe` | 在根目录运行 `.\setup-windows.cmd --no-pause --rebuild`，确认编译完成，并使用本项目的解释器。内存紧张时可先执行 `$env:JOBS = '1'`。 |
 | Steam 路径有误或模组版本不符 | 确认库中同时有 `common\SlayTheSpire` 与 `workshop\content\646570`。已建立的配置在 `vendor/toolkit/sts.config.json`，更换库后可在新目录重新配置。不要跳过校验。 |
 | 游戏中出现 `DIFF` | 保留日志，先用同一模型和十进制种子执行 `--protocol`。报告问题时提供版本、种子、首处分歧和脱敏后的摘要，避免上传整个游戏目录。 |
-| 只能看数据，暂时无法装依赖 | 打开[在线复盘](https://ahzyang.github.io/SpireNet-STS1/)或下载[单文件展示页](https://github.com/ahzyang/SpireNet-STS1/releases/download/ironclad-4m-20261220.1/SpireNet-explorer.html)后用浏览器打开。 |
+| 只能看数据，暂时无法装依赖 | 打开[在线复盘](https://ahzyang.github.io/SpireNet-STS1/)或下载[单文件展示页](https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-5440-20261230/SpireNet-explorer.html)后用浏览器打开。 |

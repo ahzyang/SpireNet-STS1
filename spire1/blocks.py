@@ -1,5 +1,5 @@
 """From YuuLuo/spirenet 192d5c6, py/spire/model.py. MIT. See LICENSE.spirenet.
-Both definitions below are unmodified. All STS1-specific parts live in other modules."""
+Local changes add optional AMD FiLM and attention implementations to Block."""
 from __future__ import annotations
 import math
 import torch
@@ -40,11 +40,13 @@ class Block(nn.Module):
     def forward(self, x: Tensor, mask: Tensor, cond: Tensor, char_id: Tensor | None = None) -> Tensor:
         B, T, d = x.shape
         s1, b1, s2, b2 = self.film(cond).unsqueeze(1).chunk(4, dim=-1)
-        h = self.ln1(x) * (1 + s1) + b1
+        film = getattr(self, "amd_film", None)
+        h = film(self.ln1(x), s1, b1) if film else self.ln1(x) * (1 + s1) + b1
         q, k, v = self.qkv(h).view(B, T, 3, self.h, d // self.h).permute(2, 0, 3, 1, 4)
-        a = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+        attention = getattr(self, "amd_attention", None)
+        a = attention(q, k, v, mask) if attention else F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
         x = x + self.proj(a.transpose(1, 2).reshape(B, T, d))
-        h = self.ln2(x) * (1 + s2) + b2
+        h = film(self.ln2(x), s2, b2) if film else self.ln2(x) * (1 + s2) + b2
         out = x + self.ff2(F.gelu(self.ff1(h), approximate="tanh"))
         if self.char_experts > 0:
             assert char_id is not None

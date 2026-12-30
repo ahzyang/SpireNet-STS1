@@ -1,8 +1,10 @@
 # 续训与协作指南
 
+**最新训练状态**　[Plus3 终档](docs/plus3.md)的实际样本数为 5,440,000,000，最后一次更新只有 24,576 行。执行 `python scripts/download.py --steps 5440000000` 获取整对文件，执行 `python scripts/verify_plus3.py --resume downloads` 核对。下方 S36 命令仅用于 4M。
+
 [English](TEAM_GUIDE.en.md)
 
-本指南用于恢复训练。最新公开的**完整断点**位于 452,535,040 步。下载脚本不带参数时获取这对文件，`--kind resume` 只下载完整断点，`--kind policy` 只下载推荐的 38 亿步推理权重。恢复更早的版本可用 `python scripts/download.py --steps 331678208` 并替换示例中的步数。38 亿至 40 亿步的评测步骤见[新版记录](benchmarks/ironclad/README.md)。
+本指南用于恢复训练。下方 4M S36 示例使用的**完整断点**位于 452,535,040 步。下载脚本不带参数时获取这对文件，`--kind resume` 只下载完整断点，`--kind policy` 只下载推荐的 38 亿步推理权重。恢复更早的版本可用 `python scripts/download.py --steps 331678208` 并替换示例中的步数。38 亿至 40 亿步的评测步骤见[新版记录](benchmarks/ironclad/README.md)。
 
 ## Linux 训练环境
 

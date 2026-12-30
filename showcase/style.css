@@ -97,3 +97,19 @@ kbd{display:inline-block;color:var(--mint);border:1px solid var(--rule);border-r
   .options{grid-template-columns:1fr}.options p{min-height:auto}
   .controls dl{gap:8px 10px}
 }
+
+#plus3 .trial{border:1px solid var(--rule);padding:clamp(12px,3vw,26px);background:#10232e;border-radius:12px}
+.trial strong{overflow-wrap:anywhere;letter-spacing:.3px}
+.trial input,.monitor input{width:100%;margin:18px 0 0;accent-color:var(--gold);cursor:pointer}
+.trial .cards{margin:16px 0}.trial .won{color:var(--mint)}.trial .lost{color:var(--red)}
+.monitor{margin:18px 0}.monitor summary{color:var(--mint);cursor:pointer}
+#trend{display:block;width:100%;margin:18px auto 0;font-size:15px}
+#trend-score{display:flex;gap:6px 20px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  #terminal-scores b{font-size:clamp(16px,5vw,24px)}
+  #plus3 small{font-size:11px;letter-spacing:0}
+  #plus3 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #plus3 .cards>div{padding-left:6px}
+  #plus3 .cards span{font-size:11px}
+}
+#trial-cmd{display:block;color:var(--mint);margin:4px 0 12px;overflow-wrap:anywhere;font-size:14px}

@@ -4,6 +4,10 @@
 
 请在项目根目录执行命令。默认任务是在 CPU 上模拟《杀戮尖塔》一代的铁甲战士三幕对局，无需游戏本体、Steam、API 密钥、GPU 或服务器。先看任务目标，再选择入口。
 
+## 在 CPU 上运行 Plus3
+
+需要最新策略时，在下面的模拟命令末尾增加 `--steps 5440000000 --download`。核对 `samples == 5440000000` 和对局内的权重摘要。Windows 快速包已含 Plus3 和默认教师。独立 Steam 图形版使用另一份 Ctrl 学生，见[实机版说明](docs/desktop.md)。只有明确需要时才下载 [Plus3 完整训练状态](docs/plus3.md)，勿把它传给 4M 的 S36 入口。
+
 ## 从下载开始
 
 [网页一键复制](https://ahzyang.github.io/SpireNet-STS1/?lang=zh#agent) · [在 README 复制两段提示词](README.md#ai-setup)。第一段负责 CPU 模拟。只有用户明确需要配置 Steam 实战，才使用第二段。仅有聊天能力时，告知无法直接操作用户电脑，并给出具体命令。

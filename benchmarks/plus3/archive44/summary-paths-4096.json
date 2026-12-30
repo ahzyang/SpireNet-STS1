@@ -1,0 +1,48 @@
+{
+  "checkpoint_sha": "acc5963dc42b0bb3fac5718517a6a633630cb0484a4fba1528a1064952a402b5",
+  "pack_sha": "41c0847813f6e86786f44a387b6aeb1027009b83310b5be377fa74d8b8bbe743",
+  "csv_sha": "ba5b7f7a774518130284be0c8cf5a8fe0eb4b6c91e5e1fa7154d19520773576e",
+  "trace_count": 512,
+  "seeds": 256,
+  "num_frames": 4096,
+  "frame_selection": "Rows 2,6,...30 per 32-frame trace (0-based), preselected",
+  "metric": "different argmax after accounting for duplicate plays using 6 hand fields and target, actions 50+ keep slot identity",
+  "control": "reverse deck entries only",
+  "interventions": "individually replace build, combat or map_choice MLP output with zero on frozen EMA; no retraining or rollout",
+  "arch": "2.15.0+cpu",
+  "cpu_only": true,
+  "elapsed": 235.88360047340393,
+  "params": {
+    "build": 592896,
+    "combat": 592896,
+    "map_choice": 592896,
+    "link_own": 147456,
+    "link_rel": 147456,
+    "player": 296448,
+    "context": 296448,
+    "in_norm": 768,
+    "cond": 8448,
+    "act_ctx": 147456,
+    "act_score": 147840
+  },
+  "reverse": {
+    "changed": 0,
+    "percent": 0.0,
+    "raw": 0
+  },
+  "build": {
+    "changed": 136,
+    "percent": 3.3203125,
+    "raw": 153
+  },
+  "combat": {
+    "changed": 427,
+    "percent": 10.4248046875,
+    "raw": 472
+  },
+  "map_choice": {
+    "changed": 107,
+    "percent": 2.6123046875,
+    "raw": 127
+  }
+}

@@ -27,11 +27,11 @@ def manifest():
 
 
 def select(releases, kind, steps=None):
-    """Keep the original full-checkpoint default even after policy-only releases."""
+    """Keep the default 4M policy and S36 resume pair stable when adding new families."""
     keys = ("policy", "resume") if kind == "both" else (kind,)
     valid = {s: r for s, r in releases.items() if all(k in r["assets"] for k in keys)}
     if steps is None:
-        featured = [s for s in valid if valid[s].get("featured")]
+        featured = [s for s in valid if valid[s].get("featured" if kind == "policy" else "resume_default")]
         steps = max(featured or valid, key=int)
     if steps not in valid:
         raise ValueError(f"{steps} has no {kind} download. Available steps: {', '.join(valid)}")
@@ -46,7 +46,7 @@ def main():
         "--kind",
         choices=("resume", "policy", "both"),
         default="both",
-        help="policy selects the featured model. both (default) selects the newest resumable pair.",
+        help="policy selects the featured model. both (default) selects the classic S36 pair. Use --steps 5440000000 for Plus3.",
     )
     p.add_argument("--out", type=Path, default=ROOT / "downloads")
     args = p.parse_args()

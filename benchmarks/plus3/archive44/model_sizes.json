@@ -1,0 +1,35 @@
+{
+  "teacher": {
+    "parameters": 4262070,
+    "projection": [
+      224,
+      64
+    ],
+    "blocks": 4,
+    "encoder_count": 2649472,
+    "input_summaries": 1019808,
+    "plus": 0
+  },
+  "bridge": {
+    "parameters": 19446902,
+    "projection": [
+      384,
+      96
+    ],
+    "blocks": 8,
+    "encoder_count": 14982144,
+    "input_summaries": 2971008,
+    "plus": 0
+  },
+  "a44": {
+    "parameters": 19687465,
+    "projection": [
+      384,
+      96
+    ],
+    "blocks": 8,
+    "encoder_count": 14982144,
+    "input_summaries": 2971008,
+    "plus": 240563
+  }
+}

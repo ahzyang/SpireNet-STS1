@@ -127,9 +127,9 @@ class Online:
             raise RuntimeError("unfinished trace")
 
 
-def save_game(folder, seed, asc, samples, speed, trace, status, episode, elapsed):
+def save_game(folder, seed, asc, samples, speed, trace, status, episode, elapsed, family="4M"):
     """Only real, completed and audited runs contribute a win/loss. Preserve failed attempts separately."""
-    path = folder / "4M实战记录.csv"
+    path = folder / f"{family}实战记录.csv"
     fields = [
         "本机时间",
         "游戏种子",
@@ -192,10 +192,12 @@ def main():
     asc = cfg["asc"] if args.asc is None else args.asc
     tag = cfg["run"]
     if args.asc is not None:
-        if cfg["size"] != "4m-ref" or cfg["hero"] != "ironclad" or not cfg.get("s36") or cfg.get("s49"):
-            raise ValueError("演示入口仅接受 4M 铁甲战士主线权重。")
+        if (cfg["size"], bool(cfg.get("s49"))) not in {
+            ("4m-ref", False), ("19m-ref", True), ("19m-plus3", True)
+        } or cfg["hero"] != "ironclad" or not cfg.get("s36"):
+            raise ValueError("请使用已发布的 4M 或 19M 铁甲战士权重。")
         tag += f"-{ck['samples']}-A{asc}"
-        print(f"已在本机 CPU 加载 4M 模型，训练步数 {ck['samples']:,}，铁甲战士 A{asc}。", flush=True)
+        print(f"已在本机 CPU 加载 {cfg['size']} 模型，训练步数 {ck['samples']:,}，铁甲战士 A{asc}。", flush=True)
     agent = Online(model, args.seed, cfg["hero"], asc, args.greedy, standalone=not args.watch)
     c = agent.c
     if args.asc is not None:
@@ -297,6 +299,7 @@ def main():
                     status,
                     finished,
                     time.monotonic() - started,
+                    family="19M" if cfg["size"].startswith("19m") else "4M",
                 )
             except OSError as exc:
                 print("暂时无法追加实战记录。请关闭占用 CSV 的程序，原始日志仍保留。", exc, flush=True)

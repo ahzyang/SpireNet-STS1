@@ -1,14 +1,17 @@
 """Build the standalone GitHub Pages demo from public data only. Standard library."""
 
 import base64
+import csv
 import json
 import re
 from string import Template
 
 if __package__:
     from .verify_results import ROOT, verify_ironclad
+    from .verify_plus3 import verify as verify_plus3
 else:
     from verify_results import ROOT, verify_ironclad
+    from verify_plus3 import verify as verify_plus3
 
 
 def read_prompts():
@@ -43,8 +46,16 @@ def build():
         or sum(f["played"] for f in steam["floors"]) != steam["cards_played"]
     ):
         raise ValueError("Unexpected Steam summary")
+    paired = verify_plus3()
+    terminal = [
+        [r["seed"], *[[int(r[a + "_" + key]) for key in ("won", "cut", "floor", "steps")]
+                      for a in ("new", "teacher", "old")]] for r in paired
+    ]
+    with (ROOT / "benchmarks/plus3/training/curve.csv").open(encoding="utf8", newline="") as f:
+        curve = [[int(r[k]) for k in ("archive", "samples", "new_wins", "teacher_wins", "old_wins")]
+                 for r in csv.DictReader(f)]
     payload = json.dumps(
-        {"panels": data, "floors": steam["floors"], "prompts": read_prompts()},
+        {"terminal": terminal, "curve": curve, "panels": data, "floors": steam["floors"], "prompts": read_prompts()},
         ensure_ascii=False,
         separators=(",", ":"),
     )

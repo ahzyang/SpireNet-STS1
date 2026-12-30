@@ -13,3 +13,5 @@
 Windows 快速包额外包含使用 LLVM-MinGW 编译的模拟器扩展、回放和环境检查程序，以及本项目推理权重和静态展示页。包内的 `licenses/` 目录附带构建所用 pybind11、nlohmann/json、LLVM 和 MinGW-w64 相关声明。可用源码仓库的 `setup-windows.cmd --rebuild` 重新构建原生组件。Python、PyTorch 和游戏不随包分发。
 
 以上声明分别适用于对应的第三方材料，项目与游戏开发商无从属关系。
+
+[独立实机版](docs/desktop.md)随包提供运行环境、权重、辅助程序及桥接组件。Windows 完整包的组件声明位于 `程序/许可与来源`。游戏和工坊依赖由用户通过 Steam 安装。公开评测原始动作来自模拟器，实机演示包内另有示例复盘摘要。

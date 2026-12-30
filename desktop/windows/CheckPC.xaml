@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SpireNet  ·  换机检查" Width="880" Height="640" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+ Background="#101B2D" Foreground="#F3F7FE" FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#B2D8FF"/>
+   <Setter Property="Padding" Value="10,7"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontSize" Value="14"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+        CornerRadius="7" BorderThickness="1" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#ABC6DE"/><Setter TargetName="B" Property="Opacity" Value=".87"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".43"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform"><Grid Width="864" Height="600" Background="#101B2D">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="77"/><RowDefinition Height="76"/><RowDefinition Height="290"/>
+   <RowDefinition Height="84"/><RowDefinition Height="73"/>
+  </Grid.RowDefinitions>
+  <Grid Margin="32,0,22,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Canvas Width="44" Height="32">
+     <Path Data="M1,28 L17,3 L33,28 H1 M11,28 L21,11 M7,20 H28" Stroke="#FFCA7C" StrokeThickness="2.4" StrokeLineJoin="Round"/>
+     <Ellipse Width="6" Height="6" Canvas.Left="14" Canvas.Top="0" Fill="#FFE5AE"/>
+     <Ellipse Width="6" Height="6" Canvas.Left="25" Canvas.Top="17" Fill="#FFE5AE"/>
+    </Canvas>
+    <TextBlock FontWeight="SemiBold" FontSize="23" Text="SpireNet" VerticalAlignment="Center"/>
+    <TextBlock FontSize="16" Text="原版实战   /   换机检查" Margin="20,5,0,0" Foreground="#AFC5DE" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Button Name="Backup" Content="Steam 备份与恢复 ↗" Margin="0,0,6,0"/>
+    <Button Name="Offline" Content="离线模式说明 ↗"/>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="1" Background="#172A43" Padding="33,0" BorderBrush="#304560" BorderThickness="0,1">
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Name="Summary" Text="正在检查这台电脑…" FontSize="21" FontWeight="SemiBold"/>
+    <TextBlock Name="Tip" Margin="0,4,0,0" Text="首次检查会展开演示环境，请预留 1 GB 空间。" FontSize="14" Foreground="#C2D4E8" TextTrimming="CharacterEllipsis"/>
+   </StackPanel>
+  </Border>
+  <StackPanel Grid.Row="2" Name="Rows" Margin="32,0"/>
+  <Border Grid.Row="3" Background="#172A43" CornerRadius="9" Margin="32,9,32,2" Padding="18,0">
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Text="提前联网　登录有游戏使用权的 Steam 账号，安装并运行一次原版，退出游戏，等两个模组下载完成。" FontSize="14" Foreground="#D4E3F4"/>
+    <TextBlock Text="断网彩排　切换 Steam 离线模式，断网后重新打开 Steam，试跑到 AI 在第一场战斗中出牌。" FontSize="14" Margin="0,7,0,0" Foreground="#D4E3F4"/>
+   </StackPanel>
+  </Border>
+  <Grid Grid.Row="4" Margin="32,0">
+   <TextBlock FontSize="13" VerticalAlignment="Center" Foreground="#A4BCD6" Text="检查不会登录账号或下载游戏。带 ↗ 的链接需要联网。"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Button Name="Refresh" Content="重新检查" Width="116" Height="41" BorderBrush="#4E6985" Foreground="#E0ECFA" Margin="0,0,12,0"/>
+    <Button Name="Live" IsEnabled="False" Content="启动实战彩排" Width="145" Height="41" FontWeight="SemiBold" Background="#FFD18E" Foreground="#122340"/>
+   </StackPanel>
+  </Grid>
+ </Grid></Viewbox>
+</Window>

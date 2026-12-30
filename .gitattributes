@@ -4,3 +4,6 @@
 *.cmd text eol=crlf
 *.png binary
 *.sh text eol=lf
+benchmarks/plus3/paired.csv -text whitespace=cr-at-eol
+benchmarks/plus3/archive44/paired44.csv -text whitespace=cr-at-eol
+benchmarks/plus3/archive44/summary-paths-4096.csv -text whitespace=cr-at-eol

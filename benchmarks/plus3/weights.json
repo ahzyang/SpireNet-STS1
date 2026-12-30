@@ -1,0 +1,42 @@
+{
+  "policy-5440000000.pt": {
+    "file": "policy-5440000000.pt",
+    "source_sha256": "031c6f3241c1f9857f227978d722ba034e6adc3a6def85a0645f4d9f7ab991c4",
+    "sha256": "0897a95defa4d3955e97cfa6ed794705d49498080774c2a15f296770b912347b",
+    "size": 78842955,
+    "samples": 5440000000,
+    "step": 69902,
+    "architecture": "19m-plus3",
+    "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2"
+  },
+  "resume-5440000000.pt": {
+    "file": "resume-5440000000.pt",
+    "source_sha256": "a027cc9ed264c198e2cc074d257a63e971aaf701469d548d49211cb9bb93c4a5",
+    "sha256": "0cb2353c8a27f9e2507721c7c8d856c1cb72f08a47e95b85398f327e42610372",
+    "size": 315356649,
+    "samples": 5440000000,
+    "step": 69902,
+    "architecture": "19m-plus3",
+    "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2"
+  },
+  "policy-1442779136.pt": {
+    "file": "policy-1442779136.pt",
+    "source_sha256": "ffe57ad298881dbb78d6e45f9166b5b6db16b71656ab86c3eec4e3a10ddfe43d",
+    "sha256": "95cfaa0b0f50c7e3c800790c207689000079b580e86ecd5bf398ac7dee807882",
+    "size": 77869171,
+    "samples": 1442779136,
+    "step": 18539,
+    "architecture": "19m-ref",
+    "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2"
+  },
+  "policy-4598775808.pt": {
+    "file": "policy-4598775808.pt",
+    "source_sha256": "acc5963dc42b0bb3fac5718517a6a633630cb0484a4fba1528a1064952a402b5",
+    "sha256": "5753b9e891ad80ab4080a742e1488a355dcaaff7cd2e33a2db51c2159df512ee",
+    "size": 78842123,
+    "samples": 4598775808,
+    "step": 59092,
+    "architecture": "19m-plus3",
+    "engine": "f45634933959aa2c8159cf4a7366190fbed3f8d2"
+  }
+}

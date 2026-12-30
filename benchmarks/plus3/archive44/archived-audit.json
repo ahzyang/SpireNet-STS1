@@ -1,0 +1,47 @@
+{
+  "archived": {
+    "teacher": {
+      "wins": 1744,
+      "win_pct": 85.15625,
+      "mean_decisions": 735.072265625
+    },
+    "new": {
+      "wins": 1748,
+      "win_pct": 85.3515625,
+      "mean_decisions": 731.76416015625
+    },
+    "bridge": {
+      "wins": 1723,
+      "win_pct": 84.130859375,
+      "mean_decisions": 735.75634765625
+    },
+    "new-teacher": {
+      "both_lose": 157,
+      "both_win": 1601,
+      "ci95_pp": [
+        -1.416015625,
+        1.85546875
+      ],
+      "delta_pp": 0.1953125,
+      "exact_mcnemar": 0.8602022103000708,
+      "first_only": 147,
+      "second_only": 143
+    },
+    "new-bridge": {
+      "both_lose": 184,
+      "both_win": 1607,
+      "ci95_pp": [
+        -0.341796875,
+        2.783203125
+      ],
+      "delta_pp": 1.220703125,
+      "exact_mcnemar": 0.13421611924266993,
+      "first_only": 141,
+      "second_only": 116
+    }
+  },
+  "role": "DEV A10 Ironclad three acts",
+  "N": 2048,
+  "checkpoint": "Plus3-44",
+  "sha256": "acc5963dc42b0bb3fac5718517a6a633630cb0484a4fba1528a1064952a402b5"
+}

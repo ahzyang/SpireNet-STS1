@@ -29,7 +29,8 @@
         "size": 68294261,
         "sha256": "b9db295b71aa768701ba6ea445a13dd73bbdeaf897a753eae5b6c2e7f4e83dea"
       }
-    }
+    },
+    "resume_default": true
   },
   "3800085888": {
     "tag": "ironclad-4m-20261220.1",
@@ -62,6 +63,47 @@
         "file": "policy-4000093568.pt",
         "size": 17095650,
         "sha256": "87e6e41eb2d3304da2541f965bd8c716479254160ac2f5dbefa43170d95b5405"
+      }
+    }
+  },
+  "5440000000": {
+    "tag": "plus3-5440-20261230",
+    "step": 69902,
+    "architecture": "19m-plus3",
+    "assets": {
+      "policy": {
+        "file": "policy-5440000000.pt",
+        "size": 78842955,
+        "sha256": "0897a95defa4d3955e97cfa6ed794705d49498080774c2a15f296770b912347b"
+      },
+      "resume": {
+        "file": "resume-5440000000.pt",
+        "size": 315356649,
+        "sha256": "0cb2353c8a27f9e2507721c7c8d856c1cb72f08a47e95b85398f327e42610372"
+      }
+    }
+  },
+  "1442779136": {
+    "tag": "plus3-5440-20261230",
+    "step": 18539,
+    "architecture": "19m-ref",
+    "assets": {
+      "policy": {
+        "file": "policy-1442779136.pt",
+        "size": 77869171,
+        "sha256": "95cfaa0b0f50c7e3c800790c207689000079b580e86ecd5bf398ac7dee807882"
+      }
+    }
+  },
+  "4598775808": {
+    "tag": "plus3-5440-20261230",
+    "step": 59092,
+    "architecture": "19m-plus3",
+    "assets": {
+      "policy": {
+        "file": "policy-4598775808.pt",
+        "size": 78842123,
+        "sha256": "5753b9e891ad80ab4080a742e1488a355dcaaff7cd2e33a2db51c2159df512ee"
       }
     }
   }

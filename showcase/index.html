@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09151f">
-<meta name="description" content="在 512 个种子上对比三份铁甲战士策略，逐层复盘一局 A10 实战。">
+<meta name="description" content="在 8,192 个配对种子上对比 Plus3 终档、4M 教师和 R12，逐层复盘一局 A10 实战。">
 <title data-en="SpireNet · Slay the Spire AI">SpireNet · 杀戮尖塔一代 AI</title>
 <style>$style</style>
 </head>
@@ -12,7 +12,8 @@
 <header>
   <nav>
     <strong>◆ &nbsp; STS1</strong>
-    <a href="#compare" data-en="Compare">模型对照</a>
+    <a href="#plus3">Plus3</a>
+    <a href="#compare" data-en="4M archive">4M 历史</a>
     <a href="#run" data-en="Replay">实战复盘</a>
     <a href="#start" data-en="Run locally">本地运行</a>
     <a href="https://github.com/ahzyang/SpireNet-STS1" data-path="README.en.md">GitHub ↗</a>
@@ -24,15 +25,45 @@
   <img src="data:image/png;base64,$banner" alt="SpireNet · Ironclad · Reinforcement Learning" width="2160" height="644">
   <div class="intro">
     <div><h1 data-en="Watch an AI play Slay the Spire">让 AI 玩《杀戮尖塔》一代</h1>
-    <p data-en="One 4.26M-parameter policy handles the entire Ironclad run, from routing to combat.">从选路到出牌，铁甲战士的每个决定都由同一个 426 万参数的模型做出。</p>
+    <p data-en="From routing to combat, try the 4.26M teacher or its 19.69M Plus3 student on CPU.">从选路到出牌，4M 教师和 19M Plus3 学生都能在你的 CPU 上独立打完三幕。</p>
     <p class="requirements" data-en="No game needed for replays or CPU runs. Only live playback requires the full Steam game and mods.">复盘和 CPU 模拟无需游戏。只有实战观战需要自备完整的 Steam 一代和模组。</p></div>
     <a class="cta" href="#agent" data-en="Set up with AI ↓">用 AI 助手安装 ↓</a>
   </div>
 </header>
 <main>
   <noscript>请启用 JavaScript 查看逐局对照和实战曲线。 Enable JavaScript for interactive results. <a href="https://github.com/ahzyang/SpireNet-STS1#ai-setup">复制提示词 / Prompts</a> <a href="https://github.com/ahzyang/SpireNet-STS1">GitHub</a></noscript>
+  <section id="plus3">
+    <small>01 &nbsp; / &nbsp; PLUS3 · 5.44B &nbsp; / &nbsp; A10</small>
+    <div class="line"><h2 data-en="Three policies, the same 8,192 seeds">三份策略，同一批 8,192 个种子</h2>
+      <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/docs/plus3.md" data-path="docs/plus3.en.md" data-en="Training &amp; protocol ↗">训练和评测方法 ↗</a>
+    </div>
+    <p data-en="The final student won 27 more runs than its teacher. The 95% paired interval spans −0.476 to +1.147 percentage points, so a lead is unconfirmed. The gain over R12 was 4.626 points.">终档学生比教师多赢 27 局。胜率差的 95% 配对区间为 −0.476 至 +1.147 个百分点，尚不能确认领先。相比早期 R12，终档提高了 4.626 个百分点。</p>
+    <div id="terminal-scores" class="cards"></div>
+    <div class="panel trial">
+      <div class="line"><strong id="trial-seed"></strong>
+        <button id="disagree" data-en="Next teacher disagreement →">下一个师生胜负不同的种子 →</button>
+      </div>
+      <input id="trial-id" type="range" min="0" max="8191" value="0" aria-label="配对局编号" data-aria="Paired run index">
+      <div id="trial-result" class="cards" aria-live="polite"></div>
+      <div class="note" data-en="Run this row on CPU from your project environment">在项目环境中用 CPU 重跑这一行</div>
+      <code id="trial-cmd"></code>
+      <div class="note" data-en="Three-act simulator, Ironclad A10, greedy EMA in FP32. Runs capped at 4,096 decisions count as losses. These IDs are simulation seeds.">铁甲战士 A10 三幕模拟，FP32 EMA 贪心策略。达到 4,096 次决策上限的截断局计负。此处种子供模拟器评测使用。</div>
+    </div>
+    <details class="monitor">
+      <summary data-en="Training curve · 19 checkpoints on a separate development panel">训练曲线 · 19 个存档在另一组开发种子上的表现</summary>
+      <p data-en="The same 2,048 seeds were reused for monitoring. Archive 72 ends 102,400 samples before the final model. Use the slider to inspect a checkpoint.">监测复用了同一批 2,048 个开发种子。第 72 档离终档还差 102,400 个样本。拖动滑块查看各档数据。</p>
+      <svg viewBox="0 0 620 142" id="trend" role="img" aria-label="三组开发胜率随样本数的变化" data-aria="Development win rates by sample count"></svg>
+      <input id="trend-id" type="range" min="0" max="18" value="18" aria-label="训练存档" data-aria="Training checkpoint">
+      <div id="trend-score" aria-live="polite"></div>
+    </details>
+    <div class="links">
+      <a class="cta" href="https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-a10-20261229/SpireNet-STS1-Plus3-Windows-x64.zip" data-en="Windows viewer · no game ↓">Windows 独立观战 · 无需游戏 ↓</a>
+      <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/docs/desktop.md" data-path="docs/desktop.en.md" data-en="Steam desktop · requires game ↗">Steam 实机版 · 需有游戏 ↗</a>
+      <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/benchmarks/plus3/paired.csv" data-en="Paired data ↗">逐局数据 ↗</a>
+    </div>
+  </section>
   <section id="compare">
-    <small>01 &nbsp; / &nbsp; 512 PAIRED SEEDS</small>
+    <small>02 &nbsp; / &nbsp; 4M · 512 PAIRED SEEDS</small>
     <div class="line"><h2 data-en="Which seeds did each checkpoint win?">同一批种子，模型会赢下哪几局？</h2>
       <div class="group" role="group" aria-label="模拟进阶" data-aria="Ascension"><button data-asc="0" aria-pressed="false">A0</button><button data-asc="10" aria-pressed="true">A10</button></div>
     </div>
@@ -53,7 +84,7 @@
     <a href="https://github.com/ahzyang/SpireNet-STS1/tree/main/benchmarks/ironclad" data-path="benchmarks/ironclad/README.en.md" data-en="Per-run data ↗">查看逐局数据 ↗</a></p>
   </section>
   <section id="run">
-    <small>02 &nbsp; / &nbsp; STEAM &nbsp; · &nbsp; A10 &nbsp; · &nbsp; 3I5MLEF4R0</small>
+    <small>03 &nbsp; / &nbsp; STEAM &nbsp; · &nbsp; A10 &nbsp; · &nbsp; 3I5MLEF4R0</small>
     <h2 data-en="One win in 546 card plays">一局通关，546 次出牌</h2>
     <p data-en="The 3.8B policy sent 894 commands to the Steam game. All 895 sampled run and combat states matched the simulator on the fields checked. The line shows the last HP recorded on each floor. Select a point or drag the slider to explore.">38 亿步模型的实战记录。共发出 894 条指令，895 个状态的对局与战斗核对字段与模拟器一致。曲线取各层最后一次记录的生命值。选择一个点或拖动滑块查看详情。</p>
     <div class="panel run">
@@ -68,7 +99,7 @@
     <p class="note"><span data-en="The Steam game shows victory after the boss on floor 50. The simulator counts settlement as floor 51. This is one example run.">本体在第 50 层首领战后记录通关画面。模拟器继续计入结算层，显示第 51 层。这是单局示例。</span> <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/benchmarks/ironclad/steam-a10.json" data-en="Floor data ↗">查看逐层摘要 ↗</a></p>
   </section>
   <section id="start">
-    <small>03 &nbsp; / &nbsp; RUN LOCALLY</small>
+    <small>04 &nbsp; / &nbsp; RUN LOCALLY</small>
     <div id="agent">
       <h2 data-en="Let an AI assistant run your first simulation">让 AI 助手帮你跑通第一局</h2>
       <p data-en="Copy a prompt into an assistant with internet, local file and terminal access. A chat-only assistant can give you instructions.">复制提示词，粘贴给能联网、读写本机文件和执行终端命令的 AI 助手。普通聊天助手可以给你操作步骤。</p>
@@ -109,10 +140,10 @@
       <p data-en="Try F1 then F7. At the next card reward read the preview, tap F6 once, then F5 to continue. F7 stays on until you toggle it off. Drag the border to resize. Window size and position are remembered.">先按 F1 放慢，再按 F7。到下一次奖励选牌时读预览，按 F6 看一步，再按 F5 继续。再按 F7 才会关闭自动暂停。拖边框可调整窗口，大小和位置会保留。</p>
     </details>
     <h3 data-en="Prefer manual setup?">自己动手安装</h3>
-    <p data-en="The Windows x64 bundle includes the simulator and model. Install uv or Python 3.12, extract the ZIP and open SpireNet.cmd. First setup needs internet. Choose 5 for English, 1 to simulate without a game, or 6 for controls. The game and mods are not included.">Windows x64 快速包内含模拟器和模型，不含游戏或模组。安装 uv 或 Python 3.12，解压后双击 SpireNet.cmd。首次安装需联网。选 1 无需游戏即可模拟，选 5 切换语言，选 6 查看快捷键。</p>
+    <p data-en="The Windows x64 bundle includes the simulator and both flagship policies. Pick simulation 1 then model 4 for Plus3. Install uv or Python 3.12, extract the ZIP and open SpireNet.cmd. First setup needs internet. Choose 5 for English, 1 to simulate without a game, or 6 for controls. The game and mods are not included.">Windows x64 快速包内含模拟器、4M 教师和 Plus3 终档（选 1 再选模型 4），不含游戏或模组。安装 uv 或 Python 3.12，解压后双击 SpireNet.cmd。首次安装需联网。选 1 无需游戏即可模拟，选 5 切换语言，选 6 查看快捷键。</p>
     <div class="links">
-      <a class="cta" href="https://github.com/ahzyang/SpireNet-STS1/releases/download/ironclad-4m-20261220.1/SpireNet-Windows-x64.zip" data-en="Windows bundle ↓">Windows 快速包 ↓</a>
-      <a href="https://github.com/ahzyang/SpireNet-STS1/releases/tag/ironclad-4m-20261220.1" data-en="Weights &amp; hashes ↗">模型权重与校验值 ↗</a>
+      <a class="cta" href="https://github.com/ahzyang/SpireNet-STS1/releases/download/plus3-5440-20261230/SpireNet-Windows-x64.zip" data-en="Windows bundle ↓">Windows 快速包 ↓</a>
+      <a href="https://github.com/ahzyang/SpireNet-STS1/releases/tag/plus3-5440-20261230" data-en="Weights &amp; hashes ↗">模型权重与校验值 ↗</a>
       <a href="https://github.com/ahzyang/SpireNet-STS1#quickstart" data-path="README.en.md#quickstart" data-en="Setup ↗">安装指南 ↗</a>
       <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/docs/windows.md#steam" data-path="docs/windows.en.md#steam" data-en="Steam playback ↗">实战指南 ↗</a>
       <a href="https://github.com/ahzyang/SpireNet-STS1/blob/main/AGENTS.zh-CN.md" data-path="AGENTS.md" data-en="AI agents ↗">AI 助手 ↗</a>

@@ -26,8 +26,9 @@ def slots(weights, n):
 
 
 class Course:
-    def __init__(self, saved=None, focused=False):
+    def __init__(self, saved=None, focused=False, high=False):
         state = saved or {}
+        self.high = state.get("high",high)
         self.recent = deque(state.get("recent", []), maxlen=2000)
         self.level = state.get("level", 0)
         self.focus = state.get("focus", focused)
@@ -38,6 +39,8 @@ class Course:
         self.first_win = state.get("first_win", None)
 
     def weights(self):
+        if self.high:
+            return {10:0.60, 15:0.20, 20:0.20}
         return {10: 1.0} if self.focus else mix(self.level)
 
     def state(self):
@@ -51,7 +54,7 @@ class Course:
                 self.first_win = step
         self.clock = seconds
         old = self.weights()
-        if self.clock >= self.next_mix and not self.focus:
+        if self.clock >= self.next_mix and not self.focus and not self.high:
             cnt = Counter(a for a, w in self.recent)
             wins = Counter(a for a, w in self.recent if w)
             self.level = max((a for a, n in cnt.items() if n >= 200 and wins[a] / n >= 0.15), default=0)
@@ -74,7 +77,10 @@ class MixedEnv:
         self.groups = []
         # Reserve disjoint seed intervals per update, level and stage.
         for a, n in slots(weights, args.envs).items():
-            env = make(n, a, args.hero, 1 if n < 100 else 2, True, args.cap)
+            threads = 1 if n < 100 else 2
+            if getattr(args, "solo_host", False):
+                threads = min(4, args.threads) if n >= 28 else 1
+            env = make(n, a, args.hero, threads, True, args.cap)
             start = (5 if args.s49 else 4) * 10**17 + step * 100_000_000 + a * 5_000_000
             env.reset([start + i for i in range(n)])
             self.groups.append((n, env))

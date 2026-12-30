@@ -4,6 +4,10 @@
 
 Run commands from the repository root. The default task is a local CPU simulation of the Ironclad in Slay the Spire 1. No API keys, game installation, Steam, GPU allocation or server access are needed.
 
+## Plus3 on CPU
+
+For the latest policy append `--steps 5440000000 --download` to the simulation command below. Check `samples == 5440000000` and the episode digest. The Windows bundle includes both Plus3 and the default teacher. For the independent Steam app use the [desktop guide](docs/desktop.en.md). Its Ctrl student has different weights. Only fetch the [full Plus3 training state](docs/plus3.en.md) on request. Keep it out of the S36 runner.
+
 ## Before downloading
 
 [Copy the setup prompt](https://ahzyang.github.io/SpireNet-STS1/?lang=en#agent) or [open both prompts in the README](README.en.md#ai-setup). The first runs a CPU simulation. Only use the second when the user asks to configure Steam playback. A chat-only assistant should give instructions and disclose that it cannot install anything locally.
